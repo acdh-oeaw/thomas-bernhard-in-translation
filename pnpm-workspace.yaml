@@ -1,7 +1,7 @@
-onlyBuiltDependencies:
-  - sharp
-  - simple-git-hooks
-  - typesense-instantsearch-adapter
+allowBuilds:
+  sharp: true
+  simple-git-hooks: true
+  typesense-instantsearch-adapter: true
 
 shellEmulator: true
 

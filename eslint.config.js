@@ -42,6 +42,12 @@ const config = [
 			"react/jsx-sort-props": ["error", { reservedFirst: true }],
 		},
 	},
+	{
+		files: ["**/*.d.json.ts"],
+		rules: {
+			"import-x/no-default-export": "off",
+		},
+	},
 ];
 
 export default config;
