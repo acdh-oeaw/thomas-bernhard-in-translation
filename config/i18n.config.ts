@@ -23,7 +23,7 @@ export const localePrefix = {
 	},
 } satisfies LocalePrefix<typeof locales>;
 
-export interface Translations extends Record<Locale, IntlMessages> {
+export interface Translations {
 	de: typeof de & { metadata: typeof metadataDe };
 	en: typeof en & { metadata: typeof metadataEn };
 }
