@@ -1,17 +1,17 @@
 # syntax=docker/dockerfile:1
 
-# The build workflow supplies the versions resolved from package.json.
+# Exact versions resolved from the `devEngines` ranges in package.json.
 ARG NODE_VERSION
 ARG PNPM_VERSION
 
-# using alpine base image to avoid `sharp` memory leaks.
+# Use musl to avoid sharp memory leaks with the glibc allocator.
 # @see https://sharp.pixelplumbing.com/install#linux-memory-allocator
-
-# build
 FROM node:${NODE_VERSION:?required}-alpine AS build
 
 ARG PNPM_VERSION
 
+ENV PNPM_HOME=/home/node/.local/share/pnpm
+ENV PATH="$PNPM_HOME/bin:$PATH"
 RUN npm install --global "pnpm@${PNPM_VERSION:?required}"
 
 RUN mkdir /app && chown -R node:node /app
@@ -19,13 +19,16 @@ WORKDIR /app
 
 USER node
 
+COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
 ENV CI=true
-
-COPY --chown=node:node .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
+# Node is supplied by the base image; runtime downloads are only needed locally.
+ENV PNPM_CONFIG_RUNTIME=false
 RUN pnpm fetch
+RUN pnpm install --frozen-lockfile --offline --ignore-scripts
 
 COPY --chown=node:node ./ ./
+RUN pnpm rebuild --pending
 
 ARG NEXT_PUBLIC_APP_BASE_URL
 ARG NEXT_PUBLIC_BOTS
@@ -34,21 +37,17 @@ ARG NEXT_PUBLIC_MATOMO_BASE_URL
 ARG NEXT_PUBLIC_MATOMO_ID
 ARG NEXT_PUBLIC_REDMINE_ID
 ARG NEXT_PUBLIC_TYPESENSE_API_KEY
+ARG NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME
 ARG NEXT_PUBLIC_TYPESENSE_HOST
 ARG NEXT_PUBLIC_TYPESENSE_PORT
 ARG NEXT_PUBLIC_TYPESENSE_PROTOCOL
-ARG NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME
 
-# disable validation for runtime environment variables
+# Only validate public environment variables at build time; the rest are supplied at runtime.
 ENV ENV_VALIDATION=public
-
-RUN pnpm install --frozen-lockfile --offline --no-runtime
-
 ENV BUILD_MODE=standalone
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# mount secrets which need to be available at build time
 RUN pnpm run build
 
 # serve
