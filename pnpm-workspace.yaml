@@ -1,6 +1,7 @@
 allowBuilds:
-  sharp: true
-  lefthook: false
+  "@parcel/watcher": false
+  "@swc/core": false
+  lefthook: true
   typesense-instantsearch-adapter: true
 
 autoDedupe: true

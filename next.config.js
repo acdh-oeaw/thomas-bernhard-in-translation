@@ -1,6 +1,5 @@
 /** @typedef {import("next").NextConfig} NextConfig */
 
-import createBundleAnalyzer from "@next/bundle-analyzer";
 import localesPlugin from "@react-aria/optimize-locales-plugin";
 import createI18nPlugin from "next-intl/plugin";
 
@@ -10,8 +9,8 @@ import { env } from "./config/env.config.js";
 const config = {
 	/** Compression is handled by the traefik reverse proxy, see `.github/auto-deploy-values.yaml`. */
 	compress: false,
-	eslint: {
-		ignoreDuringBuilds: true,
+	experimental: {
+		agentUpgrade: false,
 	},
 	logging: {
 		fetches: {
@@ -22,24 +21,17 @@ const config = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	webpack(config, { isServer }) {
-		/**
-		 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
-		 */
-		if (!isServer) {
-			config.plugins.push(localesPlugin.webpack({ locales: [] }));
-		}
-
-		return config;
-	},
+	/**
+	 * Translations are provided via `LocalizedStringProvider`, so they can be removed from the client bundle.
+	 *
+	 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
+	 */
+	turbopack: localesPlugin.turbopack([
+		{ condition: "browser", locales: [] },
+		{ condition: { not: "browser" }, locales: ["de-DE", "en-US"] },
+	]),
 };
 
-/** @type {Array<(config: NextConfig) => NextConfig>} */
-const plugins = [
-	createBundleAnalyzer({ enabled: env.BUNDLE_ANALYZER === "enabled" }),
-	createI18nPlugin("./lib/i18n.ts"),
-];
+const withI18n = createI18nPlugin("./lib/i18n.ts");
 
-export default plugins.reduce((config, plugin) => {
-	return plugin(config);
-}, config);
+export default withI18n(config);

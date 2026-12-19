@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import type { Locale } from "@/config/i18n.config";
@@ -16,11 +19,9 @@ export async function MetadataImage(props: MetadataImageProps): Promise<ImageRes
 	 *
 	 * @see https://github.com/vercel/satori/issues/162
 	 */
-	const inter = await fetch(
-		new URL("../public/assets/fonts/inter-semibold.ttf", import.meta.url),
-	).then((res) => {
-		return res.arrayBuffer();
-	});
+	const inter = await readFile(
+		join(process.cwd(), "public", "assets", "fonts", "inter-semibold.ttf"),
+	);
 
 	return new ImageResponse(
 		<div

@@ -1,8 +1,8 @@
 import { pick } from "@acdh-oeaw/lib";
 import { cn } from "@acdh-oeaw/style-variants";
 import type { Metadata, ResolvingMetadata } from "next";
-import { useMessages, useTranslations } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { LocalizedStringProvider as Translations } from "react-aria-components/i18n";
 import { jsonLdScriptProps } from "react-schemaorg";
@@ -15,21 +15,21 @@ import { id } from "@/components/main-content";
 import { SkipLink } from "@/components/skip-link";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { env } from "@/config/env.config";
-import { type Locale, locales } from "@/config/i18n.config";
+import { isValidLocale, type Locale, locales } from "@/config/i18n.config";
 import { AnalyticsScript } from "@/lib/analytics-script";
 import { ColorSchemeScript } from "@/lib/color-scheme-script";
 import * as fonts from "@/lib/fonts";
 
 interface LocaleLayoutProps {
 	children: ReactNode;
-	params: {
-		locale: Locale;
-	};
+	params: Promise<{
+		locale: string;
+	}>;
 }
 
 export const dynamicParams = false;
 
-export function generateStaticParams(): Array<LocaleLayoutProps["params"]> {
+export function generateStaticParams(): Array<{ locale: Locale }> {
 	return locales.map((locale) => {
 		return { locale };
 	});
@@ -41,7 +41,12 @@ export async function generateMetadata(
 ): Promise<Metadata> {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
+
+	if (!isValidLocale(locale)) {
+		notFound();
+	}
+
 	const meta = await getTranslations({ locale, namespace: "metadata" });
 
 	const metadata: Metadata = {
@@ -71,15 +76,20 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default function LocaleLayout(props: LocaleLayoutProps): ReactNode {
+export default async function LocaleLayout(props: LocaleLayoutProps): Promise<ReactNode> {
 	const { children, params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
+
+	if (!isValidLocale(locale)) {
+		notFound();
+	}
+
 	setRequestLocale(locale);
 
-	const t = useTranslations("LocaleLayout");
-	const meta = useTranslations("metadata");
-	const messages = useMessages() as IntlMessages;
+	const t = await getTranslations("LocaleLayout");
+	const meta = await getTranslations("metadata");
+	const messages = await getMessages();
 
 	return (
 		<html
@@ -122,6 +132,8 @@ export default function LocaleLayout(props: LocaleLayoutProps): ReactNode {
 						"InstantSearch",
 						"Languages",
 						"LanguagesPage",
+						"Loading",
+						"NotFoundPage",
 						"PublicationCover",
 						"SearchPage",
 						"TranslatorsPage",

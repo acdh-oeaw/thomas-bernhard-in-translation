@@ -1,6 +1,5 @@
 import { HttpError, request } from "@acdh-oeaw/lib";
 import type { Metadata, ResolvingMetadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -11,9 +10,9 @@ import type { Locale } from "@/config/i18n.config";
 import { createImprintUrl } from "@/config/imprint.config";
 
 interface ImprintPageProps {
-	params: {
+	params: Promise<{
 		locale: Locale;
-	};
+	}>;
 }
 
 export async function generateMetadata(
@@ -22,7 +21,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "ImprintPage" });
 
 	const metadata: Metadata = {
@@ -32,17 +31,16 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default function ImprintPage(props: ImprintPageProps): ReactNode {
+export default async function ImprintPage(props: ImprintPageProps): Promise<ReactNode> {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
 	setRequestLocale(locale);
 
-	const t = useTranslations("ImprintPage");
+	const t = await getTranslations("ImprintPage");
 
 	return (
 		<MainContent className="container prose mx-auto w-full max-w-screen-md py-8">
-			{/* @ts-expect-error @see https://github.com/DefinitelyTyped/DefinitelyTyped/pull/69970 */}
 			<ImprintPageContent locale={locale} title={t("title")} />
 		</MainContent>
 	);

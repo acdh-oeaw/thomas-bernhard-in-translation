@@ -7,9 +7,9 @@ import type { Locale } from "@/config/i18n.config";
 import { getPublications } from "@/lib/data";
 
 interface IndexPageProps {
-	params: {
+	params: Promise<{
 		locale: Locale;
-	};
+	}>;
 }
 
 export async function generateMetadata(
@@ -18,7 +18,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
 	const _t = await getTranslations({ locale, namespace: "IndexPage" });
 
 	const metadata: Metadata = {
@@ -36,7 +36,7 @@ export async function generateMetadata(
 export default async function IndexPage(props: IndexPageProps) {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
 	setRequestLocale(locale);
 
 	const t = await getTranslations("IndexPage");

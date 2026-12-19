@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import rehypeExternalLinks from "rehype-external-links";
 import toHtml from "rehype-stringify";
@@ -23,13 +24,15 @@ const processor = unified()
 	.use(toHtml);
 
 interface AboutPageProps {
-	params: {
+	params: Promise<{
 		locale: Locale;
-	};
+	}>;
 }
 
 export default async function AboutPage(props: AboutPageProps) {
-	const locale = props.params.locale;
+	const { locale } = await props.params;
+	setRequestLocale(locale);
+
 	let html: string;
 
 	try {

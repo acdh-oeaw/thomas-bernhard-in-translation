@@ -1,10 +1,9 @@
 "use client";
 
 import { groupBy } from "@acdh-oeaw/lib";
-import type { MenuItem } from "instantsearch.js/es/connectors/menu/connectMenu";
 import { useTranslations } from "next-intl";
 import { Fragment } from "react";
-import { useMenu } from "react-instantsearch";
+import { type MenuItem, useMenu } from "react-instantsearch";
 
 import { SingleRefinementDropdown } from "@/components/instantsearch/single-refinement-dropdown";
 import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";

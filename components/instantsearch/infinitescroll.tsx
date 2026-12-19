@@ -1,8 +1,10 @@
-import type { InfiniteHitsCache } from "instantsearch.js/es/connectors/infinite-hits/connectInfiniteHits";
-import { createInfiniteHitsSessionStorageCache } from "instantsearch.js/es/lib/infiniteHitsCache";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
-import { useInfiniteHits } from "react-instantsearch";
+import {
+	createInfiniteHitsSessionStorageCache,
+	type InfiniteHitsCache,
+	useInfiniteHits,
+} from "react-instantsearch";
 
 import type { Publication } from "@/lib/model";
 
@@ -17,9 +19,8 @@ export function InfiniteScroll(): ReactNode {
 	const { items, isLastPage, showMore } = useInfiniteHits<Publication>({
 		cache: sessionStorageCache,
 	});
-	const sentinelRef = useRef(null);
+	const sentinelRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		if (sentinelRef.current !== null) {
 			const observer = new IntersectionObserver((entries) => {
 				entries.forEach((entry) => {

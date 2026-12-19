@@ -14,9 +14,9 @@ import type { Publication, Translator } from "@/lib/model";
 import { NameValue, PublicationDetails } from "./PublicationDetails";
 
 interface PublicationPageProps {
-	params: {
+	params: Promise<{
 		id: string;
-	};
+	}>;
 }
 
 // extract all unique translators, and the indices of their translations within this publication
@@ -37,10 +37,12 @@ function translatorIndices(pub: Publication): Array<[Translator, Array<number>]>
 }
 
 export default async function PublicationPage(props: PublicationPageProps) {
+	const { id } = await props.params;
+
 	const t = await getTranslations("PublicationPage");
 	const ct = await getTranslations("BernhardCategories");
 	const lt = await getTranslations("Languages");
-	const pub = await getPublication(props.params.id);
+	const pub = await getPublication(id);
 	if (!pub) {
 		return notFound();
 	}

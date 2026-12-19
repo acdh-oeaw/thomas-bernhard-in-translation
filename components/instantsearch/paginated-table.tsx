@@ -1,7 +1,6 @@
-import type { Hit } from "instantsearch.js";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { Pagination, useHits } from "react-instantsearch";
+import { type Hit, Pagination, useHits } from "react-instantsearch";
 
 import type { Publication } from "@/lib/model";
 

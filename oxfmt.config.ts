@@ -5,7 +5,7 @@ export default defineConfig({
 	proseWrap: "always",
 	tabWidth: 2,
 	useTabs: true,
-	ignorePatterns: ["content/**", "public/**", "pnpm-lock.yaml", "**/*.toml"],
+	ignorePatterns: ["AGENTS.md", "content/**", "public/**", "pnpm-lock.yaml", "**/*.toml"],
 	sortImports: {
 		groups: [
 			"side_effect",

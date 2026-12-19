@@ -1,9 +1,12 @@
 "use client";
 import { cn } from "@acdh-oeaw/style-variants";
-import type { MenuItem } from "instantsearch.js/es/connectors/menu/connectMenu";
-import type { RefinementListItem } from "instantsearch.js/es/connectors/refinement-list/connectRefinementList";
 import type { ReactNode } from "react";
-import { useMenu, type UseMenuProps } from "react-instantsearch";
+import {
+	type MenuItem,
+	type RefinementListItem,
+	useMenu,
+	type UseMenuProps,
+} from "react-instantsearch";
 
 interface SingleRefinementListProps {
 	attribute: string;

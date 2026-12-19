@@ -1,5 +1,4 @@
-import type { StateMapping, UiState } from "instantsearch.js";
-import type { BrowserHistoryArgs } from "instantsearch.js/es/lib/routers/history";
+import type { BrowserHistoryArgs, StateMapping, UiState } from "react-instantsearch";
 
 type RouteState = Record<string, string | undefined>;
 
@@ -9,8 +8,8 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 	pathnameField?: string,
 ): Partial<BrowserHistoryArgs<RouteState>> {
 	return {
-		createURL({ location, routeState, qsModule }) {
-			const parts = location.pathname.split("/");
+		createURL({ currentURL, routeState, qsModule }) {
+			const parts = currentURL.pathname.split("/");
 			if (pageName) {
 				const splitPageName = pageName.split("/");
 				if (parts.at(-1) !== splitPageName.at(-1)) {
@@ -25,10 +24,10 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 				}
 			}
 			const qa = qsModule.stringify(routeState);
-			return location.origin + parts.join("/") + (qa && `?${qa}`);
+			return currentURL.origin + parts.join("/") + (qa && `?${qa}`);
 		},
-		parseURL({ qsModule, location }) {
-			const queryArgs = qsModule.parse(location.search.slice(1));
+		parseURL({ currentURL, qsModule }) {
+			const queryArgs = qsModule.parse(currentURL.search.slice(1));
 
 			if (queryArgs.query) {
 				queryArgs.query = decodeURIComponent(queryArgs.query as string);
@@ -36,7 +35,7 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 
 			if (pageName) {
 				// trim leading and trailing slashes
-				const parts = location.pathname.replace(/^\/+|\/+$/gm, "").split("/");
+				const parts = currentURL.pathname.replace(/^\/+|\/+$/gm, "").split("/");
 				const splitPageName = pageName.split("/");
 				if (parts.at(-1) !== splitPageName.at(-1)) {
 					// the last element is not the expected page name, assume it's the value of the

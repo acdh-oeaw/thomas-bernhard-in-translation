@@ -29,7 +29,6 @@ export const env = createEnv({
 		private(input) {
 			const Schema = v.object({
 				BUILD_MODE: v.optional(v.picklist(["export", "standalone"])),
-				BUNDLE_ANALYZER: v.optional(v.picklist(["disabled", "enabled"]), "disabled"),
 			});
 
 			return validate(Schema, input);
@@ -73,7 +72,6 @@ export const env = createEnv({
 		NEXT_PUBLIC_TYPESENSE_PORT: process.env.NEXT_PUBLIC_TYPESENSE_PORT,
 		NEXT_PUBLIC_TYPESENSE_PROTOCOL: process.env.NEXT_PUBLIC_TYPESENSE_PROTOCOL,
 		BUILD_MODE: process.env.BUILD_MODE,
-		BUNDLE_ANALYZER: process.env.BUNDLE_ANALYZER,
 		NEXT_PUBLIC_APP_BASE_URL: process.env.NEXT_PUBLIC_APP_BASE_URL,
 		NEXT_PUBLIC_BOTS: process.env.NEXT_PUBLIC_BOTS,
 		NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,

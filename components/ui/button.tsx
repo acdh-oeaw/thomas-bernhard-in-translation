@@ -1,7 +1,7 @@
 "use client";
 
 import { compose, type GetVariantProps, styles } from "@acdh-oeaw/style-variants";
-import type { ElementRef } from "react";
+import type { ReactNode, Ref } from "react";
 import {
 	Button as AriaButton,
 	type ButtonProps as AriaButtonProps,
@@ -9,7 +9,6 @@ import {
 } from "react-aria-components";
 
 import { focusRing } from "@/components/ui/focus-ring";
-import { type ForwardedRef, forwardRef } from "@/lib/forward-ref";
 
 export const buttonStyles = compose(
 	focusRing,
@@ -46,17 +45,15 @@ export const buttonStyles = compose(
 
 export type ButtonVariantProps = GetVariantProps<typeof buttonStyles>;
 
-export interface ButtonProps extends AriaButtonProps, ButtonVariantProps {}
+export interface ButtonProps extends AriaButtonProps, ButtonVariantProps {
+	ref?: Ref<HTMLButtonElement>;
+}
 
-export const Button = forwardRef(function Button(
-	props: ButtonProps,
-	forwardedRef: ForwardedRef<ElementRef<typeof AriaButton>>,
-) {
+export function Button(props: ButtonProps): ReactNode {
 	const { children, className, size, variant, ...rest } = props;
 
 	return (
 		<AriaButton
-			ref={forwardedRef}
 			{...rest}
 			className={composeRenderProps(className, (className, renderProps) => {
 				return buttonStyles({ ...renderProps, className, size, variant });
@@ -65,4 +62,4 @@ export const Button = forwardRef(function Button(
 			{children}
 		</AriaButton>
 	);
-});
+}

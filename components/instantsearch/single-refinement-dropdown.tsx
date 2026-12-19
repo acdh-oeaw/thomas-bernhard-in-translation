@@ -1,8 +1,7 @@
 "use client";
 import { cn } from "@acdh-oeaw/style-variants";
-import type { RefinementListItem } from "instantsearch.js/es/connectors/refinement-list/connectRefinementList";
 import { Label } from "react-aria-components";
-import { useMenu, type UseMenuProps } from "react-instantsearch";
+import { type RefinementListItem, useMenu, type UseMenuProps } from "react-instantsearch";
 
 import { Select, SelectContent, SelectItem, SelectPopover, SelectTrigger } from "../ui/select";
 

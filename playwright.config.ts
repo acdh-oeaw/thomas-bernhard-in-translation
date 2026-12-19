@@ -1,12 +1,16 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { defineConfig, devices } from "@playwright/test";
 import { isCI } from "ci-info";
-import { config as dotenv } from "dotenv";
-import { expand } from "dotenv-expand";
 
-for (const envFilePath of [".env.test.local", ".env.local", ".env.test", ".env"]) {
-	expand(dotenv({ path: join(process.cwd(), envFilePath) }));
+/** Values which are already set take precedence, so files are listed from highest to lowest priority. */
+for (const envFileName of [".env.test.local", ".env.local", ".env.test", ".env"]) {
+	const envFilePath = join(process.cwd(), envFileName);
+
+	if (existsSync(envFilePath)) {
+		process.loadEnvFile(envFilePath);
+	}
 }
 
 const port = 3000;

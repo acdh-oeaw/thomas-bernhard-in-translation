@@ -4,9 +4,9 @@ import { bernhardCategories, type Category } from "@/lib/model";
 import { WorksPage } from "./[id]/WorksPage";
 
 interface UnrefinedWorksPageProps {
-	params: {
+	params: Promise<{
 		category: Category;
-	};
+	}>;
 }
 
 export const dynamicParams = false;
@@ -18,7 +18,7 @@ export function generateStaticParams() {
 }
 
 export default async function UnrefinedWorksPage(props: UnrefinedWorksPageProps) {
-	const category = props.params.category;
+	const { category } = await props.params;
 	// fetching the work names on the client with useEffect triggers a re-render of the refinement list which also wipes the
 	// current refinement from its state...
 	// https://github.com/algolia/react-instantsearch/issues/3541

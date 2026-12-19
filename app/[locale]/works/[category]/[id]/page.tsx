@@ -6,15 +6,15 @@ import type { Category } from "@/lib/model";
 import { WorksPage } from "./WorksPage";
 
 interface RefinedWorksPageProps {
-	params: {
+	params: Promise<{
 		// static param validation happens one route level higher
 		category: Category;
 		id: string;
-	};
+	}>;
 }
 
 export default async function RefinedWorksPage(props: RefinedWorksPageProps) {
-	const { category, id } = props.params;
+	const { category, id } = await props.params;
 	const works = await getWorks(category);
 	if (!(id in works)) {
 		notFound();
