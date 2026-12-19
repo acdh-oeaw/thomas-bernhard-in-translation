@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { type ReactNode, Suspense } from "react";
 
 import { BernhardWorkLink } from "@/components/bernhard-links";
 import { InlineList } from "@/components/inline-list";
 import { LanguageLink } from "@/components/language-link";
+import { LoadingIndicator } from "@/components/loading-indicator";
 import { MainContent } from "@/components/main-content";
 import { ClickablePublicationThumbnail, PublicationCover } from "@/components/publication-cover";
 import { PublisherLink } from "@/components/publisher-link";
@@ -42,6 +44,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 	const t = await getTranslations("PublicationPage");
 	const ct = await getTranslations("BernhardCategories");
 	const lt = await getTranslations("Languages");
+	const loadingLabel = (await getTranslations("Loading"))("loading");
 	const pub = await getPublication(id);
 	if (!pub) {
 		return notFound();
@@ -147,32 +150,18 @@ export default async function PublicationPage(props: PublicationPageProps) {
 			{earlier ? (
 				<>
 					<h2 className="pt-10 font-bold lowercase">{t("earlier_editions")}</h2>
-					<div className="flex flex-wrap">
-						{earlier.map(async (pp) => {
-							const p = await pp;
-							return (
-								<div key={p!.id} className="size-44 p-4">
-									<ClickablePublicationThumbnail publication={p!} />
-								</div>
-							);
-						})}
-					</div>
+					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(earlier)} />
+					</Suspense>
 				</>
 			) : null}
 
 			{later ? (
 				<>
 					<h2 className="pt-10 font-bold lowercase">{t("later_editions")}</h2>
-					<div className="flex flex-wrap">
-						{later.map(async (pp) => {
-							const p = await pp;
-							return (
-								<div key={p!.id} className="size-44 p-4">
-									<ClickablePublicationThumbnail publication={p!} />
-								</div>
-							);
-						})}
-					</div>
+					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(later)} />
+					</Suspense>
 				</>
 			) : null}
 
@@ -184,16 +173,31 @@ export default async function PublicationPage(props: PublicationPageProps) {
 						lt(pub.language as any)
 					}
 				</h2>
-				<div className="flex">
-					{(await getSameLanguagePublications(pub)).map((p) => {
-						return (
-							<div key={p.id} className="size-44 p-4">
-								<ClickablePublicationThumbnail publication={p} />
-							</div>
-						);
-					})}
-				</div>
+				<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+					<PublicationThumbnails className="flex" publications={getSameLanguagePublications(pub)} />
+				</Suspense>
 			</section>
 		</MainContent>
+	);
+}
+
+interface PublicationThumbnailsProps {
+	className: string;
+	publications: Promise<Array<Publication | null>>;
+}
+
+async function PublicationThumbnails(props: PublicationThumbnailsProps): Promise<ReactNode> {
+	const { className, publications } = props;
+
+	return (
+		<div className={className}>
+			{(await publications).map((publication) => {
+				return (
+					<div key={publication!.id} className="size-44 p-4">
+						<ClickablePublicationThumbnail publication={publication!} />
+					</div>
+				);
+			})}
+		</div>
 	);
 }

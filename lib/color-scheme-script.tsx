@@ -15,6 +15,17 @@ export function ColorSchemeScript(): ReactNode {
 	);
 }
 
+/**
+ * The inline script is not executed when the document is rendered on the client, which next.js does
+ * when `notFound()` is called before the response has started streaming.
+ */
+export function ensureColorScheme(): void {
+	// oxlint-disable-next-line typescript/no-unnecessary-condition
+	if (window.__colorScheme == null) {
+		createColorSchemeScript(dataAttribute, storageKey);
+	}
+}
+
 export type ColorScheme = "dark" | "light";
 
 export type ColorSchemeState =

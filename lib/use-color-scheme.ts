@@ -4,7 +4,11 @@ import { assert } from "@acdh-oeaw/lib";
 import { useLocale } from "next-intl";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 
-import type { ColorScheme, ColorSchemeState } from "@/lib/color-scheme-script";
+import {
+	type ColorScheme,
+	type ColorSchemeState,
+	ensureColorScheme,
+} from "@/lib/color-scheme-script";
 
 interface UseColorSchemeReturnValue {
 	colorSchemeState: ColorSchemeState;
@@ -18,6 +22,8 @@ export function useColorScheme(): UseColorSchemeReturnValue {
 	 * @see https://react.dev/reference/react/Suspense#providing-a-fallback-for-server-errors-and-client-only-content
 	 */
 	assert(typeof document !== "undefined");
+
+	ensureColorScheme();
 
 	const locale = useLocale();
 

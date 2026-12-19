@@ -1,25 +1,15 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import { MainContent } from "@/components/main-content";
 import { PublicationGrid } from "@/components/publication-grid";
-import type { Locale } from "@/config/i18n.config";
 import { getPublications } from "@/lib/data";
 
-interface IndexPageProps {
-	params: Promise<{
-		locale: Locale;
-	}>;
-}
-
 export async function generateMetadata(
-	props: IndexPageProps,
+	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const { params } = props;
-
-	const { locale } = await params;
-	const _t = await getTranslations({ locale, namespace: "IndexPage" });
+	const _t = await getTranslations("IndexPage");
 
 	const metadata: Metadata = {
 		/**
@@ -33,12 +23,7 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default async function IndexPage(props: IndexPageProps) {
-	const { params } = props;
-
-	const { locale } = await params;
-	setRequestLocale(locale);
-
+export default async function IndexPage() {
 	const t = await getTranslations("IndexPage");
 
 	const pubs = await getPublications({

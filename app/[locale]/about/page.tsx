@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import rehypeExternalLinks from "rehype-external-links";
 import toHtml from "rehype-stringify";
@@ -12,7 +12,6 @@ import { unified } from "unified";
 import { Image } from "@/components/image";
 import { Link } from "@/components/link";
 import { MainContent } from "@/components/main-content";
-import type { Locale } from "@/config/i18n.config";
 import forschungsstelle from "@/public/assets/images/forschungsstelle.png";
 import itbg from "@/public/assets/images/itbg.png";
 import suhrkamp from "@/public/assets/images/suhrkamp.png";
@@ -23,15 +22,8 @@ const processor = unified()
 	.use(rehypeExternalLinks, { target: "_blank" })
 	.use(toHtml);
 
-interface AboutPageProps {
-	params: Promise<{
-		locale: Locale;
-	}>;
-}
-
-export default async function AboutPage(props: AboutPageProps) {
-	const { locale } = await props.params;
-	setRequestLocale(locale);
+export default async function AboutPage() {
+	const locale = await getLocale();
 
 	let html: string;
 

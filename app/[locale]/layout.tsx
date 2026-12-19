@@ -1,10 +1,12 @@
+import "tailwindcss/tailwind.css";
+import "@/styles/index.css";
+
 import { pick } from "@acdh-oeaw/lib";
 import { cn } from "@acdh-oeaw/style-variants";
-import type { Metadata, ResolvingMetadata } from "next";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import type { Metadata, ResolvingMetadata, Viewport } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { LocalizedStringProvider as Translations } from "react-aria-components/i18n";
 import { jsonLdScriptProps } from "react-schemaorg";
 
 import { Providers } from "@/app/[locale]/providers";
@@ -15,19 +17,22 @@ import { id } from "@/components/main-content";
 import { SkipLink } from "@/components/skip-link";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { env } from "@/config/env.config";
-import { isValidLocale, type Locale, locales } from "@/config/i18n.config";
+import { type Locale, locales } from "@/config/i18n.config";
 import { AnalyticsScript } from "@/lib/analytics-script";
 import { ColorSchemeScript } from "@/lib/color-scheme-script";
 import * as fonts from "@/lib/fonts";
 
 interface LocaleLayoutProps {
 	children: ReactNode;
-	params: Promise<{
-		locale: string;
-	}>;
 }
 
 export const dynamicParams = false;
+
+export const viewport: Viewport = {
+	colorScheme: "light dark",
+	initialScale: 1,
+	width: "device-width",
+};
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
 	return locales.map((locale) => {
@@ -36,20 +41,17 @@ export function generateStaticParams(): Array<{ locale: Locale }> {
 }
 
 export async function generateMetadata(
-	props: Omit<LocaleLayoutProps, "children">,
+	_props: Omit<LocaleLayoutProps, "children">,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const { params } = props;
-
-	const { locale } = await params;
-
-	if (!isValidLocale(locale)) {
-		notFound();
-	}
-
-	const meta = await getTranslations({ locale, namespace: "metadata" });
+	const locale = await getLocale();
+	const meta = await getTranslations("metadata");
 
 	const metadata: Metadata = {
+		metadataBase: new URL(env.NEXT_PUBLIC_APP_BASE_URL),
+		alternates: {
+			canonical: "./",
+		},
 		title: {
 			default: meta("title"),
 			template: ["%s", meta("title")].join(" | "),
@@ -77,16 +79,9 @@ export async function generateMetadata(
 }
 
 export default async function LocaleLayout(props: LocaleLayoutProps): Promise<ReactNode> {
-	const { children, params } = props;
+	const { children } = props;
 
-	const { locale } = await params;
-
-	if (!isValidLocale(locale)) {
-		notFound();
-	}
-
-	setRequestLocale(locale);
-
+	const locale = await getLocale();
 	const t = await getTranslations("LocaleLayout");
 	const meta = await getTranslations("metadata");
 	const messages = await getMessages();
@@ -113,17 +108,7 @@ export default async function LocaleLayout(props: LocaleLayoutProps): Promise<Re
 
 				<ColorSchemeScript />
 
-				{/**
-				 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#optimizing-bundle-size
-				 *
-				 * TODO: only include translations for components actually used
-				 *
-				 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#advanced-optimization
-				 */}
-				<Translations locale={locale} />
-
-				<Providers
-					locale={locale}
+				<NextIntlClientProvider
 					messages={pick(messages, [
 						"AppHeader",
 						"BernhardCategories",
@@ -133,25 +118,26 @@ export default async function LocaleLayout(props: LocaleLayoutProps): Promise<Re
 						"Languages",
 						"LanguagesPage",
 						"Loading",
-						"NotFoundPage",
 						"PublicationCover",
 						"SearchPage",
 						"TranslatorsPage",
 					])}
 				>
-					<AnalyticsScript
-						baseUrl={env.NEXT_PUBLIC_MATOMO_BASE_URL}
-						id={env.NEXT_PUBLIC_MATOMO_ID}
-					/>
+					<Providers locale={locale}>
+						<AnalyticsScript
+							baseUrl={env.NEXT_PUBLIC_MATOMO_BASE_URL}
+							id={env.NEXT_PUBLIC_MATOMO_ID}
+						/>
 
-					<SkipLink targetId={id}>{t("skip-to-main-content")}</SkipLink>
+						<SkipLink targetId={id}>{t("skip-to-main-content")}</SkipLink>
 
-					<AppLayout>
-						<AppHeader />
-						{children}
-						<AppFooter />
-					</AppLayout>
-				</Providers>
+						<AppLayout>
+							<AppHeader />
+							{children}
+							<AppFooter />
+						</AppLayout>
+					</Providers>
+				</NextIntlClientProvider>
 
 				<TailwindIndicator />
 			</body>

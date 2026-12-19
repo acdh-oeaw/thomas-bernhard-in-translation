@@ -1,6 +1,6 @@
 import { HttpError, request } from "@acdh-oeaw/lib";
 import type { Metadata, ResolvingMetadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -9,20 +9,11 @@ import { PageTitle } from "@/components/ui/page-title";
 import type { Locale } from "@/config/i18n.config";
 import { createImprintUrl } from "@/config/imprint.config";
 
-interface ImprintPageProps {
-	params: Promise<{
-		locale: Locale;
-	}>;
-}
-
 export async function generateMetadata(
-	props: ImprintPageProps,
+	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const { params } = props;
-
-	const { locale } = await params;
-	const t = await getTranslations({ locale, namespace: "ImprintPage" });
+	const t = await getTranslations("ImprintPage");
 
 	const metadata: Metadata = {
 		title: t("meta.title"),
@@ -31,12 +22,8 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default async function ImprintPage(props: ImprintPageProps): Promise<ReactNode> {
-	const { params } = props;
-
-	const { locale } = await params;
-	setRequestLocale(locale);
-
+export default async function ImprintPage(): Promise<ReactNode> {
+	const locale = await getLocale();
 	const t = await getTranslations("ImprintPage");
 
 	return (

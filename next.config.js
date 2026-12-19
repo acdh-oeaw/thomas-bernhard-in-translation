@@ -11,6 +11,8 @@ const config = {
 	compress: false,
 	experimental: {
 		agentUpgrade: false,
+		/** Required because the root layout is in the `[locale]` segment. */
+		globalNotFound: true,
 	},
 	logging: {
 		fetches: {
@@ -22,14 +24,14 @@ const config = {
 		ignoreBuildErrors: true,
 	},
 	/**
-	 * Translations are provided via `LocalizedStringProvider`, so they can be removed from the client bundle.
+	 * Only include translations for supported locales.
+	 *
+	 * These are not provided via `LocalizedStringProvider`, because it needs an inline script, which
+	 * is not executed when next.js renders the not-found page on the client.
 	 *
 	 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
 	 */
-	turbopack: localesPlugin.turbopack([
-		{ condition: "browser", locales: [] },
-		{ condition: { not: "browser" }, locales: ["de-DE", "en-US"] },
-	]),
+	turbopack: localesPlugin.turbopack({ locales: ["de-DE", "en-US"] }),
 };
 
 const withI18n = createI18nPlugin("./lib/i18n.ts");

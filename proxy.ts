@@ -8,13 +8,5 @@ const i18nMiddleware = createI18nMiddleware(routing);
 export const proxy = i18nMiddleware;
 
 export const config: ProxyConfig = {
-	matcher: [
-		"/",
-		/**
-		 * Next.js does not support arbitrary expressions for `matcher`.
-		 *
-		 * @see https://github.com/vercel/next.js/issues/56398
-		 */
-		"/(de|en)/:path*",
-	],
+	matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
 };

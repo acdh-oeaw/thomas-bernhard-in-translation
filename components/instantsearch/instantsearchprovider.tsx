@@ -1,9 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { type ReactNode, Suspense } from "react";
 import { InstantSearchNext } from "react-instantsearch-nextjs";
 import type { SearchClient } from "typesense-instantsearch-adapter";
 
+import { LoadingIndicator } from "@/components/loading-indicator";
 import {
 	instantSearchNextAbbreviatedStateMapping,
 	instantSearchNextRefinementInPathnameRouterConfig,
@@ -30,21 +32,26 @@ export function InstantSearchProvider(props: InstantSearchProviderProps): ReactN
 		queryArgsToMenuFields,
 		searchClient,
 	} = props;
+
+	const t = useTranslations("Loading");
+
 	return (
-		<InstantSearchNext
-			indexName={collectionName}
-			routing={{
-				router: instantSearchNextRefinementInPathnameRouterConfig(pageName, pathnameField),
-				stateMapping: instantSearchNextAbbreviatedStateMapping(
-					collectionName,
-					defaultSort,
-					queryArgsToMenuFields,
-					pathnameField,
-				),
-			}}
-			searchClient={searchClient}
-		>
-			{children}
-		</InstantSearchNext>
+		<Suspense fallback={<LoadingIndicator aria-label={t("loading")} className="p-8" />}>
+			<InstantSearchNext
+				indexName={collectionName}
+				routing={{
+					router: instantSearchNextRefinementInPathnameRouterConfig(pageName, pathnameField),
+					stateMapping: instantSearchNextAbbreviatedStateMapping(
+						collectionName,
+						defaultSort,
+						queryArgsToMenuFields,
+						pathnameField,
+					),
+				}}
+				searchClient={searchClient}
+			>
+				{children}
+			</InstantSearchNext>
+		</Suspense>
 	);
 }
