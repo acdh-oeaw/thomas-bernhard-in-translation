@@ -1,5 +1,5 @@
-/* eslint-disable no-restricted-imports */
-/* eslint-disable @next/next/no-img-element */
+/* oxlint-disable no-restricted-imports */
+/* oxlint-disable nextjs/no-img-element */
 
 import { getImageProps, type ImageProps as NextImageProps } from "next/image";
 import type { ReactNode } from "react";
@@ -9,7 +9,7 @@ import { getImageDimensions } from "@/lib/get-image-dimensions";
 interface StaticImageProps extends Omit<NextImageProps, "blurDataURL" | "loader" | "placeholder"> {}
 
 export async function StaticImage(props: StaticImageProps): Promise<ReactNode> {
-	const { alt = "", decoding = "async", fill, height, loading = "lazy", src, width } = props;
+	const { alt, decoding = "async", fill, height, loading = "lazy", src, width } = props;
 
 	const dimensions =
 		typeof src === "object" || fill === true || (width != null && height != null)

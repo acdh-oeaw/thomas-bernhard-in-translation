@@ -2,10 +2,10 @@ import "server-only";
 
 import { createReadStream } from "node:fs";
 import { join } from "node:path";
+import { ReadableStream } from "stream/web";
 
 import { assert } from "@acdh-oeaw/lib";
 import { imageDimensionsFromStream } from "image-dimensions";
-import { ReadableStream } from "stream/web";
 
 const publicFolder = join(process.cwd(), "public");
 
@@ -35,7 +35,7 @@ export async function getImageDimensions(
 
 	const dimensions = src.endsWith(".svg")
 		? await getSvgDimensions(stream as ReadableStream<Uint8Array>)
-		: // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+		: // oxlint-disable-next-line typescript/no-explicit-any
 			await imageDimensionsFromStream(stream as any);
 
 	return dimensions ?? null;

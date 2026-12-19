@@ -11,7 +11,6 @@ const config = {
 	/** Compression is handled by the traefik reverse proxy, see `.github/auto-deploy-values.yaml`. */
 	compress: false,
 	eslint: {
-		dirs: [process.cwd()],
 		ignoreDuringBuilds: true,
 	},
 	logging: {
@@ -28,11 +27,9 @@ const config = {
 		 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
 		 */
 		if (!isServer) {
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
 			config.plugins.push(localesPlugin.webpack({ locales: [] }));
 		}
 
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-return
 		return config;
 	},
 };

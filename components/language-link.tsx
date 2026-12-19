@@ -11,7 +11,7 @@ export function LanguageLink(props: LanguageLinkProps) {
 	return (
 		<AppLink className="lowercase" href={`/languages/${props.language}`}>
 			{
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				// oxlint-disable-next-line typescript/no-explicit-any
 				t(props.language as any)
 			}
 		</AppLink>

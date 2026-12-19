@@ -3,6 +3,7 @@
 import { groupBy } from "@acdh-oeaw/lib";
 import type { MenuItem } from "instantsearch.js/es/connectors/menu/connectMenu";
 import { useTranslations } from "next-intl";
+import { Fragment } from "react";
 import { useMenu } from "react-instantsearch";
 
 import { SingleRefinementDropdown } from "@/components/instantsearch/single-refinement-dropdown";
@@ -24,10 +25,8 @@ function TranslatorsList() {
 		<div>
 			{Object.keys(groups).map((key) => {
 				return (
-					<>
-						<div key={key} className="mt-6 text-4xl font-medium">
-							{key}
-						</div>
+					<Fragment key={key}>
+						<div className="mt-6 text-4xl font-medium">{key}</div>
 						<div className="columns-4">
 							{groups[key]!.map((item: MenuItem, i: number) => {
 								return (
@@ -37,7 +36,7 @@ function TranslatorsList() {
 								);
 							})}
 						</div>
-					</>
+					</Fragment>
 				);
 			})}
 		</div>
@@ -62,7 +61,7 @@ export default function TranslatorsPage() {
 							transformItems: (items) => {
 								return items
 									.map((item) => {
-										// eslint-disable-next-line @typescript-eslint/no-explicit-any
+										// oxlint-disable-next-line typescript/no-explicit-any
 										item.label = tl(item.label as any);
 										return item;
 									})

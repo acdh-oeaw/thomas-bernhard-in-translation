@@ -19,7 +19,7 @@ export function InfiniteScroll(): ReactNode {
 	});
 	const sentinelRef = useRef(null);
 	useEffect(() => {
-		// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		if (sentinelRef.current !== null) {
 			const observer = new IntersectionObserver((entries) => {
 				entries.forEach((entry) => {
@@ -36,9 +36,7 @@ export function InfiniteScroll(): ReactNode {
 				observer.disconnect();
 			};
 		}
-		return () => {
-			return null;
-		};
+		return undefined;
 	}, [isLastPage, showMore]);
 
 	return (

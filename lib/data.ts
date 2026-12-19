@@ -57,10 +57,10 @@ export async function getPublications({
 	query_by = "title, contains.title",
 	page = 1,
 	per_page = 12,
-	sort_by = undefined,
+	sort_by,
 }: {
-	q: string;
-	filter_by: string;
+	q?: string;
+	filter_by?: string;
 	query_by?: string;
 	page?: number;
 	per_page?: number;

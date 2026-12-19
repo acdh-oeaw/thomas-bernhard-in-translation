@@ -52,7 +52,7 @@ function TableRow({ hit }: { hit: Hit<Publication> }) {
 				</div>
 				<div className="lowercase">
 					{
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
+						// oxlint-disable-next-line typescript/no-explicit-any
 						lt(hit.language as any)
 					}
 				</div>

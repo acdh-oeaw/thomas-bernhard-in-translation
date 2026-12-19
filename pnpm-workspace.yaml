@@ -1,6 +1,6 @@
 allowBuilds:
   sharp: true
-  simple-git-hooks: true
+  lefthook: false
   typesense-instantsearch-adapter: true
 
 autoDedupe: true

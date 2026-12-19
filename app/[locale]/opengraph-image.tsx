@@ -1,5 +1,5 @@
-import type { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import type { ImageResponse } from "next/og";
 
 import { MetadataImage } from "@/components/metadata-image";
 import type { Locale } from "@/config/i18n.config";

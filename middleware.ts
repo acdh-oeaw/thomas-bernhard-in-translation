@@ -1,5 +1,5 @@
-import type { MiddlewareConfig } from "next/server";
 import createI18nMiddleware from "next-intl/middleware";
+import type { MiddlewareConfig } from "next/server";
 
 import { defaultLocale, localePrefix, locales } from "@/config/i18n.config";
 

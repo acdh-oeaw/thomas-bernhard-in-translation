@@ -11,9 +11,10 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Button, Input, Label, SearchField, Switch } from "react-aria-components";
+import { Button, Input, Label, SearchField } from "react-aria-components";
 import { useHits, useSearchBox } from "react-instantsearch";
 
+import { SwitchButton, SwitchField, SwitchIndicator } from "@/components/ui/switch";
 import type { Publication } from "@/lib/model";
 
 import { InfiniteScroll } from "./infinitescroll";
@@ -82,18 +83,19 @@ export function Results(props: ResultsProps): ReactNode {
 				</span>
 				<InstantSearchSortBy sortOptions={sortOptions} />
 				{props.children}
-				<Switch
-					className="react-aria-Switch"
+				<SwitchField
 					isSelected={view === "detail"}
 					onChange={(isSelected) => {
 						setView(isSelected ? "detail" : "covers");
 					}}
 				>
-					<LayoutGrid size={18} />
-					<div className="indicator" />
-					<LayoutList size={18} />
-					<span className="sr-only">{t("view.table")}</span>
-				</Switch>
+					<SwitchButton>
+						<LayoutGrid size={18} />
+						<SwitchIndicator />
+						<LayoutList size={18} />
+						<span className="sr-only">{t("view.table")}</span>
+					</SwitchButton>
+				</SwitchField>
 			</div>
 			<div className="relative overflow-y-auto">
 				<div ref={top} className="not-sr-only"></div>

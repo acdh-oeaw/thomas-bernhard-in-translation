@@ -1,5 +1,4 @@
 declare module "*.png" {
-	// eslint-disable-next-line no-restricted-imports
 	import type { StaticImageData } from "next/image";
 
 	const content: StaticImageData;
@@ -8,7 +7,6 @@ declare module "*.png" {
 }
 
 declare module "*.svg" {
-	// eslint-disable-next-line no-restricted-imports
 	import type { StaticImageData } from "next/image";
 
 	const content: StaticImageData;

@@ -25,11 +25,9 @@ const typesenseInstantsearchAdapter = new TypesenseInstantSearchAdapter({
 	},
 });
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 const searchClient = typesenseInstantsearchAdapter.searchClient as unknown as SearchClient;
 
-export interface ThomasBernhardInstantSearchProviderProps
-	extends Partial<InstantSearchProviderProps> {
+export interface ThomasBernhardInstantSearchProviderProps extends Partial<InstantSearchProviderProps> {
 	filters?: string;
 	hitsPerPage?: number;
 }
@@ -45,7 +43,6 @@ export function ThomasBernhardInstantSearchProvider(
 		<InstantSearchProvider
 			collectionName={collectionName}
 			defaultSort="year:asc"
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 			searchClient={searchClient}
 			{...props}
 		>

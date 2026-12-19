@@ -17,7 +17,7 @@ export function InstantSearchSortBy(props: InstantSearchSortByProps): ReactNode 
 
 	const sortByItems = Object.keys(props.sortOptions).map((field) => {
 		return {
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			// oxlint-disable-next-line typescript/no-explicit-any
 			label: t(`sort.${field}` as MessageKeys<any, any>),
 			value: `${collectionName}/sort/${field}`,
 		};
@@ -34,13 +34,15 @@ export function InstantSearchSortBy(props: InstantSearchSortByProps): ReactNode 
 	const SelectedIcon = getIcon(currentRefinement);
 	return (
 		<Select
-			defaultSelectedKey={currentRefinement}
-			onSelectionChange={(selected) => {
+			defaultValue={currentRefinement}
+			onChange={(selected) => {
 				refine(selected as string);
 			}}
 		>
 			<Label className="sr-only">sort order</Label>
 			<SelectTrigger>
+				{/* The icon is looked up, not created during render. */}
+				{/* oxlint-disable-next-line react/static-components */}
 				<SelectedIcon size={20} />
 			</SelectTrigger>
 			<SelectPopover className="w-fit">

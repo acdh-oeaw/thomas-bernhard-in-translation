@@ -8,7 +8,7 @@ const {
 	redirect: _redirect,
 	usePathname,
 	useRouter,
-	// eslint-disable-next-line @typescript-eslint/no-deprecated
+	// oxlint-disable-next-line typescript/no-deprecated
 } = createSharedPathnamesNavigation({
 	locales,
 });

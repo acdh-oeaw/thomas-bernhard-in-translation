@@ -23,7 +23,7 @@ export default function LanguagesPage() {
 							transformItems: (items) => {
 								return items
 									.map((item) => {
-										// eslint-disable-next-line @typescript-eslint/no-explicit-any
+										// oxlint-disable-next-line typescript/no-explicit-any
 										item.label = tl(item.label as any);
 										return item;
 									})

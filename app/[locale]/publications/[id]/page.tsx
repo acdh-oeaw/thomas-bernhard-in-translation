@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 import { BernhardWorkLink } from "@/components/bernhard-links";
 import { InlineList } from "@/components/inline-list";
@@ -73,7 +73,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 					),
 				)
 					.map((cat) => {
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
+						// oxlint-disable-next-line typescript/no-explicit-any
 						return ct(cat as any);
 					})
 					.join(" / ")}
@@ -178,7 +178,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 				<h2 className="pt-10 font-bold lowercase">
 					{t("more_in")}{" "}
 					{
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
+						// oxlint-disable-next-line typescript/no-explicit-any
 						lt(pub.language as any)
 					}
 				</h2>

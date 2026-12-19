@@ -1,8 +1,8 @@
 import typographyPlugin from "@tailwindcss/typography";
 import type { Config } from "tailwindcss";
-import colors from "tailwindcss/colors";
 import animatePlugin from "tailwindcss-animate";
 import reactAriaComponentsPlugin from "tailwindcss-react-aria-components";
+import colors from "tailwindcss/colors";
 
 const config = {
 	content: ["./@(app|components|config|lib|styles)/**/*.@(css|js|ts|tsx)"],

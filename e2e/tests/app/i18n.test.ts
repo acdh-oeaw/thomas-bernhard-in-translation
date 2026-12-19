@@ -72,7 +72,7 @@ test.describe("i18n", () => {
 
 	test("should support switching locale", async ({ createI18n, createImprintPage, page }) => {
 		// @ts-expect-error Single locale could be configured.
-		// eslint-disable-next-line playwright/no-skipped-test, @typescript-eslint/no-unnecessary-condition
+		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		test.skip(locales.length === 1, "Only single locale configured.");
 
 		const { imprintPage, i18n: de } = await createImprintPage("de");

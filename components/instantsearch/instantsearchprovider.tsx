@@ -28,7 +28,6 @@ export function InstantSearchProvider(props: InstantSearchProviderProps): ReactN
 		pageName,
 		pathnameField,
 		queryArgsToMenuFields,
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 		searchClient,
 	} = props;
 	return (
@@ -43,7 +42,6 @@ export function InstantSearchProvider(props: InstantSearchProviderProps): ReactN
 					pathnameField,
 				),
 			}}
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 			searchClient={searchClient}
 		>
 			{children}

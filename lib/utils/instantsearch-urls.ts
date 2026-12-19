@@ -21,7 +21,6 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 					parts.push(routeState[pathnameField]);
 
 					// remove field from state so it isn't also added to queryargs
-					// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
 					delete routeState[pathnameField];
 				}
 			}

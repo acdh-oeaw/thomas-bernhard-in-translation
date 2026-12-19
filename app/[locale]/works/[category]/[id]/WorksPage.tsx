@@ -67,7 +67,7 @@ export function WorksPage(props: WorksPageProps) {
 								transformItems: (items: Array<RefinementListItem>) => {
 									return items
 										.map((item) => {
-											// eslint-disable-next-line @typescript-eslint/no-explicit-any
+											// oxlint-disable-next-line typescript/no-explicit-any
 											item.label = `${tl(item.label as any).toLowerCase()} (${item.count.toString()})`;
 											return item;
 										})

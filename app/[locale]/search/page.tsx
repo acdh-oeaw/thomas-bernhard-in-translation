@@ -18,7 +18,7 @@ function FilterMenu(props: {
 			<div className="mt-4 text-right text-lg font-medium">
 				{
 					// TODO if count == 0, hide altogether
-					// eslint-disable-next-line @typescript-eslint/no-explicit-any
+					// oxlint-disable-next-line typescript/no-explicit-any
 					t(props.attribute.replaceAll(".", "_") as any)
 				}
 			</div>
@@ -62,7 +62,7 @@ export default function SearchPage() {
 							className="lowercase"
 							transformItems={(items) => {
 								return items.map((item) => {
-									// eslint-disable-next-line @typescript-eslint/no-explicit-any
+									// oxlint-disable-next-line typescript/no-explicit-any
 									item.label = tl(item.label as any);
 									return item;
 								});
