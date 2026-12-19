@@ -23,15 +23,22 @@ const config = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	/**
-	 * Only include translations for supported locales.
-	 *
-	 * These are not provided via `LocalizedStringProvider`, because it needs an inline script, which
-	 * is not executed when next.js renders the not-found page on the client.
-	 *
-	 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
-	 */
-	turbopack: localesPlugin.turbopack({ locales: ["de-DE", "en-US"] }),
+	turbopack: {
+		rules: {
+			/**
+			 * Only include translations for supported locales.
+			 *
+			 * These are not provided via `LocalizedStringProvider`, because it needs an inline script, which
+			 * is not executed when next.js renders the not-found page on the client.
+			 *
+			 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
+			 */
+			...localesPlugin.turbopack({ locales: ["de-DE", "en-US"] }).rules,
+			"*.css": {
+				loaders: ["@tailwindcss/turbopack"],
+			},
+		},
+	},
 };
 
 const withI18n = createI18nPlugin("./lib/i18n.ts");

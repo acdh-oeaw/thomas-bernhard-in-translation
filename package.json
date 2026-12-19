@@ -75,7 +75,7 @@
 		"@playwright/test": "^1.66.1",
 		"@react-aria/optimize-locales-plugin": "^2.1.1",
 		"@react-types/shared": "^3.37.1",
-		"@tailwindcss/postcss": "^4.3.5",
+		"@tailwindcss/turbopack": "^4.3.5",
 		"@tailwindcss/typography": "^0.5.20",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
@@ -88,7 +88,6 @@
 		"oxfmt": "^0.83.0",
 		"oxlint": "^1.98.0",
 		"oxlint-tsgolint": "^7.1.2000",
-		"postcss": "^8.5.35",
 		"schema-dts": "^2.1.0",
 		"stylelint": "^18.2.0",
 		"tailwindcss": "^4.3.5",
@@ -107,11 +106,6 @@
 			"not dead",
 			"not op_mini all"
 		]
-	},
-	"postcss": {
-		"plugins": {
-			"@tailwindcss/postcss": {}
-		}
 	},
 	"stylelint": {
 		"extends": "@acdh-oeaw/stylelint-config",
