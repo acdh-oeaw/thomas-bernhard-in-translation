@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { type Hit, Pagination, useHits } from "react-instantsearch";
 
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { Publication } from "@/lib/model";
 
 import { InlineList } from "../inline-list";
@@ -49,12 +50,7 @@ function TableRow({ hit }: { hit: Hit<Publication> }) {
 						})}
 					</InlineList>
 				</div>
-				<div className="lowercase">
-					{
-						// oxlint-disable-next-line typescript/no-explicit-any
-						lt(hit.language as any)
-					}
-				</div>
+				<div className="lowercase">{getLanguageLabel(lt, hit.language)}</div>
 			</div>
 		</div>
 	);

@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 
+import { getLanguageLabel } from "@/lib/get-language-label";
+
 import { AppLink } from "./app-link";
 
 interface LanguageLinkProps {
@@ -10,10 +12,7 @@ export function LanguageLink(props: LanguageLinkProps) {
 	const t = useTranslations("Languages");
 	return (
 		<AppLink className="lowercase" href={`/languages/${props.language}`}>
-			{
-				// oxlint-disable-next-line typescript/no-explicit-any
-				t(props.language as any)
-			}
+			{getLanguageLabel(t, props.language)}
 		</AppLink>
 	);
 }

@@ -7,6 +7,7 @@ import { SingleRefinementDropdown } from "@/components/instantsearch/single-refi
 import { SingleRefinementList } from "@/components/instantsearch/single-refinement-list";
 import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";
 import { MainContent } from "@/components/main-content";
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { BernhardWork, Category } from "@/lib/model";
 
 interface WorksPageProps {
@@ -67,8 +68,7 @@ export function WorksPage(props: WorksPageProps) {
 								transformItems: (items: Array<RefinementListItem>) => {
 									return items
 										.map((item) => {
-											// oxlint-disable-next-line typescript/no-explicit-any
-											item.label = `${tl(item.label as any).toLowerCase()} (${item.count.toString()})`;
+											item.label = `${getLanguageLabel(tl, item.label).toLowerCase()} (${item.count.toString()})`;
 											return item;
 										})
 										.sort((a, b) => {

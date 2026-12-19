@@ -7,6 +7,7 @@ import { Results } from "@/components/instantsearch/results";
 import { SingleRefinementList } from "@/components/instantsearch/single-refinement-list";
 import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";
 import { MainContent } from "@/components/main-content";
+import { getLanguageLabel } from "@/lib/get-language-label";
 
 export function LanguagesPage(): ReactNode {
 	const t = useTranslations("LanguagesPage");
@@ -26,8 +27,7 @@ export function LanguagesPage(): ReactNode {
 								transformItems: (items) => {
 									return items
 										.map((item) => {
-											// oxlint-disable-next-line typescript/no-explicit-any
-											item.label = tl(item.label as any);
+											item.label = getLanguageLabel(tl, item.label);
 											return item;
 										})
 										.sort((a, b) => {

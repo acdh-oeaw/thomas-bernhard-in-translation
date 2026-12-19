@@ -9,6 +9,7 @@ import { SingleRefinementDropdown } from "@/components/instantsearch/single-refi
 import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";
 import { MainContent } from "@/components/main-content";
 import { TranslatorLink } from "@/components/translator-link";
+import { getLanguageLabel } from "@/lib/get-language-label";
 
 function TranslatorsList() {
 	const { items } = useMenu({
@@ -60,8 +61,7 @@ export default function TranslatorsPage() {
 							transformItems: (items) => {
 								return items
 									.map((item) => {
-										// oxlint-disable-next-line typescript/no-explicit-any
-										item.label = tl(item.label as any);
+										item.label = getLanguageLabel(tl, item.label);
 										return item;
 									})
 									.sort((a, b) => {

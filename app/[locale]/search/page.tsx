@@ -6,9 +6,11 @@ import { Menu, type MenuProps } from "react-instantsearch";
 
 import { Results } from "@/components/instantsearch/results";
 import { MainContent } from "@/components/main-content";
+import { getLanguageLabel } from "@/lib/get-language-label";
 
 function FilterMenu(props: {
 	attribute: string;
+	label: string;
 	className?: string;
 	transformItems?: MenuProps["transformItems"];
 }) {
@@ -16,11 +18,8 @@ function FilterMenu(props: {
 	return (
 		<>
 			<div className="mt-4 text-right text-lg font-medium">
-				{
-					// TODO if count == 0, hide altogether
-					// oxlint-disable-next-line typescript/no-explicit-any
-					t(props.attribute.replaceAll(".", "_") as any)
-				}
+				{/* TODO if count == 0, hide altogether */}
+				{props.label}
 			</div>
 			<Menu
 				attribute={props.attribute}
@@ -49,21 +48,25 @@ function FilterMenu(props: {
 }
 
 export default function SearchPage() {
+	const t = useTranslations("SearchPage");
 	const tl = useTranslations("Languages");
 	return (
 		<MainContent>
 			<div className="grid h-full grid-cols-[25%_75%] gap-6 px-2">
 				<div className="relative h-full">
 					<div className="absolute size-full overflow-y-auto px-2">
-						<FilterMenu attribute="contains.work.short_title" />
+						<FilterMenu
+							attribute="contains.work.short_title"
+							label={t("contains_work_short_title")}
+						/>
 
 						<FilterMenu
 							attribute="language"
+							label={t("language")}
 							className="lowercase"
 							transformItems={(items) => {
 								return items.map((item) => {
-									// oxlint-disable-next-line typescript/no-explicit-any
-									item.label = tl(item.label as any);
+									item.label = getLanguageLabel(tl, item.label);
 									return item;
 								});
 							}}
@@ -76,7 +79,10 @@ export default function SearchPage() {
 							// <FilterMenu attribute="contains.work.category" />
 						}
 
-						<FilterMenu attribute="contains.translators.name" />
+						<FilterMenu
+							attribute="contains.translators.name"
+							label={t("contains_translators_name")}
+						/>
 					</div>
 				</div>
 				<Results />

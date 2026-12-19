@@ -1,5 +1,5 @@
 import { ArrowUpDown, type LucideIcon } from "lucide-react";
-import { type MessageKeys, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Label } from "react-aria-components";
 import { useSortBy } from "react-instantsearch";
@@ -8,17 +8,18 @@ import { collectionName } from "@/lib/data";
 
 import { Select, SelectContent, SelectItem, SelectPopover, SelectTrigger } from "../ui/select";
 
+type SortField = keyof Messages["InstantSearch"]["sort"];
+
 interface InstantSearchSortByProps {
-	sortOptions: Record<string, LucideIcon>;
+	sortOptions: Partial<Record<SortField, LucideIcon>>;
 }
 
 export function InstantSearchSortBy(props: InstantSearchSortByProps): ReactNode {
 	const t = useTranslations("InstantSearch");
 
-	const sortByItems = Object.keys(props.sortOptions).map((field) => {
+	const sortByItems = (Object.keys(props.sortOptions) as Array<SortField>).map((field) => {
 		return {
-			// oxlint-disable-next-line typescript/no-explicit-any
-			label: t(`sort.${field}` as MessageKeys<any, any>),
+			label: t(`sort.${field}`),
 			value: `${collectionName}/sort/${field}`,
 		};
 	});
@@ -28,7 +29,7 @@ export function InstantSearchSortBy(props: InstantSearchSortByProps): ReactNode 
 	});
 
 	const getIcon = (value: string): LucideIcon => {
-		return props.sortOptions[value.split("/")[2]!] ?? ArrowUpDown;
+		return props.sortOptions[value.split("/")[2] as SortField] ?? ArrowUpDown;
 	};
 
 	const SelectedIcon = getIcon(currentRefinement);

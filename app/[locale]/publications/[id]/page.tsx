@@ -11,6 +11,7 @@ import { ClickablePublicationThumbnail, PublicationCover } from "@/components/pu
 import { PublisherLink } from "@/components/publisher-link";
 import { TranslatorLink } from "@/components/translator-link";
 import { getPublication, getSameLanguagePublications } from "@/lib/data";
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { Publication, Translator } from "@/lib/model";
 
 import { NameValue, PublicationDetails } from "./PublicationDetails";
@@ -73,13 +74,12 @@ export default async function PublicationPage(props: PublicationPageProps) {
 				{Array.from(
 					new Set(
 						pub.contains.flatMap((t) => {
-							return t.work.category;
+							return t.work.category ?? [];
 						}),
 					),
 				)
 					.map((cat) => {
-						// oxlint-disable-next-line typescript/no-explicit-any
-						return ct(cat as any);
+						return ct(cat);
 					})
 					.join(" / ")}
 			</p>
@@ -167,11 +167,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 			<section>
 				<h2 className="pt-10 font-bold lowercase">
-					{t("more_in")}{" "}
-					{
-						// oxlint-disable-next-line typescript/no-explicit-any
-						lt(pub.language as any)
-					}
+					{t("more_in")} {getLanguageLabel(lt, pub.language)}
 				</h2>
 				<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
 					<PublicationThumbnails className="flex" publications={getSameLanguagePublications(pub)} />
