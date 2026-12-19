@@ -18,3 +18,14 @@ test.describe("search page", () => {
 		await expect(page.getByRole("searchbox")).toHaveValue("alte meister");
 	});
 });
+
+test.describe("works page", () => {
+	test("should display first page of results when selecting a work", async ({ page }) => {
+		await page.goto("/en/works/novellas", { waitUntil: "networkidle" });
+		await page.getByRole("main").locator("label:has(input[type=radio])").last().click();
+		await expect(page).toHaveURL(/\/en\/works\/novellas\/\d+$/);
+		await page.waitForLoadState("networkidle");
+		await expect(page).toHaveURL(/\/en\/works\/novellas\/\d+$/);
+		await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
+	});
+});
