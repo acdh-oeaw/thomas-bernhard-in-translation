@@ -1,4 +1,3 @@
-import "tailwindcss/tailwind.css";
 import "@/styles/index.css";
 
 import { cn } from "@acdh-oeaw/style-variants";

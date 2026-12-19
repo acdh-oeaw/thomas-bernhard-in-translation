@@ -46,7 +46,7 @@ export default function TranslatorsPage() {
 	const t = useTranslations("TranslatorsPage");
 	const tl = useTranslations("Languages");
 	return (
-		<MainContent className="mx-auto w-screen max-w-screen-lg p-6">
+		<MainContent className="mx-auto w-screen max-w-(--breakpoint-lg) p-6">
 			<ThomasBernhardInstantSearchProvider
 				filters="contains.has_translators:true"
 				queryArgsToMenuFields={{ language: "language" }}

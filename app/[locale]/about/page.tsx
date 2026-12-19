@@ -37,8 +37,8 @@ export default async function AboutPage() {
 	}
 
 	return (
-		<MainContent className="mx-auto w-full max-w-screen-lg p-4">
-			<section dangerouslySetInnerHTML={{ __html: html }} className="prose" />
+		<MainContent className="mx-auto w-full max-w-(--breakpoint-lg) p-4">
+			<section dangerouslySetInnerHTML={{ __html: html }} className="prose max-w-none" />
 			<div className="flex flex-row flex-wrap items-center justify-center">
 				<div className="mt-3 flex flex-col items-center gap-3">
 					<Link href="https://www.suhrkamp.de/" target="_blank">

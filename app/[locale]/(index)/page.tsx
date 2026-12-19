@@ -34,9 +34,9 @@ export default async function IndexPage() {
 	});
 	return (
 		<MainContent>
-			<section className="mx-auto grid w-full max-w-screen-lg items-start justify-items-center gap-3 px-4 py-8 text-center md:py-12">
+			<section className="mx-auto grid w-full max-w-(--breakpoint-lg) items-start justify-items-center gap-3 px-4 py-8 text-center md:py-12">
 				<h1 className="sr-only">{t("title")}</h1>
-				<div className="mx-auto w-full max-w-screen-md text-pretty text-lg text-on-muted sm:text-xl">
+				<div className="mx-auto w-full max-w-(--breakpoint-md) text-lg text-pretty text-on-muted sm:text-xl">
 					{t("lead-in")}
 				</div>
 				<PublicationGrid publications={pubs} />

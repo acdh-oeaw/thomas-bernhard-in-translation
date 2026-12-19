@@ -64,12 +64,12 @@ function TBPagination(): ReactNode {
 	return (
 		<Pagination
 			classNames={{
-				disabledItem: "text-[--color-on-secondary] bg-[--color-secondary]",
-				item: "min-w-10 mx-0.5 text-[--color-link]",
-				link: "border text-center inline-block py-1 px-2 rounded w-full",
+				disabledItem: "text-on-secondary bg-secondary",
+				item: "min-w-10 mx-0.5 text-link",
+				link: "border text-center inline-block py-1 px-2 rounded-sm w-full",
 				list: "flex",
 				root: "w-fit self-center justify-self-center my-1",
-				selectedItem: "text-[--color-primary] border border-[--color-focus-ring] rounded",
+				selectedItem: "text-primary border border-focus-ring rounded-sm",
 			}}
 		/>
 	);

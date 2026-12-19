@@ -19,7 +19,7 @@ export default defineConfig({
 	},
 	sortPackageJson: false,
 	sortTailwindcss: {
-		config: "./tailwind.config.ts",
 		functions: ["cn", "styles"],
+		stylesheet: "./styles/index.css",
 	},
 });

@@ -1,145 +1,211 @@
-*,
-*::after,
-*::before {
-	margin: 0;
-	padding: 0;
-	border-color: theme("colors.border");
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
+@plugin "tailwindcss-react-aria-components";
+
+@source "../{app,components,config,lib}/**/*.{ts,tsx}";
+
+/** Replaced by a custom container below. */
+@source not inline("container");
+
+@custom-variant dark (&:where([data-ui-color-scheme="dark"] *));
+
+@theme {
+	--breakpoint-xs: 30rem;
+	--breakpoint-3xl: 120rem;
+	--font-body: var(--_font-body, ui-sans-serif), system-ui, sans-serif;
+	--font-heading: var(--_font-heading, var(--_font-body, ui-sans-serif)), system-ui, sans-serif;
+	--color-neutral-0: var(--color-white);
+	--color-neutral-50: var(--color-zinc-50);
+	--color-neutral-100: var(--color-zinc-100);
+	--color-neutral-200: var(--color-zinc-200);
+	--color-neutral-300: var(--color-zinc-300);
+	--color-neutral-400: var(--color-zinc-400);
+	--color-neutral-500: var(--color-zinc-500);
+	--color-neutral-600: var(--color-zinc-600);
+	--color-neutral-700: var(--color-zinc-700);
+	--color-neutral-800: var(--color-zinc-800);
+	--color-neutral-900: var(--color-zinc-900);
+	--color-neutral-950: var(--color-zinc-950);
+	--color-neutral-1000: var(--color-black);
+	--color-link: var(--color-slate-500);
+	--color-link-active: var(--color-slate-900);
+	--color-link-hover: var(--color-slate-700);
+	--color-background: var(--color-neutral-0);
+	--color-on-background: var(--color-neutral-950);
+	--color-surface: var(--color-neutral-0);
+	--color-on-surface: var(--color-neutral-950);
+	--color-overlay: var(--color-neutral-0);
+	--color-on-overlay: var(--color-neutral-950);
+	--color-primary: var(--color-neutral-900);
+	--color-on-primary: var(--color-neutral-50);
+	--color-secondary: var(--color-neutral-100);
+	--color-on-secondary: var(--color-neutral-900);
+	--color-muted: var(--color-neutral-100);
+	--color-on-muted: var(--color-neutral-500);
+	--color-accent: var(--color-neutral-100);
+	--color-on-accent: var(--color-neutral-900);
+	--color-negative: var(--color-red-500);
+	--color-on-negative: var(--color-neutral-50);
+	--color-positive: var(--color-green-500);
+	--color-on-positive: var(--color-neutral-50);
+	--color-notice: var(--color-orange-500);
+	--color-on-notice: var(--color-neutral-50);
+	--color-informative: var(--color-sky-500);
+	--color-on-informative: var(--color-neutral-50);
+	--color-border: var(--color-neutral-200);
+	--color-input: var(--color-neutral-200);
+	--color-focus-ring: var(--color-neutral-950);
 }
 
-:root,
-body {
-	height: 100%;
+@layer base {
+	/** Scale up hit targets on high resolution mobile devices. */
+	@media (resolution >= 200dpi) {
+		:root {
+			font-size: 18px;
+		}
+	}
+
+	*,
+	*::after,
+	*::before {
+		border-color: var(--color-border);
+	}
+
+	:root,
+	body {
+		height: 100%;
+	}
+
+	:root {
+		color-scheme: light;
+		background-color: var(--color-background);
+		color: var(--color-on-background);
+		font-family: var(--font-body);
+		font-synthesis: none;
+		overflow-wrap: break-word;
+		text-rendering: optimizeLegibility;
+		text-size-adjust: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	:root[data-ui-color-scheme="dark"] {
+		--color-link: var(--color-slate-400);
+		--color-link-active: var(--color-slate-100);
+		--color-link-hover: var(--color-slate-300);
+		--color-background: var(--color-neutral-950);
+		--color-on-background: var(--color-neutral-50);
+		--color-surface: var(--color-neutral-950);
+		--color-on-surface: var(--color-neutral-50);
+		--color-overlay: var(--color-neutral-950);
+		--color-on-overlay: var(--color-neutral-50);
+		--color-primary: var(--color-neutral-50);
+		--color-on-primary: var(--color-neutral-900);
+		--color-secondary: var(--color-neutral-800);
+		--color-on-secondary: var(--color-neutral-50);
+		--color-muted: var(--color-neutral-800);
+		--color-on-muted: var(--color-neutral-400);
+		--color-accent: var(--color-neutral-800);
+		--color-on-accent: var(--color-neutral-50);
+		--color-negative: var(--color-red-900);
+		--color-on-negative: var(--color-red-50);
+		--color-positive: var(--color-green-900);
+		--color-on-positive: var(--color-green-50);
+		--color-notice: var(--color-orange-900);
+		--color-on-notice: var(--color-orange-50);
+		--color-informative: var(--color-sky-900);
+		--color-on-informative: var(--color-sky-50);
+		--color-border: var(--color-neutral-800);
+		--color-input: var(--color-neutral-800);
+		--color-focus-ring: var(--color-neutral-300);
+
+		color-scheme: dark;
+	}
+
+	:focus {
+		outline-color: transparent;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-focus-ring);
+		outline-offset: 2px;
+	}
+
+	a {
+		text-underline-offset: 0.15em;
+	}
+
+	blockquote {
+		text-wrap: balance;
+	}
+
+	:where(h1, h2, h3, h4, h5, h6) {
+		font-family: var(--font-heading);
+		text-wrap: balance;
+	}
+
+	iframe {
+		border: 0;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	table {
+		font-variant-numeric: tabular-nums;
+	}
+
+	textarea {
+		min-block-size: 3lh;
+		field-sizing: content;
+	}
+
+	[id] {
+		scroll-margin-block-start: 2ex;
+	}
+
+	input[type="search"]::-webkit-search-decoration {
+		display: none;
+	}
+
+	input[type="search"]::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	input[type="search"]::-webkit-search-results-button {
+		display: none;
+	}
+
+	input[type="search"]::-webkit-search-results-decoration {
+		display: none;
+	}
+
+	button,
+	[role="button"] {
+		cursor: pointer;
+	}
+
+	:disabled {
+		cursor: default;
+	}
+
+	::placeholder {
+		color: var(--color-gray-400);
+	}
 }
 
-:root {
-	background-color: theme("colors.background");
-	color: theme("colors.on-background");
-	font-family: theme("fontFamily.body");
-	font-synthesis: none;
-	overflow-wrap: break-word;
-	text-rendering: optimizeLegibility;
-	text-size-adjust: none;
-	-webkit-tap-highlight-color: transparent;
-}
+@layer components {
+	:where(.container) {
+		width: 100%;
+		max-width: var(--container-width, var(--breakpoint-2xl));
+		margin-inline: auto;
+		padding-inline: --spacing(4);
 
-/* stylelint-disable-next-line no-duplicate-selectors */
-:root {
-	--color-link: theme("colors.slate.500");
-	--color-link-active: theme("colors.slate.900");
-	--color-link-hover: theme("colors.slate.700");
-	--color-background: theme("colors.neutral.0");
-	--color-on-background: theme("colors.neutral.950");
-	--color-surface: theme("colors.neutral.0");
-	--color-on-surface: theme("colors.neutral.950");
-	--color-overlay: theme("colors.neutral.0");
-	--color-on-overlay: theme("colors.neutral.950");
-	--color-primary: theme("colors.neutral.900");
-	--color-on-primary: theme("colors.neutral.50");
-	--color-secondary: theme("colors.neutral.100");
-	--color-on-secondary: theme("colors.neutral.900");
-	--color-muted: theme("colors.neutral.100");
-	--color-on-muted: theme("colors.neutral.500");
-	--color-accent: theme("colors.neutral.100");
-	--color-on-accent: theme("colors.neutral.900");
-	--color-negative: theme("colors.red.500");
-	--color-on-negative: theme("colors.neutral.50");
-	--color-positive: theme("colors.green.500");
-	--color-on-positive: theme("colors.neutral.50");
-	--color-notice: theme("colors.orange.500");
-	--color-on-notice: theme("colors.neutral.50");
-	--color-informative: theme("colors.sky.500");
-	--color-on-informative: theme("colors.neutral.50");
-	--color-border: theme("colors.neutral.200");
-	--color-input: theme("colors.neutral.200");
-	--color-focus-ring: theme("colors.neutral.950");
-
-	color-scheme: light;
-}
-
-:root[data-ui-color-scheme="dark"] {
-	--color-link: theme("colors.slate.400");
-	--color-link-active: theme("colors.slate.100");
-	--color-link-hover: theme("colors.slate.300");
-	--color-background: theme("colors.neutral.950");
-	--color-on-background: theme("colors.neutral.50");
-	--color-surface: theme("colors.neutral.950");
-	--color-on-surface: theme("colors.neutral.50");
-	--color-overlay: theme("colors.neutral.950");
-	--color-on-overlay: theme("colors.neutral.50");
-	--color-primary: theme("colors.neutral.50");
-	--color-on-primary: theme("colors.neutral.900");
-	--color-secondary: theme("colors.neutral.800");
-	--color-on-secondary: theme("colors.neutral.50");
-	--color-muted: theme("colors.neutral.800");
-	--color-on-muted: theme("colors.neutral.400");
-	--color-accent: theme("colors.neutral.800");
-	--color-on-accent: theme("colors.neutral.50");
-	--color-negative: theme("colors.red.900");
-	--color-on-negative: theme("colors.red.50");
-	--color-positive: theme("colors.green.900");
-	--color-on-positive: theme("colors.green.50");
-	--color-notice: theme("colors.orange.900");
-	--color-on-notice: theme("colors.orange.50");
-	--color-informative: theme("colors.sky.900");
-	--color-on-informative: theme("colors.sky.50");
-	--color-border: theme("colors.neutral.800");
-	--color-input: theme("colors.neutral.800");
-	--color-focus-ring: theme("colors.neutral.300");
-
-	color-scheme: dark;
-}
-
-:focus {
-	outline-color: transparent;
-}
-
-:focus-visible {
-	outline: 2px solid theme("colors.focus-ring");
-	outline-offset: 2px;
-}
-
-a {
-	text-underline-offset: 0.15em;
-}
-
-blockquote {
-	text-wrap: balance;
-}
-
-:where(h1, h2, h3, h4, h5, h6) {
-	font-family: theme("fontFamily.heading");
-	text-wrap: balance;
-}
-
-iframe {
-	border: 0;
-}
-
-p {
-	text-wrap: pretty;
-}
-
-table {
-	font-variant-numeric: tabular-nums;
-}
-
-textarea {
-	min-block-size: 3lh;
-	field-sizing: content;
-}
-
-[id] {
-	scroll-margin-block-start: 2ex;
-}
-
-:where(.container) {
-	width: 100%;
-	max-width: var(--container-width, theme("screens.2xl"));
-	margin-inline: auto;
-	padding-inline: theme("padding.4");
-
-	@media screen("md") {
-		padding-inline: theme("padding.8");
+		@variant md {
+			padding-inline: --spacing(8);
+		}
 	}
 }
 
@@ -154,13 +220,7 @@ textarea {
 	}
 }
 
-/** Scale up hit targets on high resolution mobile devices. */
-@media (resolution >= 200dpi) {
-	:root {
-		font-size: 18px;
-	}
-}
-
+/** Not in a layer, because these need to override the defaults set by the typography plugin. */
 .prose {
 	--tw-prose-body: var(--color-neutral-700);
 	--tw-prose-headings: var(--color-neutral-900);
@@ -197,20 +257,4 @@ textarea {
 	--tw-prose-pre-bg: color-mix(in sRGB, var(--color-neutral-1000) 50%, transparent);
 	--tw-prose-th-borders: var(--color-neutral-600);
 	--tw-prose-td-borders: var(--color-neutral-700);
-}
-
-input[type="search"]::-webkit-search-decoration {
-	display: none;
-}
-
-input[type="search"]::-webkit-search-cancel-button {
-	display: none;
-}
-
-input[type="search"]::-webkit-search-results-button {
-	display: none;
-}
-
-input[type="search"]::-webkit-search-results-decoration {
-	display: none;
 }

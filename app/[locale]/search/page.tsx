@@ -27,12 +27,12 @@ function FilterMenu(props: {
 				classNames={{
 					count: 'before:content-["("] after:content-[")"]',
 					disabledShowMore: "hidden",
-					item: "leading-tight pb-2 hover:text-[--color-link-hover]",
+					item: "leading-tight pb-2 hover:text-link-hover",
 					label: cn("px-1", props.className),
-					list: "text-[--color-link]",
+					list: "text-link",
 					root: "py-2 text-right",
-					selectedItem: "font-bold text-[--color-link-active]",
-					showMore: "text-sm pb-4 text-[--color-link] hover:text-[--color-link-hover]",
+					selectedItem: "font-bold text-link-active",
+					showMore: "text-sm pb-4 text-link hover:text-link-hover",
 				}}
 				showMore={true}
 				showMoreLimit={25}

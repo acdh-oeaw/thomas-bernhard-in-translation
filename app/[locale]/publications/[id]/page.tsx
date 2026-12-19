@@ -68,7 +68,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 	return (
 		<MainContent className="mx-auto w-fit max-w-fit p-8">
-			<h1 className="max-w-screen-lg text-3xl font-bold">{pub.title}</h1>
+			<h1 className="max-w-(--breakpoint-lg) text-3xl font-bold">{pub.title}</h1>
 			<p className="py-3 lowercase italic">
 				{Array.from(
 					new Set(

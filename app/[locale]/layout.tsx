@@ -1,4 +1,3 @@
-import "tailwindcss/tailwind.css";
 import "@/styles/index.css";
 
 import { pick } from "@acdh-oeaw/lib";

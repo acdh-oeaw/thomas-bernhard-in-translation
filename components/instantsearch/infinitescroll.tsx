@@ -44,7 +44,7 @@ export function InfiniteScroll(): ReactNode {
 		<div className="absolute grid w-full grid-rows-[1fr_auto]">
 			<PublicationGrid publications={items} />
 			{isLastPage ? (
-				<hr className="mx-auto my-12 w-1/4 border-[--color-primary]" />
+				<hr className="mx-auto my-12 w-1/4 border-primary" />
 			) : (
 				<div ref={sentinelRef} className="text-center">
 					<Button

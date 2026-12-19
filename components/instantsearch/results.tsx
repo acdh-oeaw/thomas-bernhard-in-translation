@@ -48,7 +48,7 @@ export function Results(props: ResultsProps): ReactNode {
 
 	return (
 		<div className="grid h-full grid-rows-[auto_1fr]">
-			<div className="flex flex-wrap place-content-between items-center justify-end gap-6 py-3 pl-1 pr-6">
+			<div className="flex flex-wrap place-content-between items-center justify-end gap-6 py-3 pr-6 pl-1">
 				<QueryField />
 				<span className="ml-5 grow">
 					<InstantSearchStats />
@@ -93,7 +93,10 @@ function QueryField(): ReactNode {
 		>
 			<Search size={20} />
 			<Label className="sr-only">{t("query_label")}</Label>
-			<Input className="mx-2 rounded-sm border-2 p-1 pl-2" placeholder={t("query_placeholder")} />
+			<Input
+				className="mx-2 rounded-xs border-2 bg-[field] p-1 pl-2"
+				placeholder={t("query_placeholder")}
+			/>
 			<Button
 				onPress={() => {
 					refine("");

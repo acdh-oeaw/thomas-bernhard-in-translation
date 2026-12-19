@@ -27,7 +27,7 @@ export default async function ImprintPage(): Promise<ReactNode> {
 	const t = await getTranslations("ImprintPage");
 
 	return (
-		<MainContent className="container prose mx-auto w-full max-w-screen-md py-8">
+		<MainContent className="container mx-auto prose w-full max-w-(--breakpoint-md) py-8">
 			<ImprintPageContent locale={locale} title={t("title")} />
 		</MainContent>
 	);
@@ -44,7 +44,7 @@ async function ImprintPageContent(props: ImprintPageContentProps): Promise<React
 	const html = await getImprintHtml(locale);
 
 	return (
-		<div className="prose mx-auto w-full max-w-screen-md">
+		<div className="mx-auto prose w-full max-w-(--breakpoint-md)">
 			<PageTitle>{title}</PageTitle>
 			<div dangerouslySetInnerHTML={{ __html: html }} />
 		</div>

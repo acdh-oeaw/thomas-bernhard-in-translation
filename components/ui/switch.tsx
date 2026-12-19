@@ -32,7 +32,7 @@ export function SwitchIndicator({
 		<span
 			aria-hidden={true}
 			className={cn(
-				"w-9 rounded-full border-2 border-primary bg-background outline-2 outline-offset-2 outline-focus-ring transition group-focus-visible:outline group-pressed:border-muted group-selected:bg-primary group-selected:group-pressed:border-transparent group-selected:group-pressed:bg-primary/80",
+				"w-9 rounded-full border-2 border-primary bg-background outline-offset-2 outline-focus-ring transition group-focus-visible:outline-2 group-pressed:border-muted group-selected:bg-primary group-selected:group-pressed:border-transparent group-selected:group-pressed:bg-primary/80",
 				className,
 			)}
 			{...props}
