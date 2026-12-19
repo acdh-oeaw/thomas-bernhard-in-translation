@@ -4,6 +4,11 @@ import localesPlugin from "@react-aria/optimize-locales-plugin";
 import createI18nPlugin from "next-intl/plugin";
 
 import { env } from "./config/env.config.js";
+import { locales } from "./config/i18n.config.ts";
+
+const languages = locales.map((locale) => {
+	return new Intl.Locale(locale).language;
+});
 
 /** @type {NextConfig} */
 const config = {
@@ -26,14 +31,14 @@ const config = {
 	turbopack: {
 		rules: {
 			/**
-			 * Only include translations for supported locales.
+			 * Only include translations for supported languages.
 			 *
 			 * These are not provided via `LocalizedStringProvider`, because it needs an inline script, which
 			 * is not executed when next.js renders the not-found page on the client.
 			 *
 			 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
 			 */
-			...localesPlugin.turbopack({ locales: ["de-DE", "en-US"] }).rules,
+			...localesPlugin.turbopack({ locales: languages }).rules,
 			"*.css": {
 				loaders: ["@tailwindcss/turbopack"],
 			},
