@@ -10,7 +10,7 @@ import {
 
 import { focusRing } from "@/components/ui/focus-ring";
 
-export const buttonStyles = compose(
+const buttonStyles = compose(
 	focusRing,
 	styles({
 		base: "inline-flex cursor-default items-center justify-center rounded-md font-medium whitespace-nowrap transition",
@@ -43,7 +43,7 @@ export const buttonStyles = compose(
 	}),
 );
 
-export type ButtonVariantProps = GetVariantProps<typeof buttonStyles>;
+type ButtonVariantProps = GetVariantProps<typeof buttonStyles>;
 
 export interface ButtonProps extends AriaButtonProps, ButtonVariantProps {
 	ref?: Ref<HTMLButtonElement>;

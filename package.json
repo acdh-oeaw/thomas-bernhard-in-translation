@@ -47,7 +47,6 @@
 		"@acdh-oeaw/validate-env": "^0.4.0",
 		"client-only": "^0.0.1",
 		"fast-glob": "^3.3.3",
-		"image-dimensions": "^2.6.0",
 		"lucide-react": "^1.94.0",
 		"next": "^16.5.3",
 		"next-intl": "^4.17.4",

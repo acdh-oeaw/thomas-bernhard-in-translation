@@ -42,7 +42,7 @@ export interface Publication {
 	has_image: boolean; // redundant, derived from 'images' (workaround for https://github.com/typesense/typesense/issues/790)
 }
 
-export interface Translation {
+interface Translation {
 	id: number;
 	title: string; // title of the translation
 	work: BernhardWork;

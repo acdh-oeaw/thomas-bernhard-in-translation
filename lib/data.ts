@@ -3,7 +3,7 @@ import { Client, Errors } from "typesense";
 import { env } from "@/config/env.config";
 import type { BernhardWork, Category, Publication } from "@/lib/model";
 
-export const client = new Client({
+const client = new Client({
 	nodes: [
 		{
 			host: env.NEXT_PUBLIC_TYPESENSE_HOST,

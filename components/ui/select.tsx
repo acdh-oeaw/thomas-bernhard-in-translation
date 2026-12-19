@@ -2,12 +2,10 @@
 
 import { cn } from "@acdh-oeaw/style-variants";
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
 	Button as AriaButton,
 	type ButtonProps as AriaButtonProps,
-	Collection as AriaCollection,
-	Header as AriaHeader,
 	ListBox as AriaListBox,
 	ListBoxItem as AriaListBoxItem,
 	type ListBoxItemProps as AriaListBoxItemProps,
@@ -17,13 +15,9 @@ import {
 	Select as AriaSelect,
 	SelectValue as AriaSelectValue,
 	type SelectValueProps as AriaSelectValueProps,
-	Separator as AriaSeparator,
-	type SeparatorProps as AriaSeparatorProps,
 } from "react-aria-components";
 
 export const Select = AriaSelect;
-
-export const SelectCollection = AriaCollection;
 
 export function SelectValue<T extends object>({
 	className,
@@ -88,13 +82,6 @@ export function SelectContent<T extends object>({
 	return <AriaListBox className={cn("p-1", className)} {...props} />;
 }
 
-export function SelectHeader({
-	className,
-	...props
-}: ComponentPropsWithoutRef<typeof AriaHeader>): ReactNode {
-	return <AriaHeader className={cn("px-2 py-1.5 text-sm font-semibold", className)} {...props} />;
-}
-
 export function SelectItem({ className, children, ...props }: AriaListBoxItemProps): ReactNode {
 	return (
 		<AriaListBoxItem
@@ -121,9 +108,3 @@ export function SelectItem({ className, children, ...props }: AriaListBoxItemPro
 		</AriaListBoxItem>
 	);
 }
-
-export function SelectSeparator({ className, ...props }: AriaSeparatorProps): ReactNode {
-	return <AriaSeparator className={cn("-mx-1 my-1 h-px bg-muted", className)} {...props} />;
-}
-
-export type { AriaPopoverProps as SelectPopoverProps };

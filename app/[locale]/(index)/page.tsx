@@ -1,27 +1,8 @@
-import type { Metadata, ResolvingMetadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { MainContent } from "@/components/main-content";
 import { PublicationGrid } from "@/components/publication-grid";
 import { getPublications } from "@/lib/data";
-
-export async function generateMetadata(
-	_props: Record<string, never>,
-	_parent: ResolvingMetadata,
-): Promise<Metadata> {
-	const _t = await getTranslations("IndexPage");
-
-	const metadata: Metadata = {
-		/**
-		 * Fall back to `title.default` from `layout.tsx`.
-		 *
-		 * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata#title
-		 */
-		// title: undefined,
-	};
-
-	return metadata;
-}
 
 export default async function IndexPage() {
 	const t = await getTranslations("IndexPage");
