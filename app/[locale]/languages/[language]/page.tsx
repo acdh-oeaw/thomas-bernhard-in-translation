@@ -1,41 +1,25 @@
-"use client";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
-import { useTranslations } from "next-intl";
+import { LanguagesPage } from "../languages-page";
 
-import { Results } from "@/components/instantsearch/results";
-import { SingleRefinementList } from "@/components/instantsearch/single-refinement-list";
-import { MainContent } from "@/components/main-content";
+interface RefinedLanguagesPageProps {
+	params: Promise<{
+		language: string;
+	}>;
+}
 
-export default function LanguagesPage() {
-	const t = useTranslations("LanguagesPage");
-	const tl = useTranslations("Languages");
-	// TODO validate 'language' param?
-	return (
-		<MainContent>
-			<div className="grid h-full grid-cols-[25%_75%] gap-6 px-2">
-				<div className="relative h-full">
-					<SingleRefinementList
-						allLabel={t("all languages")}
-						attribute={"language"}
-						className="lowercase"
-						pathname="languages"
-						refinementArgs={{
-							transformItems: (items) => {
-								return items
-									.map((item) => {
-										// oxlint-disable-next-line typescript/no-explicit-any
-										item.label = tl(item.label as any);
-										return item;
-									})
-									.sort((a, b) => {
-										return a.label.localeCompare(b.label);
-									});
-							},
-						}}
-					/>
-				</div>
-				<Results />
-			</div>
-		</MainContent>
-	);
+export default async function RefinedLanguagesPage(
+	props: RefinedLanguagesPageProps,
+): Promise<ReactNode> {
+	const { language } = await props.params;
+
+	const messages = await getMessages();
+
+	if (!Object.hasOwn(messages.Languages, language)) {
+		notFound();
+	}
+
+	return <LanguagesPage />;
 }

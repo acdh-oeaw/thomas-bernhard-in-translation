@@ -1,5 +1,7 @@
-import LanguagesPage from "./[language]/page";
+import type { ReactNode } from "react";
 
-export default function BlankLanguagesPage() {
+import { LanguagesPage } from "./languages-page";
+
+export default function UnrefinedLanguagesPage(): ReactNode {
 	return <LanguagesPage />;
 }

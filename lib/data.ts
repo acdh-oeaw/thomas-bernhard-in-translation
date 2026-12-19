@@ -1,4 +1,4 @@
-import { Client } from "typesense";
+import { Client, Errors } from "typesense";
 
 import { env } from "@/config/env.config";
 import type { BernhardWork, Category, Publication } from "@/lib/model";
@@ -28,7 +28,15 @@ export async function getPublication(id: string): Promise<Publication | null> {
 		return result.hits ? (result.hits[0]?.document as Promise<Publication>) : null;
 	} else {
 		// numeric id
-		return collection.documents(id).retrieve() as Promise<Publication>;
+		try {
+			return (await collection.documents(id).retrieve()) as Publication;
+		} catch (error) {
+			if (error instanceof Errors.ObjectNotFound) {
+				return null;
+			}
+
+			throw error;
+		}
 	}
 }
 

@@ -5,6 +5,10 @@ export const bernhardCategories = [...otherCategories, ...proseCategories] as co
 
 export type Category = (typeof bernhardCategories)[number];
 
+export function isValidCategory(value: string): value is Category {
+	return bernhardCategories.includes(value as Category);
+}
+
 // Publication contains one or more Translations
 export interface Publication {
 	id: number;

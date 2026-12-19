@@ -192,9 +192,13 @@ async function PublicationThumbnails(props: PublicationThumbnailsProps): Promise
 	return (
 		<div className={className}>
 			{(await publications).map((publication) => {
+				if (publication == null) {
+					return null;
+				}
+
 				return (
-					<div key={publication!.id} className="size-44 p-4">
-						<ClickablePublicationThumbnail publication={publication!} />
+					<div key={publication.id} className="size-44 p-4">
+						<ClickablePublicationThumbnail publication={publication} />
 					</div>
 				);
 			})}
