@@ -84,6 +84,14 @@ declare const messages: {
 			cover: "cover view";
 			table: "detail view";
 		};
+		pagination: {
+			first: "First page";
+			last: "Last page";
+			next: "Next page";
+			page: "Page {page}";
+			previous: "Previous page";
+			label: "Pagination";
+		};
 	};
 	Languages: {
 		sq: "Albanian";

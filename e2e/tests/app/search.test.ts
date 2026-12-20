@@ -292,17 +292,41 @@ test.describe("languages page", () => {
 	test("should filter by language", async ({ createSearchPage, page }) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/languages");
-		await expect(searchPage.radios.first()).toBeChecked();
-		const count = await searchPage.radios.count();
+		await expect(searchPage.options.first()).toHaveAttribute("aria-current", "true");
+		const count = await searchPage.options.count();
 
-		await searchPage.selectRadio(1);
+		await searchPage.options.nth(1).click();
 		await expect(page).toHaveURL(/\/en\/languages\/[a-z_]+$/);
-		await expect(searchPage.radios.nth(1)).toBeChecked();
-		await expect(searchPage.radios).toHaveCount(count);
+		await expect(searchPage.options.nth(1)).toHaveAttribute("aria-current", "true");
+		await expect(searchPage.options).toHaveCount(count);
 
-		await searchPage.selectRadio(0);
+		await searchPage.options.first().click();
 		await expect(page).toHaveURL("/en/languages");
-		await expect(searchPage.radios.first()).toBeChecked();
+		await expect(searchPage.options.first()).toHaveAttribute("aria-current", "true");
+	});
+
+	test("should keep focus and scroll position when selecting an option", async ({
+		createSearchPage,
+		page,
+	}) => {
+		const { searchPage } = await createSearchPage(defaultLocale);
+		await searchPage.goto("/languages");
+		const option = searchPage.options.last();
+		await option.focus();
+		const before = await option.boundingBox();
+		await page.keyboard.press("Enter");
+		await expect(page).toHaveURL(/\/en\/languages\/[a-z_]+$/);
+		await expect(option).toBeFocused();
+		expect(await option.boundingBox()).toEqual(before);
+	});
+
+	test("should search in language", async ({ createSearchPage, page }) => {
+		const { searchPage } = await createSearchPage(defaultLocale);
+		await searchPage.goto("/languages/es");
+		await searchPage.searchInput.pressSequentially("alte meister", { delay: 50 });
+		await expect(page).toHaveURL("/en/languages/es?q=alte%20meister");
+		await expect(searchPage.searchInput).toHaveValue("alte meister");
+		await expect(searchPage.searchInput).toBeFocused();
 	});
 
 	test("should display same results as search page", async ({ createSearchPage }) => {
@@ -315,6 +339,40 @@ test.describe("languages page", () => {
 	});
 });
 
+test.describe("view", () => {
+	test("should store view in url", async ({ createSearchPage, page }) => {
+		const { searchPage } = await createSearchPage(defaultLocale);
+		await searchPage.goto("/languages");
+		await searchPage.viewSwitch.click();
+		await expect(page).toHaveURL("/en/languages?view=table");
+		await expect(searchPage.rows).toHaveCount(pageSize);
+		const first = await searchPage.getUrls(searchPage.rows);
+
+		await page.getByRole("link", { name: "Page 2", exact: true }).first().click();
+		await expect(page).toHaveURL("/en/languages?view=table&page=2");
+		await expect
+			.poll(() => {
+				return searchPage.getUrls(searchPage.rows);
+			})
+			.not.toEqual(first);
+
+		await searchPage.options.nth(1).click();
+		await expect(page).toHaveURL(/\/en\/languages\/[a-z_]+\?view=table$/);
+
+		await page.reload({ waitUntil: "networkidle" });
+		await expect(page.getByRole("switch")).toBeChecked();
+		await expect(searchPage.rows.first()).toBeVisible();
+	});
+
+	test("should display all results up to page in url in cover view", async ({
+		createSearchPage,
+	}) => {
+		const { searchPage } = await createSearchPage(defaultLocale);
+		await searchPage.goto("/languages?page=3");
+		expect(await searchPage.covers.count()).toBeGreaterThanOrEqual(3 * pageSize);
+	});
+});
+
 test.describe("works page", () => {
 	test("should display first page of results when selecting a work", async ({
 		createSearchPage,
@@ -322,7 +380,7 @@ test.describe("works page", () => {
 	}) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/works/novellas");
-		await searchPage.selectRadio((await searchPage.radios.count()) - 1);
+		await searchPage.options.last().click();
 		await expect(page).toHaveURL(/\/en\/works\/novellas\/\d+$/);
 		await page.waitForLoadState("networkidle");
 		await expect(page).toHaveURL(/\/en\/works\/novellas\/\d+$/);
@@ -332,7 +390,7 @@ test.describe("works page", () => {
 	test("should filter by work and language", async ({ createSearchPage, page }) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/works/novels");
-		await searchPage.selectRadio(1);
+		await searchPage.options.nth(1).click();
 		await expect(page).toHaveURL(/\/en\/works\/novels\/\d+$/);
 		await page.waitForLoadState("networkidle");
 

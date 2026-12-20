@@ -18,7 +18,7 @@ export class SearchPage {
 	readonly viewSwitch: Locator;
 	readonly covers: Locator;
 	readonly rows: Locator;
-	readonly radios: Locator;
+	readonly options: Locator;
 
 	constructor(page: Page, locale = defaultLocale, i18n: I18n) {
 		this.page = page;
@@ -32,7 +32,13 @@ export class SearchPage {
 		/** Links to publications in table view. */
 		this.rows = this.mainContent.locator('a[href*="/publications/"]:not(:has(img))');
 		/** Languages and works in the sidebar. The first one resets the filter. */
-		this.radios = this.mainContent.getByRole("radio");
+		this.options = this.mainContent
+			.getByRole("navigation", {
+				name: new RegExp(
+					`^(${i18n.t("InstantSearch.filter_by.language")}|${i18n.t("InstantSearch.filter_by.work")})$`,
+				),
+			})
+			.getByRole("link");
 	}
 
 	goto(pathname: string) {
@@ -62,14 +68,6 @@ export class SearchPage {
 		}
 
 		return { label: match.groups.label!, count: Number(match.groups.count) };
-	}
-
-	async selectRadio(index: number): Promise<void> {
-		await this.mainContent
-			.locator("label")
-			.filter({ has: this.page.getByRole("radio") })
-			.nth(index)
-			.click();
 	}
 
 	async selectSortOrder(order: "title:asc" | "year:asc" | "year:desc"): Promise<void> {
