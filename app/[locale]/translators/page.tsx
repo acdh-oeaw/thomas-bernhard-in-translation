@@ -1,78 +1,95 @@
-"use client";
-
 import { groupBy } from "@acdh-oeaw/lib";
-import { useTranslations } from "next-intl";
-import { Fragment } from "react";
-import { type MenuItem, useMenu } from "react-instantsearch";
+import { getTranslations } from "next-intl/server";
+import { Fragment, type ReactNode, Suspense } from "react";
 
-import { SingleRefinementDropdown } from "@/components/instantsearch/single-refinement-dropdown";
-import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";
+import { LoadingIndicator } from "@/components/loading-indicator";
 import { MainContent } from "@/components/main-content";
+import { FilterSelect } from "@/components/search/filter-select";
 import { TranslatorLink } from "@/components/translator-link";
 import { getLanguageLabel } from "@/lib/get-language-label";
+import { getSearchParam, type SearchParams } from "@/lib/search/params";
+import { search } from "@/lib/search/search";
 
-function TranslatorsList() {
-	const { items } = useMenu({
-		attribute: "contains.translators.name",
-		limit: 1000,
-		sortBy: ["name"],
-	});
+interface TranslatorsPageProps {
+	searchParams: Promise<SearchParams>;
+}
 
-	const groups = groupBy<MenuItem, string>(items, (item: MenuItem) => {
-		return item.label[0]!.normalize("NFD").replace(/\p{Diacritic}/gu, "");
-	});
+export default async function TranslatorsPage(props: TranslatorsPageProps): Promise<ReactNode> {
+	const { searchParams } = props;
+
+	const t = await getTranslations("Loading");
+
 	return (
-		<div>
-			{Object.keys(groups).map((key) => {
-				return (
-					<Fragment key={key}>
-						<div className="mt-6 text-4xl font-medium">{key}</div>
-						<div className="columns-4">
-							{groups[key]!.map((item: MenuItem, i: number) => {
-								return (
-									<div key={i} className="pt-1.5">
-										<TranslatorLink translatorName={item.label} />
-									</div>
-								);
-							})}
-						</div>
-					</Fragment>
-				);
-			})}
-		</div>
+		<MainContent className="mx-auto w-screen max-w-(--breakpoint-lg) p-6">
+			<Suspense fallback={<LoadingIndicator aria-label={t("loading")} className="p-8" />}>
+				<Translators searchParams={searchParams} />
+			</Suspense>
+		</MainContent>
 	);
 }
 
-export default function TranslatorsPage() {
-	const t = useTranslations("TranslatorsPage");
-	const tl = useTranslations("Languages");
+async function Translators(props: TranslatorsPageProps): Promise<ReactNode> {
+	const language = getSearchParam(await props.searchParams, "language");
+
+	const t = await getTranslations("TranslatorsPage");
+	const ti = await getTranslations("InstantSearch");
+	const tl = await getTranslations("Languages");
+
+	const { facets } = await search({
+		facets: ["contains.translators.name", "language"],
+		filterBy: "contains.has_translators:true",
+		filters: { language },
+		perPage: 0,
+	});
+
+	const languages = facets.language
+		.map(({ value }) => {
+			return {
+				href: `/translators?language=${encodeURIComponent(value)}`,
+				id: value,
+				label: getLanguageLabel(tl, value),
+			};
+		})
+		.sort((a, b) => {
+			return a.label.localeCompare(b.label);
+		});
+
+	const translators = facets["contains.translators.name"].toSorted((a, b) => {
+		return a.value < b.value ? -1 : 1;
+	});
+
+	const groups = groupBy(translators, ({ value }) => {
+		return value[0]!.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+	});
+
 	return (
-		<MainContent className="mx-auto w-screen max-w-(--breakpoint-lg) p-6">
-			<ThomasBernhardInstantSearchProvider
-				filters="contains.has_translators:true"
-				queryArgsToMenuFields={{ language: "language" }}
-			>
-				<div className="float-right w-60">
-					<SingleRefinementDropdown
-						allLabel={t("all languages")}
-						attribute={"language"}
-						itemClassName="lowercase"
-						refinementArgs={{
-							transformItems: (items) => {
-								return items
-									.map((item) => {
-										item.label = getLanguageLabel(tl, item.label);
-										return item;
-									})
-									.sort((a, b) => {
-										return a.label.localeCompare(b.label);
-									});
-							},
-						}}
-					/>
-				</div>
-				<TranslatorsList />
-			</ThomasBernhardInstantSearchProvider>
-		</MainContent>
+		<Fragment>
+			<div className="float-right w-60">
+				<FilterSelect
+					itemClassName="lowercase"
+					items={[{ href: "/translators", id: "all", label: t("all languages") }, ...languages]}
+					label={ti("filter_by.language")}
+					selectedId={language ?? "all"}
+				/>
+			</div>
+			<div>
+				{Object.entries(groups).map(([key, translators]) => {
+					return (
+						<Fragment key={key}>
+							<div className="mt-6 text-4xl font-medium">{key}</div>
+							<div className="columns-4">
+								{translators.map(({ value }) => {
+									return (
+										<div key={value} className="pt-1.5">
+											<TranslatorLink translatorName={value} />
+										</div>
+									);
+								})}
+							</div>
+						</Fragment>
+					);
+				})}
+			</div>
+		</Fragment>
 	);
 }

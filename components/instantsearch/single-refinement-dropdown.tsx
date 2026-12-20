@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "@acdh-oeaw/style-variants";
+import { useTranslations } from "next-intl";
 import { Label } from "react-aria-components";
 import { type RefinementListItem, useMenu, type UseMenuProps } from "react-instantsearch";
 
@@ -22,6 +23,7 @@ const defaultTransformItems = (items: Array<RefinementListItem>) => {
 
 // a refinement dropdown that is alphabetically ordered
 export function SingleRefinementDropdown(props: SingleRefinementDropdownProps) {
+	const t = useTranslations("InstantSearch");
 	const { items, refine } = useMenu({
 		attribute: props.attribute,
 		limit: 1000,
@@ -37,7 +39,7 @@ export function SingleRefinementDropdown(props: SingleRefinementDropdownProps) {
 				refine(selected === "all" ? "" : (selected as string));
 			}}
 		>
-			<Label className="sr-only">sort order</Label>
+			<Label className="sr-only">{t("filter_by.language")}</Label>
 			<SelectTrigger
 				className={(defaultClassName) => {
 					return cn(defaultClassName, props.className, props.itemClassName);

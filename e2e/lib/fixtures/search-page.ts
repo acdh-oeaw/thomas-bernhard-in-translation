@@ -81,7 +81,9 @@ export class SearchPage {
 
 	/** Opens the language dropdown, which is displayed on the works and translators pages. */
 	async openLanguages(): Promise<Locator> {
-		await this.mainContent.getByRole("button", { name: "sort order" }).last().click();
+		await this.mainContent
+			.getByRole("button", { name: this.i18n.t("InstantSearch.filter_by.language") })
+			.click();
 		return this.page.getByRole("option");
 	}
 
