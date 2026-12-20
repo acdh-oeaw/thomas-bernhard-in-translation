@@ -46,6 +46,8 @@ test.describe("search query", () => {
 				return searchPage.getUrls(searchPage.covers);
 			})
 			.not.toEqual(all);
+		/** There are no results while a new search is loading. */
+		await expect(searchPage.covers.first()).toBeVisible();
 		await page.waitForLoadState("networkidle");
 		const results = await searchPage.getUrls(searchPage.covers);
 		expect(results.length).toBeGreaterThan(0);
@@ -92,6 +94,7 @@ test.describe("sort order", () => {
 				return searchPage.getUrls(searchPage.covers);
 			})
 			.not.toEqual(oldest);
+		await expect(searchPage.covers.first()).toBeVisible();
 		const years = await searchPage.getYears();
 		expect(years).toEqual(
 			years.toSorted((a, b) => {
@@ -279,6 +282,7 @@ test.describe("results", () => {
 				return searchPage.getUrls(searchPage.rows);
 			})
 			.not.toEqual(first);
+		await expect(searchPage.rows.first()).toBeVisible();
 		const second = await searchPage.getUrls(searchPage.rows);
 		expect(new Set([...first, ...second]).size).toBe(2 * pageSize);
 	});
