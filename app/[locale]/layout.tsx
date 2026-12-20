@@ -1,10 +1,9 @@
 import "@/styles/index.css";
 
-import { pick } from "@acdh-oeaw/lib";
 import { cn } from "@acdh-oeaw/style-variants";
 import type { Metadata, ResolvingMetadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { getLocale, getExtracted, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { jsonLdScriptProps } from "react-schemaorg";
 
@@ -81,9 +80,8 @@ export default async function LocaleLayout(props: LocaleLayoutProps): Promise<Re
 	const { children } = props;
 
 	const locale = await getLocale();
-	const t = await getTranslations("LocaleLayout");
+	const t = await getExtracted();
 	const meta = await getTranslations("metadata");
-	const messages = await getMessages();
 
 	return (
 		<html
@@ -107,22 +105,14 @@ export default async function LocaleLayout(props: LocaleLayoutProps): Promise<Re
 
 				<ColorSchemeScript />
 
-				<NextIntlClientProvider
-					messages={pick(messages, [
-						"AppHeader",
-						"BernhardCategories",
-						"Error",
-						"InstantSearch",
-						"SearchPage",
-					])}
-				>
+				<NextIntlClientProvider>
 					<Providers locale={locale}>
 						<AnalyticsScript
 							baseUrl={env.NEXT_PUBLIC_MATOMO_BASE_URL}
 							id={env.NEXT_PUBLIC_MATOMO_ID}
 						/>
 
-						<SkipLink targetId={id}>{t("skip-to-main-content")}</SkipLink>
+						<SkipLink targetId={id}>{t("Skip to main content")}</SkipLink>
 
 						<AppLayout>
 							<AppHeader />

@@ -1,20 +1,19 @@
-import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { InlineList } from "@/components/inline-list";
 import { ClickablePublicationThumbnail } from "@/components/publication-cover";
 import { PublicationLink } from "@/components/publication-link";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import type { Publication } from "@/lib/model";
 
 interface PublicationTableProps {
 	publications: Array<Publication>;
 }
 
-export function PublicationTable(props: PublicationTableProps): ReactNode {
+export async function PublicationTable(props: PublicationTableProps): Promise<ReactNode> {
 	const { publications } = props;
 
-	const tl = useTranslations("Languages");
+	const languageLabels = await getLanguageLabels();
 
 	return publications.map((publication) => {
 		const translators = new Set(
@@ -52,7 +51,9 @@ export function PublicationTable(props: PublicationTableProps): ReactNode {
 							})}
 						</InlineList>
 					</div>
-					<div className="lowercase">{getLanguageLabel(tl, publication.language)}</div>
+					<div className="lowercase">
+						{languageLabels[publication.language] ?? publication.language}
+					</div>
 				</div>
 			</div>
 		);

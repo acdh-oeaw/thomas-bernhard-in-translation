@@ -22,15 +22,11 @@ test("should set a canonical url", async ({ createIndexPage }) => {
 test.fixme("should set document title on not-found page", async ({ createI18n, page }) => {
 	const en = await createI18n(defaultLocale);
 	await page.goto("/unknown");
-	await expect(page).toHaveTitle(
-		[en.t("NotFoundPage.meta.title"), en.t("metadata.title")].join(" | "),
-	);
+	await expect(page).toHaveTitle(["Page not found", en.t("metadata.title")].join(" | "));
 
 	const de = await createI18n("de");
 	await page.goto("/de/unknown");
-	await expect(page).toHaveTitle(
-		[de.t("NotFoundPage.meta.title"), de.t("metadata.title")].join(" | "),
-	);
+	await expect(page).toHaveTitle(["Seite nicht gefunden", de.t("metadata.title")].join(" | "));
 });
 
 /** FIXME: @see https://github.com/vercel/next.js/issues/45620 */

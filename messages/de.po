@@ -1,0 +1,569 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @eloqnt/format-po\n"
+"X-Message-Key: msgctxt\n"
+
+#: app/[locale]/(index)/page.tsx
+#: components/app-header.tsx
+msgctxt "tjszld"
+msgid "Thomas Bernhard in Translation"
+msgstr "Thomas Bernhard in Translation"
+
+#: app/[locale]/imprint/page.tsx
+#: components/app-footer.tsx
+msgctxt "xYJkOZ"
+msgid "Imprint"
+msgstr "Impressum"
+
+#: app/[locale]/internal-error.tsx
+msgctxt "_WMCDd"
+msgid "Something went wrong!"
+msgstr "Etwas ist schief gelaufen!"
+
+#: app/[locale]/internal-error.tsx
+msgctxt "FazwRl"
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: app/[locale]/languages/languages-page.tsx
+msgctxt "filter.all-languages"
+msgid "languages"
+msgstr "alle Sprachen"
+
+#: app/[locale]/languages/languages-page.tsx
+#: app/[locale]/translators/page.tsx
+#: app/[locale]/works/[category]/works-page.tsx
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "RdOCjO"
+msgid "languages"
+msgstr "Sprachen"
+
+#: app/[locale]/layout.tsx
+msgctxt "2sRCsy"
+msgid "Skip to main content"
+msgstr "Zum Hauptinhalt springen"
+
+#: app/[locale]/not-found.tsx
+#: app/global-not-found.tsx
+msgctxt "QRccCM"
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: app/[locale]/publications/[id]/page.tsx
+#: app/[locale]/translators/page.tsx
+msgctxt "iFsDVR"
+msgid "Loading"
+msgstr "Laden"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "Rbe-bp"
+msgid "language"
+msgstr "Sprache"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "XFSUwH"
+msgid "contains translations by"
+msgstr "übersetzt von"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "publication.unknown-translators"
+msgid "unknown"
+msgstr "Übersetzer:innen unbekannt"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "CN_yle"
+msgid "published by"
+msgstr "Verlag / Publikation"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "AZU6kk"
+msgid "publication year"
+msgstr "Veröffentlichungsjahr"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "m1pPEb"
+msgid "contains translations"
+msgstr "enthält Übersetzungen"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "M7daiC"
+msgid "translation title unknown"
+msgstr "Übersetzungstitel unbekannt"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "NixV-k"
+msgid "earlier publications"
+msgstr "frühere Editionen"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "fN3_pW"
+msgid "later editions"
+msgstr "spätere Editionen"
+
+#: app/[locale]/publications/[id]/page.tsx
+msgctxt "cRZkPJ"
+msgid "more in"
+msgstr "mehr auf"
+
+#: app/[locale]/search/page.tsx
+#: app/[locale]/works/[category]/works-page.tsx
+msgctxt "filter.work"
+msgid "works"
+msgstr "Werk"
+
+#: app/[locale]/search/page.tsx
+msgctxt "filter.language"
+msgid "languages"
+msgstr "Sprache"
+
+#: app/[locale]/search/page.tsx
+msgctxt "filter.translator"
+msgid "translators"
+msgstr "Übersetzer:in"
+
+#: app/[locale]/translators/page.tsx
+#: app/[locale]/works/[category]/works-page.tsx
+msgctxt "_nKw12"
+msgid "all languages"
+msgstr "alle Sprachen"
+
+#: components/app-footer.tsx
+msgctxt "6FQuCT"
+msgid "Secondary"
+msgstr "Sekundär"
+
+#: components/app-header-mobile-menu.tsx
+msgctxt "8uYol7"
+msgid "Open navigation menu"
+msgstr "Navigationsmenü öffnen"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "t2Wr8I"
+msgid "Primary"
+msgstr "Primär"
+
+#: components/app-header-mobile-menu.tsx
+msgctxt "QQBz0Y"
+msgid "Close navigation menu"
+msgstr "Navigationsmenü schließen"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "7XTPKO"
+msgid "home"
+msgstr "Start"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "KNhOms"
+msgid "works"
+msgstr "Werke"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "gSJJDp"
+msgid "prose"
+msgstr "Prosa"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "bVnWRV"
+msgid "translators"
+msgstr "Übersetzer:innen"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "cOoCMg"
+msgid "about this page"
+msgstr "Über diese Seite"
+
+#: components/app-header-mobile-menu.tsx
+#: components/app-header-nav-menu.tsx
+msgctxt "qyQ7t4"
+msgid "search"
+msgstr "Suche"
+
+#: components/color-scheme-switcher.tsx
+msgctxt "-CwN9C"
+msgid "System"
+msgstr "System"
+
+#: components/color-scheme-switcher.tsx
+msgctxt "3cc4Ct"
+msgid "Light"
+msgstr "Hell"
+
+#: components/color-scheme-switcher.tsx
+msgctxt "tOdNiY"
+msgid "Dark"
+msgstr "Dunkel"
+
+#: components/color-scheme-switcher.tsx
+msgctxt "o9rZ47"
+msgid "Change color scheme"
+msgstr "Farbschema ändern"
+
+#: components/inline-list.tsx
+msgctxt "zuq03Y"
+msgid "+ {x, number} more"
+msgstr "+ noch {x, number}"
+
+#: components/locale-switcher.tsx
+msgctxt "GFQT-g"
+msgid "Current language: {locale}"
+msgstr "Aktuelle Sprache: {locale}"
+
+#: components/locale-switcher.tsx
+msgctxt "JZzHVo"
+msgid "Switch to {locale}"
+msgstr "Zu {locale} wechseln"
+
+#: components/publication-cover.tsx
+msgctxt "uFw9Tb"
+msgid "Book cover of"
+msgstr "Bucheinband von"
+
+#: components/publisher-link.tsx
+msgctxt "uo8NOT"
+msgid "unknown"
+msgstr "unbekannt"
+
+#: components/search/filter-menu.tsx
+msgctxt "vb8spb"
+msgid "show less"
+msgstr "weniger anzeigen"
+
+#: components/search/filter-menu.tsx
+msgctxt "IRPFF9"
+msgid "show more"
+msgstr "mehr anzeigen"
+
+#: components/search/load-more.tsx
+msgctxt "O5A3z5"
+msgid "show more results"
+msgstr "mehr"
+
+#: components/search/pagination.tsx
+msgctxt "ZATT08"
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+#: components/search/pagination.tsx
+msgctxt "A64Z-T"
+msgid "First page"
+msgstr "Erste Seite"
+
+#: components/search/pagination.tsx
+msgctxt "k9hDFZ"
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#: components/search/pagination.tsx
+msgctxt "ZIstZx"
+msgid "Page {page}"
+msgstr "Seite {page}"
+
+#: components/search/pagination.tsx
+msgctxt "rBj9Ib"
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: components/search/pagination.tsx
+msgctxt "N8BBfe"
+msgid "Last page"
+msgstr "Letzte Seite"
+
+#: components/search/query-field.tsx
+msgctxt "9-wNf7"
+msgid "filter publications"
+msgstr "Publikationen durchsuchen"
+
+#: components/search/query-field.tsx
+msgctxt "QcED0y"
+msgid "search publications"
+msgstr "Publikationen durchsuchen"
+
+#: components/search/query-field.tsx
+msgctxt "44nONQ"
+msgid "clear search"
+msgstr "Suchbegriff zurücksetzen"
+
+#: components/search/results.tsx
+msgctxt "GmI2bL"
+msgid "{count, plural, =1 {# publication} other {# publications}}"
+msgstr "{count, plural, =1 {# Publikation} other {# Publikationen}}"
+
+#: components/search/sort-select.tsx
+msgctxt "qMkdRn"
+msgid "alphabetically"
+msgstr "alphabetisch"
+
+#: components/search/sort-select.tsx
+msgctxt "6MhgWg"
+msgid "oldest first"
+msgstr "älteste zuerst"
+
+#: components/search/sort-select.tsx
+msgctxt "ebxAGQ"
+msgid "newest first"
+msgstr "neuste zuerst"
+
+#: components/search/sort-select.tsx
+msgctxt "35GZra"
+msgid "sort by"
+msgstr "Sortierung"
+
+#: components/search/view-switch.tsx
+msgctxt "4x3h5I"
+msgid "detail view"
+msgstr "Detailansicht"
+
+#: lib/get-category-labels.ts
+msgctxt "5XKAin"
+msgid "adaptations"
+msgstr "Adaptionen"
+
+#: lib/get-category-labels.ts
+msgctxt "JWtDFA"
+msgid "autobiography"
+msgstr "Autobiografie"
+
+#: lib/get-category-labels.ts
+msgctxt "nd_GCn"
+msgid "drama & libretti"
+msgstr "Drama & Libretti"
+
+#: lib/get-category-labels.ts
+msgctxt "t4xJFZ"
+msgid "novellas & short prose"
+msgstr "Novellen & Kurzprosa"
+
+#: lib/get-category-labels.ts
+msgctxt "-1I7ug"
+msgid "novels"
+msgstr "Romane"
+
+#: lib/get-category-labels.ts
+msgctxt "3ZhQ8t"
+msgid "letters, speeches, interviews & other writings"
+msgstr "Briefe, Reden, Interviews & andere Texte"
+
+#: lib/get-category-labels.ts
+msgctxt "DLckoD"
+msgid "poetry"
+msgstr "Lyrik"
+
+#: lib/get-language-labels.ts
+msgctxt "3Iqr2F"
+msgid "Albanian"
+msgstr "Albanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "fQ5yno"
+msgid "Arabic"
+msgstr "Arabisch"
+
+#: lib/get-language-labels.ts
+msgctxt "7DKrB-"
+msgid "Azerbaijani"
+msgstr "Aserbaidschanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "tsxDRp"
+msgid "Basque"
+msgstr "Baskisch"
+
+#: lib/get-language-labels.ts
+msgctxt "Ljo9dF"
+msgid "Bulgarian"
+msgstr "Bulgarisch"
+
+#: lib/get-language-labels.ts
+msgctxt "z_VyAq"
+msgid "Catalan"
+msgstr "Katalanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "bMpGtx"
+msgid "Chinese (Simplified)"
+msgstr "Chinesisch (vereinfacht)"
+
+#: lib/get-language-labels.ts
+msgctxt "f_jyk-"
+msgid "Croatian"
+msgstr "Kroatisch"
+
+#: lib/get-language-labels.ts
+msgctxt "CACPC-"
+msgid "Czech"
+msgstr "Tschechisch"
+
+#: lib/get-language-labels.ts
+msgctxt "hywNC-"
+msgid "Danish"
+msgstr "Dänisch"
+
+#: lib/get-language-labels.ts
+msgctxt "EiEAKD"
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: lib/get-language-labels.ts
+msgctxt "WkrNSk"
+msgid "English"
+msgstr "Englisch"
+
+#: lib/get-language-labels.ts
+msgctxt "1gkv1A"
+msgid "Estonian"
+msgstr "Estnisch"
+
+#: lib/get-language-labels.ts
+msgctxt "4Tq5GZ"
+msgid "Farsi"
+msgstr "Farsi"
+
+#: lib/get-language-labels.ts
+msgctxt "ngp1Rq"
+msgid "Finnish"
+msgstr "Finnisch"
+
+#: lib/get-language-labels.ts
+msgctxt "njAU72"
+msgid "French"
+msgstr "Französisch"
+
+#: lib/get-language-labels.ts
+msgctxt "uxAxwA"
+msgid "Galician"
+msgstr "Galicisch"
+
+#: lib/get-language-labels.ts
+msgctxt "aJSvf0"
+msgid "Georgian"
+msgstr "Georgisch"
+
+#: lib/get-language-labels.ts
+msgctxt "gsuLMm"
+msgid "Greek"
+msgstr "Griechisch"
+
+#: lib/get-language-labels.ts
+msgctxt "VVFu_K"
+msgid "Hebrew"
+msgstr "Hebräisch"
+
+#: lib/get-language-labels.ts
+msgctxt "hfXlpq"
+msgid "Hungarian"
+msgstr "Ungarisch"
+
+#: lib/get-language-labels.ts
+msgctxt "eHmVh4"
+msgid "Icelandic"
+msgstr "Isländisch"
+
+#: lib/get-language-labels.ts
+msgctxt "NEmnAV"
+msgid "Italian"
+msgstr "Italienisch"
+
+#: lib/get-language-labels.ts
+msgctxt "W3t7Ob"
+msgid "Japanese"
+msgstr "Japanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "qQ-Xla"
+msgid "Korean"
+msgstr "Koreanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "h_qSeQ"
+msgid "Lithuanian"
+msgstr "Litauisch"
+
+#: lib/get-language-labels.ts
+msgctxt "AkSN7P"
+msgid "Macedonian"
+msgstr "Mazedonisch"
+
+#: lib/get-language-labels.ts
+msgctxt "kWxHnJ"
+msgid "Norwegian"
+msgstr "Norwegisch"
+
+#: lib/get-language-labels.ts
+msgctxt "-ozGrs"
+msgid "Polish"
+msgstr "Polnisch"
+
+#: lib/get-language-labels.ts
+msgctxt "A4UTjl"
+msgid "Portuguese"
+msgstr "Portugiesisch"
+
+#: lib/get-language-labels.ts
+msgctxt "5e_Fjo"
+msgid "Portuguese (Brazil)"
+msgstr "Portugiesisch (Brasilien)"
+
+#: lib/get-language-labels.ts
+msgctxt "5UH1sh"
+msgid "Romanian"
+msgstr "Rumänisch"
+
+#: lib/get-language-labels.ts
+msgctxt "kTt_ND"
+msgid "Russian"
+msgstr "Russisch"
+
+#: lib/get-language-labels.ts
+msgctxt "mHjOY8"
+msgid "Serbian"
+msgstr "Serbisch"
+
+#: lib/get-language-labels.ts
+msgctxt "Jb3mKo"
+msgid "Slovak"
+msgstr "Slowakisch"
+
+#: lib/get-language-labels.ts
+msgctxt "YqsgWz"
+msgid "Slovenian"
+msgstr "Slowenisch"
+
+#: lib/get-language-labels.ts
+msgctxt "8WtyrD"
+msgid "Spanish"
+msgstr "Spanisch"
+
+#: lib/get-language-labels.ts
+msgctxt "ovr4vj"
+msgid "Swedish"
+msgstr "Schwedisch"
+
+#: lib/get-language-labels.ts
+msgctxt "PurNgG"
+msgid "Turkish"
+msgstr "Türkisch"
+
+#: lib/get-language-labels.ts
+msgctxt "RIUFf-"
+msgid "Ukrainian"
+msgstr "Ukrainisch"
+
+#: lib/get-language-labels.ts
+msgctxt "e9YDZo"
+msgid "Urdu"
+msgstr "Urdu"
+
+#: lib/get-language-labels.ts
+msgctxt "xzyHM-"
+msgid "Vietnamese"
+msgstr "Vietnamesisch"

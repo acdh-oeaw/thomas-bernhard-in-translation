@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@acdh-oeaw/style-variants";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useId, useState } from "react";
 
 import { FilterLink } from "@/components/search/filter-link";
@@ -25,7 +25,7 @@ interface FilterMenuProps {
 export function FilterMenu(props: FilterMenuProps): ReactNode {
 	const { className, items, label, selectedId } = props;
 
-	const t = useTranslations("SearchPage");
+	const t = useExtracted();
 	const labelId = useId();
 	const [isExpanded, setIsExpanded] = useState(false);
 
@@ -65,7 +65,7 @@ export function FilterMenu(props: FilterMenuProps): ReactNode {
 						}}
 						type="button"
 					>
-						{t(isExpanded ? "show less" : "show more")}
+						{isExpanded ? t("show less") : t("show more")}
 					</button>
 				) : null}
 			</div>

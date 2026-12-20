@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useExtracted } from "next-intl";
 import { Fragment, type ReactNode, Suspense, useMemo } from "react";
 
 import { LocaleSwitcherLink, LocaleSwitcherLinkFallback } from "@/components/locale-switcher-link";
@@ -6,7 +6,7 @@ import { type Locale, locales } from "@/config/i18n.config";
 
 export function LocaleSwitcher(): ReactNode {
 	const currentLocale = useLocale();
-	const t = useTranslations("LocaleSwitcher");
+	const t = useExtracted();
 
 	const items = useMemo(() => {
 		const displayNames = new Intl.DisplayNames([currentLocale], { type: "language" });
@@ -30,7 +30,7 @@ export function LocaleSwitcher(): ReactNode {
 						<Fragment key={locale}>
 							{separator}
 
-							<span className="sr-only">{t("current-locale", { locale: label })}</span>
+							<span className="sr-only">{t("Current language: {locale}", { locale: label })}</span>
 							<span aria-hidden={true} className="cursor-default font-medium">
 								{locale.toUpperCase()}
 							</span>
@@ -40,7 +40,7 @@ export function LocaleSwitcher(): ReactNode {
 
 				const children = (
 					<Fragment>
-						<span className="sr-only">{t("switch-locale-to", { locale: label })}</span>
+						<span className="sr-only">{t("Switch to {locale}", { locale: label })}</span>
 						<span aria-hidden={true}>{locale.toUpperCase()}</span>
 					</Fragment>
 				);

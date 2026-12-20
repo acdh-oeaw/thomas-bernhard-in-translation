@@ -24,6 +24,7 @@
 		"dev": "next dev",
 		"format:check": "oxfmt --check",
 		"format:fix": "oxfmt",
+		"i18n:check": "node ./scripts/check-messages.ts",
 		"lint:check": "run-p --continue-on-error \"lint:*:check\"",
 		"lint:fix": "run-p --continue-on-error \"lint:*:fix\"",
 		"lint:code:check": "oxlint",
@@ -39,7 +40,7 @@
 		"test:e2e:ui": "playwright test --ui",
 		"test:e2e:update-snapshots": "playwright test --update-snapshots",
 		"types:check": "tsc --noEmit",
-		"validate": "run-p format:check lint:check types:check test test:e2e"
+		"validate": "run-p format:check i18n:check lint:check types:check test test:e2e"
 	},
 	"dependencies": {
 		"@acdh-oeaw/lib": "^0.1.12",

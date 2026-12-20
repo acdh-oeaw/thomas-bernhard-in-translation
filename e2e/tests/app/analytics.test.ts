@@ -12,7 +12,7 @@ test.describe("analytics service", () => {
 	const baseUrl = String(createUrl({ baseUrl: env.NEXT_PUBLIC_MATOMO_BASE_URL!, pathname: "/**" }));
 
 	test("should track page views", async ({ createIndexPage }) => {
-		const { indexPage, i18n } = await createIndexPage(defaultLocale);
+		const { indexPage } = await createIndexPage(defaultLocale);
 		const { page } = indexPage;
 
 		const initialResponsePromise = page.waitForResponse(baseUrl);
@@ -21,7 +21,7 @@ test.describe("analytics service", () => {
 		expect(initialResponse.status()).toBe(204);
 
 		const responsePromise = page.waitForResponse(baseUrl);
-		await page.getByRole("link", { name: i18n.t("AppFooter.links.imprint") }).click();
+		await page.getByRole("link", { name: "Imprint" }).click();
 		const response = await responsePromise;
 		expect(response.status()).toBe(204);
 	});

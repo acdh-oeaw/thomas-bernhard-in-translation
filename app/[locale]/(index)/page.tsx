@@ -1,11 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 
 import { MainContent } from "@/components/main-content";
 import { PublicationGrid } from "@/components/publication-grid";
 import { getPublications } from "@/lib/data";
 
 export default async function IndexPage() {
-	const t = await getTranslations("IndexPage");
+	const t = await getExtracted();
 
 	const pubs = await getPublications({
 		// filter non-erstpublikationen and missing cover assets
@@ -16,10 +16,7 @@ export default async function IndexPage() {
 	return (
 		<MainContent>
 			<section className="mx-auto grid w-full max-w-(--breakpoint-lg) items-start justify-items-center gap-3 px-4 py-8 text-center md:py-12">
-				<h1 className="sr-only">{t("title")}</h1>
-				<div className="mx-auto w-full max-w-(--breakpoint-md) text-lg text-pretty text-on-muted sm:text-xl">
-					{t("lead-in")}
-				</div>
+				<h1 className="sr-only">{t("Thomas Bernhard in Translation")}</h1>
 				<PublicationGrid publications={pubs} />
 			</section>
 		</MainContent>

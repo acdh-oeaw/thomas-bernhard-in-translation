@@ -3,12 +3,17 @@ import { expect, test } from "@/e2e/lib/test";
 
 test.describe("imprint page", () => {
 	test("should have document title", async ({ createImprintPage }) => {
+		const titles = {
+			de: "Impressum",
+			en: "Imprint",
+		};
+
 		for (const locale of locales) {
 			const { i18n, imprintPage } = await createImprintPage(locale);
 			await imprintPage.goto();
 
 			await expect(imprintPage.page).toHaveTitle(
-				[i18n.t("ImprintPage.meta.title"), i18n.t("metadata.title")].join(" | "),
+				[titles[locale], i18n.t("metadata.title")].join(" | "),
 			);
 		}
 	});

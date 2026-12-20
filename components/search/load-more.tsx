@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useEffect, useRef, useTransition } from "react";
 
 import { Link } from "@/components/link";
@@ -14,7 +14,7 @@ interface LoadMoreProps {
 export function LoadMore(props: LoadMoreProps): ReactNode {
 	const { href } = props;
 
-	const t = useTranslations("InstantSearch");
+	const t = useExtracted();
 	const router = useRouter();
 	const [isPending, startTransition] = useTransition();
 	const ref = useRef<HTMLDivElement>(null);
@@ -46,7 +46,7 @@ export function LoadMore(props: LoadMoreProps): ReactNode {
 	return (
 		<div ref={ref} aria-busy={isPending} className="text-center">
 			<Link className={buttonStyles({})} href={href} prefetch={false} replace={true} scroll={false}>
-				{t("show_more")}
+				{t("show more results")}
 			</Link>
 		</div>
 	);

@@ -1,10 +1,10 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useId, useState } from "react";
 
 import { AppNavLink } from "@/components/app-nav-link";
 import { createHref } from "@/lib/create-href";
-import { otherCategories, proseCategories } from "@/lib/model";
+import { type Category, otherCategories, proseCategories } from "@/lib/model";
 import { usePathname } from "@/lib/navigation";
 
 import { DisclosureButton } from "./disclosure-button";
@@ -44,9 +44,14 @@ function renderNavItem(item: NavItem): ReactNode {
 	);
 }
 
-export function AppHeaderNavMenu(): ReactNode {
-	const t = useTranslations("AppHeader");
-	const catt = useTranslations("BernhardCategories");
+interface AppHeaderNavMenuProps {
+	categoryLabels: Record<Category, string>;
+}
+
+export function AppHeaderNavMenu(props: AppHeaderNavMenuProps): ReactNode {
+	const { categoryLabels } = props;
+
+	const t = useExtracted();
 
 	const worksMenu = useId();
 	const proseMenu = useId();
@@ -74,38 +79,38 @@ export function AppHeaderNavMenu(): ReactNode {
 		home: {
 			type: "link",
 			href: createHref({ pathname: "/" }),
-			label: t("links.home"),
+			label: t("home"),
 			onClick: closeMenus,
 		},
 		works: {
 			type: "disclosure",
 			controls: worksMenu,
-			label: t("links.works"),
+			label: t("works"),
 			state: worksMenuOpen,
 			setState: setWorksMenuOpen,
 		},
 		languages: {
 			type: "link",
 			href: createHref({ pathname: "/languages" }),
-			label: t("links.languages"),
+			label: t("languages"),
 			onClick: closeMenus,
 		},
 		translators: {
 			type: "link",
 			href: createHref({ pathname: "/translators" }),
-			label: t("links.translators"),
+			label: t("translators"),
 			onClick: closeMenus,
 		},
 		about: {
 			type: "link",
 			href: createHref({ pathname: "/about" }),
-			label: t("links.about"),
+			label: t("about this page"),
 			onClick: closeMenus,
 		},
 		search: {
 			type: "link",
 			href: createHref({ pathname: "/search" }),
-			label: t("links.search"),
+			label: t("search"),
 			onClick: closeMenus,
 		},
 	};
@@ -114,7 +119,7 @@ export function AppHeaderNavMenu(): ReactNode {
 		prose: {
 			type: "disclosure",
 			controls: proseMenu,
-			label: catt("prose"),
+			label: t("prose"),
 			state: proseMenuOpen,
 			setState: setProseMenuOpen,
 		},
@@ -125,7 +130,7 @@ export function AppHeaderNavMenu(): ReactNode {
 					{
 						type: "link",
 						href: `/works/${c}`,
-						label: catt(c),
+						label: categoryLabels[c],
 						onClick: () => {
 							setProseMenuOpen(false);
 						},
@@ -137,12 +142,12 @@ export function AppHeaderNavMenu(): ReactNode {
 
 	const proseMenuItems: Record<string, NavItem> = Object.fromEntries<NavItem>(
 		proseCategories.map((c): [string, NavItem] => {
-			return [c, { type: "link", href: `/works/${c}`, label: catt(c) }];
+			return [c, { type: "link", href: `/works/${c}`, label: categoryLabels[c] }];
 		}),
 	);
 
 	return (
-		<nav aria-label={t("navigation-primary")} className="hidden flex-col justify-center lg:flex">
+		<nav aria-label={t("Primary")} className="hidden flex-col justify-center lg:flex">
 			<ul className="flex min-h-9 items-center gap-6 text-sm" role="list">
 				{Object.entries(topLevelItems).map(([id, item]) => {
 					return <li key={id}>{renderNavItem(item)}</li>;

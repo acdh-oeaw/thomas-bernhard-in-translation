@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -7,7 +7,8 @@ import { FilterList } from "@/components/search/filter-list";
 import { FilterSelect } from "@/components/search/filter-select";
 import { Results } from "@/components/search/results";
 import { getWorks } from "@/lib/data";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getCategoryLabels } from "@/lib/get-category-labels";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import { isValidCategory } from "@/lib/model";
 import { createSearchHref, getSearchState, type SearchParams } from "@/lib/search/params";
 import { getRange, search } from "@/lib/search/search";
@@ -44,9 +45,9 @@ export async function WorksPage(props: WorksPageProps): Promise<ReactNode> {
 		notFound();
 	}
 
-	const t = await getTranslations("InstantSearch");
-	const ct = await getTranslations("BernhardCategories");
-	const tl = await getTranslations("Languages");
+	const t = await getExtracted();
+	const categoryLabels = await getCategoryLabels();
+	const languageLabels = await getLanguageLabels();
 
 	const allPathname = `/works/${category}`;
 	const pathname = id != null ? `${allPathname}/${id}` : allPathname;
@@ -75,7 +76,7 @@ export async function WorksPage(props: WorksPageProps): Promise<ReactNode> {
 			return {
 				href: createSearchHref(pathname, state, { filters: { language: value } }),
 				id: value,
-				label: `${getLanguageLabel(tl, value).toLowerCase()} (${String(count)})`,
+				label: `${(languageLabels[value] ?? value).toLowerCase()} (${String(count)})`,
 			};
 		})
 		.sort((a, b) => {
@@ -87,10 +88,10 @@ export async function WorksPage(props: WorksPageProps): Promise<ReactNode> {
 			<div className="grid h-full grid-cols-[25%_75%] gap-6 px-2">
 				<div className="relative h-full">
 					<FilterList
-						all={{ href: createSearchHref(allPathname, state), label: ct(category) }}
+						all={{ href: createSearchHref(allPathname, state), label: categoryLabels[category] }}
 						id={allPathname}
 						items={workItems}
-						label={t("filter_by.work")}
+						label={t({ id: "filter.work", message: "works" })}
 						selectedId={id}
 					/>
 				</div>
@@ -101,11 +102,11 @@ export async function WorksPage(props: WorksPageProps): Promise<ReactNode> {
 							{
 								href: createSearchHref(pathname, state, { filters: {} }),
 								id: "all",
-								label: `${t("all")} ${t("filter_by.language")}`,
+								label: t("all languages"),
 							},
 							...languageItems,
 						]}
-						label={t("filter_by.language")}
+						label={t("languages")}
 						selectedId={language ?? "all"}
 					/>
 				</Results>

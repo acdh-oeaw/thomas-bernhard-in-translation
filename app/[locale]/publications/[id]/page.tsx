@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 
@@ -11,7 +11,8 @@ import { ClickablePublicationThumbnail, PublicationCover } from "@/components/pu
 import { PublisherLink } from "@/components/publisher-link";
 import { TranslatorLink } from "@/components/translator-link";
 import { getPublication, getSameLanguagePublications } from "@/lib/data";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getCategoryLabels } from "@/lib/get-category-labels";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import type { Publication, Translator } from "@/lib/model";
 
 import { NameValue, PublicationDetails } from "./PublicationDetails";
@@ -42,10 +43,10 @@ function translatorIndices(pub: Publication): Array<[Translator, Array<number>]>
 export default async function PublicationPage(props: PublicationPageProps) {
 	const { id } = await props.params;
 
-	const t = await getTranslations("PublicationPage");
-	const ct = await getTranslations("BernhardCategories");
-	const lt = await getTranslations("Languages");
-	const loadingLabel = (await getTranslations("Loading"))("loading");
+	const t = await getExtracted();
+	const categoryLabels = await getCategoryLabels();
+	const languageLabels = await getLanguageLabels();
+	const loadingLabel = t("Loading");
 	const pub = await getPublication(id);
 	if (!pub) {
 		return notFound();
@@ -79,7 +80,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 					),
 				)
 					.map((cat) => {
-						return ct(cat);
+						return categoryLabels[cat];
 					})
 					.join(" / ")}
 			</p>
@@ -92,7 +93,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 						<NameValue name={t("language")}>
 							<LanguageLink language={pub.language} />
 						</NameValue>
-						<NameValue name={t("translated_by")}>
+						<NameValue name={t("contains translations by")}>
 							{translatorInfo.length ? (
 								<InlineList separator=" / ">
 									{translatorInfo.map((t, i) => {
@@ -105,15 +106,17 @@ export default async function PublicationPage(props: PublicationPageProps) {
 									})}
 								</InlineList>
 							) : (
-								<span className="italic">{t("translators_unknown")}</span>
+								<span className="italic">
+									{t({ id: "publication.unknown-translators", message: "unknown" })}
+								</span>
 							)}
 						</NameValue>
-						<NameValue name={t("publisher")}>
+						<NameValue name={t("published by")}>
 							<PublisherLink publisher={pub.publisher} /> {pub.publication_details}
 						</NameValue>
-						<NameValue name={t("year")}>{pub.year_display ?? pub.year}</NameValue>
+						<NameValue name={t("publication year")}>{pub.year_display ?? pub.year}</NameValue>
 					</PublicationDetails>
-					<NameValue name={t("contains")}>
+					<NameValue name={t("contains translations")}>
 						<InlineList separator=" / ">
 							{pub.contains.map((tr, itranslation) => {
 								return (
@@ -121,7 +124,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 										{tr.title ? (
 											tr.title
 										) : (
-											<span className="italic">{t("translation_title_unknown")}</span>
+											<span className="italic">{t("translation title unknown")}</span>
 										)}
 										<sup>
 											{showIndices
@@ -149,7 +152,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 			{earlier ? (
 				<>
-					<h2 className="pt-10 font-bold lowercase">{t("earlier_editions")}</h2>
+					<h2 className="pt-10 font-bold lowercase">{t("earlier publications")}</h2>
 					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
 						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(earlier)} />
 					</Suspense>
@@ -158,7 +161,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 			{later ? (
 				<>
-					<h2 className="pt-10 font-bold lowercase">{t("later_editions")}</h2>
+					<h2 className="pt-10 font-bold lowercase">{t("later editions")}</h2>
 					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
 						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(later)} />
 					</Suspense>
@@ -167,7 +170,7 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 			<section>
 				<h2 className="pt-10 font-bold lowercase">
-					{t("more_in")} {getLanguageLabel(lt, pub.language)}
+					{t("more in")} {languageLabels[pub.language] ?? pub.language}
 				</h2>
 				<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
 					<PublicationThumbnails className="flex" publications={getSameLanguagePublications(pub)} />

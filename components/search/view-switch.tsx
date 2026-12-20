@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid, LayoutList } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useOptimistic, useTransition } from "react";
 
 import { SwitchButton, SwitchField, SwitchIndicator } from "@/components/ui/switch";
@@ -16,7 +16,7 @@ interface ViewSwitchProps {
 export function ViewSwitch(props: ViewSwitchProps): ReactNode {
 	const { pathname, state } = props;
 
-	const t = useTranslations("InstantSearch");
+	const t = useExtracted();
 	const router = useRouter();
 	const [isPending, startTransition] = useTransition();
 	const [optimisticView, setOptimisticView] = useOptimistic(state.view);
@@ -38,7 +38,7 @@ export function ViewSwitch(props: ViewSwitchProps): ReactNode {
 				<LayoutGrid size={18} />
 				<SwitchIndicator />
 				<LayoutList size={18} />
-				<span className="sr-only">{t("view.table")}</span>
+				<span className="sr-only">{t("detail view")}</span>
 			</SwitchButton>
 		</SwitchField>
 	);

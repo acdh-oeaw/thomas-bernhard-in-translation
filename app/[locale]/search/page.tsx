@@ -1,10 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
 import { FilterMenu } from "@/components/search/filter-menu";
 import { Results } from "@/components/search/results";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import { createSearchHref, getSearchState, type SearchParams } from "@/lib/search/params";
 import { type FacetOption, getRange, search } from "@/lib/search/search";
 
@@ -19,8 +19,8 @@ const maxFacetOptions = 25;
 export default async function SearchPage(props: SearchPageProps): Promise<ReactNode> {
 	const { searchParams } = props;
 
-	const t = await getTranslations("SearchPage");
-	const tl = await getTranslations("Languages");
+	const t = await getExtracted();
+	const languageLabels = await getLanguageLabels();
 
 	const state = getSearchState(await searchParams, ["work", "language", "translator"]);
 	const { language, translator, work } = state.filters;
@@ -85,20 +85,20 @@ export default async function SearchPage(props: SearchPageProps): Promise<ReactN
 					<div className="absolute size-full overflow-y-auto px-2">
 						<FilterMenu
 							items={createItems("work", facets["contains.work.short_title"])}
-							label={t("contains_work_short_title")}
+							label={t({ id: "filter.work", message: "works" })}
 							selectedId={work}
 						/>
 						<FilterMenu
 							className="lowercase"
 							items={createItems("language", facets.language, (value) => {
-								return getLanguageLabel(tl, value);
+								return languageLabels[value] ?? value;
 							})}
-							label={t("language")}
+							label={t({ id: "filter.language", message: "languages" })}
 							selectedId={language}
 						/>
 						<FilterMenu
 							items={createItems("translator", facets["contains.translators.name"])}
-							label={t("contains_translators_name")}
+							label={t({ id: "filter.translator", message: "translators" })}
 							selectedId={translator}
 						/>
 					</div>

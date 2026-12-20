@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useEffect } from "react";
 
 import { MainContent } from "@/components/main-content";
@@ -15,7 +15,7 @@ interface InternalErrorProps {
 export default function InternalError(props: InternalErrorProps): ReactNode {
 	const { error, reset } = props;
 
-	const t = useTranslations("Error");
+	const t = useExtracted();
 
 	useEffect(() => {
 		console.error(error);
@@ -23,14 +23,14 @@ export default function InternalError(props: InternalErrorProps): ReactNode {
 
 	return (
 		<MainContent className="container py-8">
-			<PageTitle>{t("something-went-wrong")}</PageTitle>
+			<PageTitle>{t("Something went wrong!")}</PageTitle>
 			<button
 				onClick={() => {
 					reset();
 				}}
 				type="button"
 			>
-				{t("try-again")}
+				{t("Try again")}
 			</button>
 		</MainContent>
 	);

@@ -1,12 +1,12 @@
 import { groupBy } from "@acdh-oeaw/lib";
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import { Fragment, type ReactNode, Suspense } from "react";
 
 import { LoadingIndicator } from "@/components/loading-indicator";
 import { MainContent } from "@/components/main-content";
 import { FilterSelect } from "@/components/search/filter-select";
 import { TranslatorLink } from "@/components/translator-link";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import { getSearchParam, type SearchParams } from "@/lib/search/params";
 import { search } from "@/lib/search/search";
 
@@ -17,11 +17,11 @@ interface TranslatorsPageProps {
 export default async function TranslatorsPage(props: TranslatorsPageProps): Promise<ReactNode> {
 	const { searchParams } = props;
 
-	const t = await getTranslations("Loading");
+	const t = await getExtracted();
 
 	return (
 		<MainContent className="mx-auto w-screen max-w-(--breakpoint-lg) p-6">
-			<Suspense fallback={<LoadingIndicator aria-label={t("loading")} className="p-8" />}>
+			<Suspense fallback={<LoadingIndicator aria-label={t("Loading")} className="p-8" />}>
 				<Translators searchParams={searchParams} />
 			</Suspense>
 		</MainContent>
@@ -31,9 +31,8 @@ export default async function TranslatorsPage(props: TranslatorsPageProps): Prom
 async function Translators(props: TranslatorsPageProps): Promise<ReactNode> {
 	const language = getSearchParam(await props.searchParams, "language");
 
-	const t = await getTranslations("TranslatorsPage");
-	const ti = await getTranslations("InstantSearch");
-	const tl = await getTranslations("Languages");
+	const t = await getExtracted();
+	const languageLabels = await getLanguageLabels();
 
 	const { facets } = await search({
 		facets: ["contains.translators.name", "language"],
@@ -47,7 +46,7 @@ async function Translators(props: TranslatorsPageProps): Promise<ReactNode> {
 			return {
 				href: `/translators?language=${encodeURIComponent(value)}`,
 				id: value,
-				label: getLanguageLabel(tl, value),
+				label: languageLabels[value] ?? value,
 			};
 		})
 		.sort((a, b) => {
@@ -68,7 +67,7 @@ async function Translators(props: TranslatorsPageProps): Promise<ReactNode> {
 				<FilterSelect
 					itemClassName="lowercase"
 					items={[{ href: "/translators", id: "all", label: t("all languages") }, ...languages]}
-					label={ti("filter_by.language")}
+					label={t("languages")}
 					selectedId={language ?? "all"}
 				/>
 			</div>

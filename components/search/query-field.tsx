@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState, useTransition } from "react";
 import { Button, Input, Label, SearchField } from "react-aria-components";
 
@@ -18,7 +18,7 @@ interface QueryFieldProps {
 export function QueryField(props: QueryFieldProps): ReactNode {
 	const { pathname, state } = props;
 
-	const t = useTranslations("InstantSearch");
+	const t = useExtracted();
 	const router = useRouter();
 	const [isPending, startTransition] = useTransition();
 
@@ -57,17 +57,17 @@ export function QueryField(props: QueryFieldProps): ReactNode {
 			value={draft ?? state.query}
 		>
 			<Search size={20} />
-			<Label className="sr-only">{t("query_label")}</Label>
+			<Label className="sr-only">{t("filter publications")}</Label>
 			<Input
 				className="mx-2 rounded-xs border-2 bg-[field] p-1 pl-2"
-				placeholder={t("query_placeholder")}
+				placeholder={t("search publications")}
 			/>
 			<Button
 				onPress={() => {
 					search("", 0);
 				}}
 			>
-				<span className="sr-only">{t("clear_query")}</span>
+				<span className="sr-only">{t("clear search")}</span>
 				<X className="not-sr-only" size={20} />
 			</Button>
 		</SearchField>

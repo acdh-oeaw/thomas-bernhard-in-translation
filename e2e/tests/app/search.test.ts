@@ -118,9 +118,9 @@ test.describe("sort order", () => {
 
 test.describe("filters", () => {
 	for (const [name, param] of [
-		["contains_work_short_title", "work"],
-		["language", "language"],
-		["contains_translators_name", "translator"],
+		["works", "work"],
+		["languages", "language"],
+		["translators", "translator"],
 	] as const) {
 		test(`should filter by ${param}`, async ({ createSearchPage, page }) => {
 			const { searchPage } = await createSearchPage(defaultLocale);
@@ -146,8 +146,8 @@ test.describe("filters", () => {
 	test("should combine filters", async ({ createSearchPage, page }) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search");
-		const languages = searchPage.getFilter("language");
-		const works = searchPage.getFilter("contains_work_short_title");
+		const languages = searchPage.getFilter("languages");
+		const works = searchPage.getFilter("works");
 
 		const language = await searchPage.getFilterOption(languages.first());
 		await languages.first().click();
@@ -163,14 +163,11 @@ test.describe("filters", () => {
 	});
 
 	test("should display more options", async ({ createSearchPage, page }) => {
-		const { i18n, searchPage } = await createSearchPage(defaultLocale);
+		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search");
-		const filter = searchPage.getFilter("language");
+		const filter = searchPage.getFilter("languages");
 		await expect(filter).toHaveCount(10);
-		await page
-			.getByRole("button", { name: i18n.t("SearchPage.show more"), exact: true })
-			.nth(1)
-			.click();
+		await page.getByRole("button", { name: "show more", exact: true }).nth(1).click();
 		await expect(filter).toHaveCount(25);
 	});
 
@@ -180,7 +177,7 @@ test.describe("filters", () => {
 	}) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search?q=zzzzqqqq&language=es");
-		const filter = searchPage.getFilter("language");
+		const filter = searchPage.getFilter("languages");
 		await expect(filter).toHaveCount(1);
 		await expect(filter).toHaveAttribute("aria-current", "true");
 		expect((await searchPage.getFilterOption(filter)).count).toBe(0);
@@ -192,7 +189,7 @@ test.describe("filters", () => {
 	test("should go back to first page", async ({ createSearchPage, page }) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search?page=2");
-		const filter = searchPage.getFilter("language");
+		const filter = searchPage.getFilter("languages");
 		const { count } = await searchPage.getFilterOption(filter.first());
 		await filter.first().click();
 		await expect(page).toHaveURL(/\/en\/search\?language=[^&]+$/);
@@ -204,7 +201,7 @@ test.describe("filters", () => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search");
 		const initial = await searchPage.getUrls(searchPage.covers);
-		const filter = searchPage.getFilter("language");
+		const filter = searchPage.getFilter("languages");
 		const { count } = await searchPage.getFilterOption(filter.first());
 		await filter.first().click();
 		await expect(page).toHaveURL(/language=/);

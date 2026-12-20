@@ -1,6 +1,4 @@
-import { useTranslations } from "next-intl";
-
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 
 import { AppLink } from "./app-link";
 
@@ -8,11 +6,11 @@ interface LanguageLinkProps {
 	language: string;
 }
 
-export function LanguageLink(props: LanguageLinkProps) {
-	const t = useTranslations("Languages");
+export async function LanguageLink(props: LanguageLinkProps) {
+	const languageLabels = await getLanguageLabels();
 	return (
 		<AppLink className="lowercase" href={`/languages/${props.language}`}>
-			{getLanguageLabel(t, props.language)}
+			{languageLabels[props.language] ?? props.language}
 		</AppLink>
 	);
 }

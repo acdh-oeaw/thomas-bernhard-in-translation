@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import type { ReactNode } from "react";
 
 import { PublicationGrid } from "@/components/publication-grid";
@@ -23,7 +23,7 @@ interface ResultsProps {
 export function Results(props: ResultsProps): ReactNode {
 	const { children, pathname, publications, state, total } = props;
 
-	const t = useTranslations("InstantSearch");
+	const t = useExtracted();
 
 	const pageCount = Math.max(1, Math.ceil(total / pageSize));
 
@@ -35,7 +35,9 @@ export function Results(props: ResultsProps): ReactNode {
 		<div className="grid h-full grid-rows-[auto_1fr]">
 			<div className="flex flex-wrap place-content-between items-center justify-end gap-6 py-3 pr-6 pl-1">
 				<QueryField pathname={pathname} state={state} />
-				<span className="ml-5 grow">{t("result", { count: total })}</span>
+				<span className="ml-5 grow">
+					{t("{count, plural, =1 {# publication} other {# publications}}", { count: total })}
+				</span>
 				<SortSelect pathname={pathname} state={state} />
 				{children}
 				<ViewSwitch pathname={pathname} state={state} />

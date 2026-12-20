@@ -1,10 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
 import { FilterList } from "@/components/search/filter-list";
 import { Results } from "@/components/search/results";
-import { getLanguageLabel } from "@/lib/get-language-label";
+import { getLanguageLabels } from "@/lib/get-language-labels";
 import { createSearchHref, getSearchState, type SearchParams } from "@/lib/search/params";
 import { getRange, search } from "@/lib/search/search";
 
@@ -16,9 +16,8 @@ interface LanguagesPageProps {
 export async function LanguagesPage(props: LanguagesPageProps): Promise<ReactNode> {
 	const { language, searchParams } = props;
 
-	const t = await getTranslations("LanguagesPage");
-	const ti = await getTranslations("InstantSearch");
-	const tl = await getTranslations("Languages");
+	const t = await getExtracted();
+	const languageLabels = await getLanguageLabels();
 
 	const state = getSearchState(searchParams);
 
@@ -35,7 +34,7 @@ export async function LanguagesPage(props: LanguagesPageProps): Promise<ReactNod
 			return {
 				href: createSearchHref(`/languages/${value}`, state),
 				id: value,
-				label: getLanguageLabel(tl, value),
+				label: languageLabels[value] ?? value,
 			};
 		})
 		.sort((a, b) => {
@@ -47,11 +46,14 @@ export async function LanguagesPage(props: LanguagesPageProps): Promise<ReactNod
 			<div className="grid h-full grid-cols-[25%_75%] gap-6 px-2">
 				<div className="relative h-full">
 					<FilterList
-						all={{ href: createSearchHref("/languages", state), label: t("all languages") }}
+						all={{
+							href: createSearchHref("/languages", state),
+							label: t({ id: "filter.all-languages", message: "languages" }),
+						}}
 						className="lowercase"
 						id="languages"
 						items={items}
-						label={ti("filter_by.language")}
+						label={t("languages")}
 						selectedId={language}
 					/>
 				</div>

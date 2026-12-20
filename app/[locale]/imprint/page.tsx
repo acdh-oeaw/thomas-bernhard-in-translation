@@ -1,6 +1,6 @@
 import { HttpError, request } from "@acdh-oeaw/lib";
 import type { Metadata, ResolvingMetadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getExtracted } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -13,10 +13,10 @@ export async function generateMetadata(
 	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const t = await getTranslations("ImprintPage");
+	const t = await getExtracted();
 
 	const metadata: Metadata = {
-		title: t("meta.title"),
+		title: t("Imprint"),
 	};
 
 	return metadata;
@@ -24,11 +24,11 @@ export async function generateMetadata(
 
 export default async function ImprintPage(): Promise<ReactNode> {
 	const locale = await getLocale();
-	const t = await getTranslations("ImprintPage");
+	const t = await getExtracted();
 
 	return (
 		<MainContent className="container mx-auto prose w-full max-w-(--breakpoint-md) py-8">
-			<ImprintPageContent locale={locale} title={t("title")} />
+			<ImprintPageContent locale={locale} title={t("Imprint")} />
 		</MainContent>
 	);
 }
