@@ -112,14 +112,8 @@ export default async function LocaleLayout(props: LocaleLayoutProps): Promise<Re
 						"AppHeader",
 						"BernhardCategories",
 						"Error",
-						"InlineList",
 						"InstantSearch",
-						"Languages",
-						"LanguagesPage",
-						"Loading",
-						"PublicationCover",
 						"SearchPage",
-						"TranslatorsPage",
 					])}
 				>
 					<Providers locale={locale}>

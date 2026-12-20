@@ -57,19 +57,14 @@
 	},
 	"InstantSearch": {
 		"all": "alle",
-		"filter": "Suche",
 		"filter_by": {
-			"category": "Kategorie",
 			"language": "Sprachen",
-			"translator": "Übersetzer:innen",
-			"work": "Werk",
-			"yeartitle": "Werk"
+			"work": "Werk"
 		},
 		"query_label": "Publikationen durchsuchen",
 		"query_placeholder": "Publikationen durchsuchen",
 		"clear_query": "Suchbegriff zurücksetzen",
 		"result": "{count, plural, =1 {# Publikation} other {# Publikationen}}",
-		"result_other": "Publikationen",
 		"show_more": "mehr",
 		"sort_by": "Sortierung",
 		"sort": {
@@ -78,7 +73,6 @@
 			"year:desc": "neuste zuerst"
 		},
 		"view": {
-			"cover": "Cover-Ansicht",
 			"table": "Detailansicht"
 		},
 		"pagination": {
