@@ -175,7 +175,6 @@ declare const messages: {
 	};
 	SearchPage: {
 		contains_translators_name: "translators";
-		contains_work_category: "category";
 		contains_work_short_title: "works";
 		language: "languages";
 		"show less": "show less";

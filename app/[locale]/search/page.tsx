@@ -1,91 +1,109 @@
-"use client";
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { cn } from "@acdh-oeaw/style-variants";
-import { useTranslations } from "next-intl";
-import { Menu, type MenuProps } from "react-instantsearch";
-
-import { Results } from "@/components/instantsearch/results";
 import { MainContent } from "@/components/main-content";
+import { FilterMenu } from "@/components/search/filter-menu";
+import { Results } from "@/components/search/results";
 import { getLanguageLabel } from "@/lib/get-language-label";
+import { createSearchHref, getSearchState, type SearchParams } from "@/lib/search/params";
+import { type FacetOption, getRange, search } from "@/lib/search/search";
 
-function FilterMenu(props: {
-	attribute: string;
-	label: string;
-	className?: string;
-	transformItems?: MenuProps["transformItems"];
-}) {
-	const t = useTranslations("SearchPage");
-	return (
-		<>
-			<div className="mt-4 text-right text-lg font-medium">
-				{/* TODO if count == 0, hide altogether */}
-				{props.label}
-			</div>
-			<Menu
-				attribute={props.attribute}
-				classNames={{
-					count: 'before:content-["("] after:content-[")"]',
-					disabledShowMore: "hidden",
-					item: "leading-tight pb-2 hover:text-link-hover",
-					label: cn("px-1", props.className),
-					list: "text-link",
-					root: "py-2 text-right",
-					selectedItem: "font-bold text-link-active",
-					showMore: "text-sm pb-4 text-link hover:text-link-hover",
-				}}
-				showMore={true}
-				showMoreLimit={25}
-				sortBy={["isRefined", "count", "name"]}
-				transformItems={props.transformItems}
-				translations={{
-					showMoreButtonText({ isShowingMore }) {
-						return t(isShowingMore ? "show less" : "show more");
-					},
-				}}
-			/>
-		</>
-	);
+interface SearchPageProps {
+	searchParams: Promise<SearchParams>;
 }
 
-export default function SearchPage() {
-	const t = useTranslations("SearchPage");
-	const tl = useTranslations("Languages");
+const pathname = "/search";
+
+const maxFacetOptions = 25;
+
+export default async function SearchPage(props: SearchPageProps): Promise<ReactNode> {
+	const { searchParams } = props;
+
+	const t = await getTranslations("SearchPage");
+	const tl = await getTranslations("Languages");
+
+	const state = getSearchState(await searchParams, ["work", "language", "translator"]);
+	const { language, translator, work } = state.filters;
+
+	const { facets, publications, total } = await search({
+		facets: ["contains.work.short_title", "language", "contains.translators.name"],
+		filters: {
+			"contains.work.short_title": work,
+			language,
+			"contains.translators.name": translator,
+		},
+		maxFacetOptions,
+		query: state.query,
+		sortBy: state.sort,
+		...getRange(state),
+	});
+
+	/** The selected option comes first, and selecting it again resets the filter. */
+	function createItems(
+		name: "language" | "translator" | "work",
+		options: Array<FacetOption>,
+		getLabel?: (value: string) => string,
+	) {
+		const selected = state.filters[name];
+
+		const items = options
+			.filter(({ value }) => {
+				return value !== selected;
+			})
+			.sort((a, b) => {
+				return b.count - a.count || a.value.localeCompare(b.value);
+			});
+
+		if (selected != null) {
+			/**
+			 * There may be no option for the selected value, when it has no results for the current query,
+			 * or is not among the most frequent ones.
+			 */
+			const option = options.find(({ value }) => {
+				return value === selected;
+			});
+
+			items.unshift(option ?? { count: total, value: selected });
+		}
+
+		return items.slice(0, maxFacetOptions).map(({ count, value }) => {
+			return {
+				count,
+				href: createSearchHref(pathname, state, {
+					filters: { ...state.filters, [name]: value === selected ? undefined : value },
+				}),
+				id: value,
+				label: getLabel?.(value) ?? value,
+			};
+		});
+	}
+
 	return (
 		<MainContent>
 			<div className="grid h-full grid-cols-[25%_75%] gap-6 px-2">
 				<div className="relative h-full">
 					<div className="absolute size-full overflow-y-auto px-2">
 						<FilterMenu
-							attribute="contains.work.short_title"
+							items={createItems("work", facets["contains.work.short_title"])}
 							label={t("contains_work_short_title")}
+							selectedId={work}
 						/>
-
 						<FilterMenu
-							attribute="language"
-							label={t("language")}
 							className="lowercase"
-							transformItems={(items) => {
-								return items.map((item) => {
-									item.label = getLanguageLabel(tl, item.label);
-									return item;
-								});
-							}}
+							items={createItems("language", facets.language, (value) => {
+								return getLanguageLabel(tl, value);
+							})}
+							label={t("language")}
+							selectedId={language}
 						/>
-
-						{
-							// FIXME when changing the query removes a refinement from the list, that refinement
-							// should become inactive!? otherwise it's not clear that it's still toggled...
-							// TODO pass transform
-							// <FilterMenu attribute="contains.work.category" />
-						}
-
 						<FilterMenu
-							attribute="contains.translators.name"
+							items={createItems("translator", facets["contains.translators.name"])}
 							label={t("contains_translators_name")}
+							selectedId={translator}
 						/>
 					</div>
 				</div>
-				<Results />
+				<Results pathname={pathname} publications={publications} state={state} total={total} />
 			</div>
 		</MainContent>
 	);

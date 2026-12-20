@@ -172,7 +172,6 @@
 	},
 	"SearchPage": {
 		"contains_translators_name": "Übersetzer:in",
-		"contains_work_category": "Kategorie",
 		"contains_work_short_title": "Werk",
 		"language": "Sprache",
 		"show less": "weniger anzeigen",

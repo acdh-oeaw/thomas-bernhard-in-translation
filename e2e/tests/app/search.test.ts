@@ -174,6 +174,21 @@ test.describe("filters", () => {
 		await expect(filter).toHaveCount(25);
 	});
 
+	test("should keep selected filter when there are no results", async ({
+		createSearchPage,
+		page,
+	}) => {
+		const { searchPage } = await createSearchPage(defaultLocale);
+		await searchPage.goto("/search?q=zzzzqqqq&language=es");
+		const filter = searchPage.getFilter("language");
+		await expect(filter).toHaveCount(1);
+		await expect(filter).toHaveAttribute("aria-current", "true");
+		expect((await searchPage.getFilterOption(filter)).count).toBe(0);
+
+		await filter.click();
+		await expect(page).toHaveURL("/en/search?q=zzzzqqqq");
+	});
+
 	test("should go back to first page", async ({ createSearchPage, page }) => {
 		const { searchPage } = await createSearchPage(defaultLocale);
 		await searchPage.goto("/search?page=2");
@@ -249,14 +264,6 @@ test.describe("results", () => {
 				return searchPage.covers.count();
 			})
 			.toBeGreaterThan(pageSize);
-		/**
-		 * The url is updated with a delay, which cancels navigations started in the meantime.
-		 */
-		await expect(async () => {
-			const loadedPages = Math.ceil((await searchPage.covers.count()) / pageSize);
-			expect(page.url()).toMatch(new RegExp(`\\?page=${String(loadedPages)}$`));
-		}).toPass();
-
 		await searchPage.covers.nth(pageSize).click();
 		await expect(page).toHaveURL(/\/en\/publications\/\d+$/);
 		await page.goBack();
@@ -276,7 +283,7 @@ test.describe("results", () => {
 		const first = await searchPage.getUrls(searchPage.rows);
 
 		await page.getByRole("link", { name: "Page 2", exact: true }).first().click();
-		await expect(page).toHaveURL("/en/search?page=2");
+		await expect(page).toHaveURL("/en/search?view=table&page=2");
 		await expect
 			.poll(() => {
 				return searchPage.getUrls(searchPage.rows);
