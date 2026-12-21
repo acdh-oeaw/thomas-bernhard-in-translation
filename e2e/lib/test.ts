@@ -7,12 +7,14 @@ import { type AccessibilityScanner, createAccessibilityScanner } from "@/e2e/lib
 import { createI18n, type I18n, type WithI18n } from "@/e2e/lib/fixtures/i18n";
 import { ImprintPage } from "@/e2e/lib/fixtures/imprint-page";
 import { IndexPage } from "@/e2e/lib/fixtures/index-page";
+import { SearchPage } from "@/e2e/lib/fixtures/search-page";
 
 interface Fixtures {
 	createAccessibilityScanner: () => Promise<AccessibilityScanner>;
 	createI18n: (locale: Locale) => Promise<I18n>;
 	createImprintPage: (locale: Locale) => Promise<WithI18n<{ imprintPage: ImprintPage }>>;
 	createIndexPage: (locale: Locale) => Promise<WithI18n<{ indexPage: IndexPage }>>;
+	createSearchPage: (locale: Locale) => Promise<WithI18n<{ searchPage: SearchPage }>>;
 }
 
 export const test = base.extend<Fixtures>({
@@ -46,6 +48,16 @@ export const test = base.extend<Fixtures>({
 		}
 
 		await use(createIndexPage);
+	},
+
+	async createSearchPage({ page }, use) {
+		async function createSearchPage(locale = defaultLocale) {
+			const i18n = await createI18n(page, locale);
+			const searchPage = new SearchPage(page, locale, i18n);
+			return { i18n, searchPage };
+		}
+
+		await use(createSearchPage);
 	},
 });
 
