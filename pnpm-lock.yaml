@@ -219,12 +219,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-instantsearch:
-        specifier: ^8.0.0
-        version: 8.0.0(algoliasearch@5.68.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-instantsearch-nextjs:
-        specifier: ^2.0.0
-        version: 2.0.0(algoliasearch@5.68.0)(next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-instantsearch@8.0.0(algoliasearch@5.68.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       react-schemaorg:
         specifier: ^2.0.1
         version: 2.0.1(react@19.3.1)(schema-dts@2.1.0)(typescript@7.1.2)
@@ -250,11 +244,8 @@ importers:
         specifier: ^8.0.0
         version: 8.0.0
       typesense:
-        specifier: 3.2.0
+        specifier: ^3.2.0
         version: 3.2.0(@babel/runtime@7.29.20)(debug@4.4.3)
-      typesense-instantsearch-adapter:
-        specifier: ^3.0.4
-        version: 3.0.4(@babel/runtime@7.29.20)(debug@4.4.3)
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -364,62 +355,6 @@ packages:
     engines: {node: ^22 || ^24 || ^26}
     peerDependencies:
       typescript: '>=5.4'
-
-  '@algolia/abtesting@1.34.0':
-    resolution: {integrity: sha512-WAYJ70l3zp5G/GOcvQIMcCehLrFmMP6v3D2lbf+Ha28ZfWw/c9CwovW8HHiS3dSdEbTVRwNmkB+ZJzqEvAWkNA==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-abtesting@5.68.0':
-    resolution: {integrity: sha512-NeqC+pnImECl5G0pJ4K1Ya61ALl5eBbvBnmn4S3QPUJrmY2VRYlTSYQ0oEw7Z/iuaNi14beRVBcabDe8qzZd+A==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-analytics@5.68.0':
-    resolution: {integrity: sha512-LARj4Xpp4yhsVmIeWvCKLnaGQawrid4xrTDtIPk1HV8pmq3R7U4uwaUuTU5awcaUJ0u7vF23RyV3gxn2om5NzQ==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-common@5.68.0':
-    resolution: {integrity: sha512-VtowrtGGnEG4xRQ/qPvNBmBJBNHq4GIHW4nwWBEylcCiiX5bBfy+Mp38DMYcEeCpW146FUPibGhla1UXRTAZkQ==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-insights@5.68.0':
-    resolution: {integrity: sha512-0GPZBwC/iWFFYXbE22SzIvUMdwYgN6k4aIGQoF6lLlD+m73TnvTDZPEuwgdqsFkAMN+e/3vNsZeuRzGarjHq8Q==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-personalization@5.68.0':
-    resolution: {integrity: sha512-fe1BECr0+jE27mVu24KLsFkF5+WgS2hm1pzyHQiabaSUOiYs7ternWPGFbgnk6e6vND5WJ2LxL8cPPrSCHKvtQ==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-query-suggestions@5.68.0':
-    resolution: {integrity: sha512-tt4YBB9MgqHSfYiID6Baxa51f50iQNG9ryMdAa6BxCMHA4+s3sgi/KVJM5UeEuF1aubtM3XwhB0lY9zPo9kuVw==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/client-search@5.68.0':
-    resolution: {integrity: sha512-uJ2kfSIGW2PpWiWpC4qd5n8FUVtWvJRt/GlJD9z3Wz4WLDVA7Xr1wopQgBLDaMRBZZ8jTkrUKj2qbIKEjbsvVA==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/ingestion@1.68.0':
-    resolution: {integrity: sha512-xPJ2Mfpix7o7JDE3DqM0b1CSNUsugbzAA3Oh9tuWFAZXdczr1J+7+LQ6rmDMBXDtmcnDJ53OoCC0eTo/uApcug==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/monitoring@1.68.0':
-    resolution: {integrity: sha512-W1XpDAzOa7E7qQkFVf0JGLjW1VzMJgT2N30oB1O47jIvS0kbsW9wYrChW2R9HowIPRJolNFKWW+pQRnsw6Kufg==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/recommend@5.68.0':
-    resolution: {integrity: sha512-GMDmnPinErpETS1Hfi0/RyM6Cfuh3B+g0VSXV1F5zkVtmML6DVdndIZs3nD8XlSXgsIi4YTu/WCw/Svhw+a6lA==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/requester-browser-xhr@5.68.0':
-    resolution: {integrity: sha512-X3OgUn/nE/lI6he139mDN3qhTb/o/NB3y5Iw551h2v89AI9NKuFwMq6PB9SlUtpHxCRY/uHW9cVh02BUxetCig==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/requester-fetch@5.68.0':
-    resolution: {integrity: sha512-5unSrtKT4Nm4eYAOhb0LHIjbIxscQcu/bLwuZXHj1zi3tP3PqGDnCeJK1Es6Xpl5awf/j5EZEU5LxP7aXenIVA==}
-    engines: {node: '>= 14.0.0'}
-
-  '@algolia/requester-node-http@5.68.0':
-    resolution: {integrity: sha512-snOYQEV3H6J0CRcrIFXwMeDs+KhlCV8zBAW4bcupCE+JpxqaOE6OhGPQP4Q+xUH3sv7Gv5ZfMnJR0bfmmAtgrA==}
-    engines: {node: '>= 14.0.0'}
 
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
@@ -1287,9 +1222,6 @@ packages:
   '@swc/counter@0.1.3':
     resolution: {integrity: sha512-e2BR4lsJkkRlKZ/qCHPw9ZaSxc0MVUd7gtbtaB7aMvHeJVYe8sOB8DBZkP2DtISHGSku9sCK6T6cnY0CtXrOCQ==}
 
-  '@swc/helpers@0.5.18':
-    resolution: {integrity: sha512-TXTnIcNJQEKwThMMqBXsZ4VGAza6bvN4pa41Rkqoio6QBKMvo+5lexeTMScGCIxtzgQJzElcvIltani+adC5PQ==}
-
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
@@ -1394,9 +1326,6 @@ packages:
 
   '@types/debug@4.1.13':
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
-
-  '@types/dom-speech-recognition@0.0.1':
-    resolution: {integrity: sha512-udCxb8DvjcDKfk1WTBzDsxFbLgYxmQGKrE/ricoMqHRNjSlSUCcamVTA5lIQqzY10mY5qCY0QDwBfFEwhfoDPw==}
 
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
@@ -1561,15 +1490,6 @@ packages:
   agent-base@6.0.2:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
     engines: {node: '>= 6.0.0'}
-
-  algoliasearch-helper@4.0.0:
-    resolution: {integrity: sha512-sIAcX+wMZCB5tUwi/nNOIxlj8juqOqAzxcUagTvg8yKCdUVMVVqSZBkuXZAb9UPNQ4YsFXtIuNANlQ/QgJVvsA==}
-    peerDependencies:
-      algoliasearch: '>= 4 < 6'
-
-  algoliasearch@5.68.0:
-    resolution: {integrity: sha512-a+yQLFThLYFkd+VWw8q4Itwk0lIKAaKnAstgow2ogWwtOa9JR0qQP4xMD63aln0Mt4TkntveiGZuYR66ycNfzg==}
-    engines: {node: '>= 14.0.0'}
 
   argparse@3.0.5:
     resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
@@ -1827,12 +1747,6 @@ packages:
 
   import-meta-resolve@4.2.0:
     resolution: {integrity: sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==}
-
-  instantsearch-core@1.0.0:
-    resolution: {integrity: sha512-u8jJK/N4pJbkbhRzExhf+d10p3jeOTyVSV+AR8doRAkQPOlLJceTe1hCfJlueCa/QzXCcDTCihcpck2g4R7mng==}
-
-  instantsearch-ui-components@1.0.0:
-    resolution: {integrity: sha512-qiJjop35eNf6nhRbu1ZSd3yhKaSJrpq+nHW1g8CugmJhrpX+s1wRLadNVzgg09J+qOgU12HOz83cKUzf0OGnmQ==}
 
   intl-messageformat@12.2.1:
     resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
@@ -2428,25 +2342,6 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-instantsearch-core@8.0.0:
-    resolution: {integrity: sha512-HE6jAzXqDtoBCE9l/ibiA3GWYPae2Rb2JAeEOuBvzx7ts6tZL9k7UQhjyq/p5N/hRFSy6YWQTGPxU0bY1CMg6g==}
-    peerDependencies:
-      algoliasearch: '>= 4 < 6'
-      react: '>= 16.8.0 < 20'
-
-  react-instantsearch-nextjs@2.0.0:
-    resolution: {integrity: sha512-VxLU6mYMiLRWITIie4nPipfU/SrapFDdEK2D4yLiKPTZCbu2TZnRzH/64XXFxG5fRVsaMLOGrxo7HSk/tDjmHQ==}
-    peerDependencies:
-      next: '>= 13.4 < 17'
-      react-instantsearch: '>= 8.0.0-0 < 9'
-
-  react-instantsearch@8.0.0:
-    resolution: {integrity: sha512-OQ5jEUcEZKf5wnPiyFc1Ng09wahRLpbTHYuHNTjbEko+nSp8iVDblmE2dTxjOH4JdICxVKv5SdY2viqaeSECjg==}
-    peerDependencies:
-      algoliasearch: '>= 4 < 6'
-      react: '>= 16.8.0 < 20'
-      react-dom: '>= 16.8.0 < 20'
-
   react-schemaorg@2.0.1:
     resolution: {integrity: sha512-3mS63dmMFYgKmmaBB2TWtQ9MHCzy/YJfDKxyCMUmJ2V3VzFMwVqCCagazsRA93BnOAkXfX0t29GTJx+2CoaL+Q==}
     engines: {node: '>=12.0.0'}
@@ -2493,9 +2388,6 @@ packages:
 
   schema-dts@2.1.0:
     resolution: {integrity: sha512-Y/NvOvuJUZwrm+EmNqJF3M+bRufERJs1h5GJPLilUuK5D5b53ttU+XZgIjEFaAVRToh+ib+cQawFmxKC5Jt9ow==}
-
-  search-insights@2.17.3:
-    resolution: {integrity: sha512-RQPdCYTa8A68uM2jwxoY842xDhvx3E5LFL1LxvxCNMev4o5mLuokczhzjAgGwUZBAmOKZknArSxLKmXtIi2AxQ==}
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
@@ -2633,12 +2525,6 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  typesense-instantsearch-adapter@3.0.4:
-    resolution: {integrity: sha512-zQvzfBsLCt1wkELxfLIwh6KtYaRHZCGl04ciSN2E7MxLf2lWdqCv1UkHWGTlueNf2gEzZCiItPPZ/ZA/e56BMQ==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      '@babel/runtime': ^7.24.1
-
   typesense@3.2.0:
     resolution: {integrity: sha512-CeqjNyblDxXR+9okyxMFPzctYXD9W9a0o7LMj9JN6BhzUySFH1gioua8HecKmtQVgCrqv+bBgjCo83p6gj2rjg==}
     peerDependencies:
@@ -2750,90 +2636,6 @@ snapshots:
   '@acdh-oeaw/validate-env@0.4.0(typescript@7.1.2)':
     dependencies:
       typescript: 7.1.2
-
-  '@algolia/abtesting@1.34.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-abtesting@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-analytics@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-common@5.68.0': {}
-
-  '@algolia/client-insights@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-personalization@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-query-suggestions@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/client-search@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/ingestion@1.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/monitoring@1.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/recommend@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
-
-  '@algolia/requester-browser-xhr@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-
-  '@algolia/requester-fetch@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
-
-  '@algolia/requester-node-http@5.68.0':
-    dependencies:
-      '@algolia/client-common': 5.68.0
 
   '@alloc/quick-lru@5.3.0': {}
 
@@ -3388,10 +3190,6 @@ snapshots:
 
   '@swc/counter@0.1.3': {}
 
-  '@swc/helpers@0.5.18':
-    dependencies:
-      tslib: 2.9.1
-
   '@swc/helpers@0.5.24': {}
 
   '@swc/types@0.1.28':
@@ -3474,8 +3272,6 @@ snapshots:
   '@types/debug@4.1.13':
     dependencies:
       '@types/ms': 2.1.0
-
-  '@types/dom-speech-recognition@0.0.1': {}
 
   '@types/hast@3.0.5':
     dependencies:
@@ -3575,27 +3371,6 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
-
-  algoliasearch-helper@4.0.0(algoliasearch@5.68.0):
-    dependencies:
-      algoliasearch: 5.68.0
-
-  algoliasearch@5.68.0:
-    dependencies:
-      '@algolia/abtesting': 1.34.0
-      '@algolia/client-abtesting': 5.68.0
-      '@algolia/client-analytics': 5.68.0
-      '@algolia/client-common': 5.68.0
-      '@algolia/client-insights': 5.68.0
-      '@algolia/client-personalization': 5.68.0
-      '@algolia/client-query-suggestions': 5.68.0
-      '@algolia/client-search': 5.68.0
-      '@algolia/ingestion': 1.68.0
-      '@algolia/monitoring': 1.68.0
-      '@algolia/recommend': 5.68.0
-      '@algolia/requester-browser-xhr': 5.68.0
-      '@algolia/requester-fetch': 5.68.0
-      '@algolia/requester-node-http': 5.68.0
 
   argparse@3.0.5: {}
 
@@ -3846,22 +3621,6 @@ snapshots:
   ignore@7.0.18: {}
 
   import-meta-resolve@4.2.0: {}
-
-  instantsearch-core@1.0.0(algoliasearch@5.68.0):
-    dependencies:
-      '@swc/helpers': 0.5.18
-      '@types/dom-speech-recognition': 0.0.1
-      algoliasearch-helper: 4.0.0(algoliasearch@5.68.0)
-      search-insights: 2.17.3
-    transitivePeerDependencies:
-      - algoliasearch
-
-  instantsearch-ui-components@1.0.0(algoliasearch@5.68.0):
-    dependencies:
-      '@swc/helpers': 0.5.18
-      instantsearch-core: 1.0.0(algoliasearch@5.68.0)
-    transitivePeerDependencies:
-      - algoliasearch
 
   intl-messageformat@12.2.1:
     dependencies:
@@ -4412,34 +4171,6 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-instantsearch-core@8.0.0(algoliasearch@5.68.0)(react@19.3.1):
-    dependencies:
-      '@swc/helpers': 0.5.18
-      algoliasearch: 5.68.0
-      algoliasearch-helper: 4.0.0(algoliasearch@5.68.0)
-      instantsearch-core: 1.0.0(algoliasearch@5.68.0)
-      react: 19.3.1
-      use-sync-external-store: 1.7.0(react@19.3.1)
-
-  react-instantsearch-nextjs@2.0.0(algoliasearch@5.68.0)(next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-instantsearch@8.0.0(algoliasearch@5.68.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
-    dependencies:
-      '@swc/helpers': 0.5.18
-      instantsearch-core: 1.0.0(algoliasearch@5.68.0)
-      next: 16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-instantsearch: 8.0.0(algoliasearch@5.68.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-    transitivePeerDependencies:
-      - algoliasearch
-
-  react-instantsearch@8.0.0(algoliasearch@5.68.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      '@swc/helpers': 0.5.18
-      algoliasearch: 5.68.0
-      instantsearch-core: 1.0.0(algoliasearch@5.68.0)
-      instantsearch-ui-components: 1.0.0(algoliasearch@5.68.0)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      react-instantsearch-core: 8.0.0(algoliasearch@5.68.0)(react@19.3.1)
-
   react-schemaorg@2.0.1(react@19.3.1)(schema-dts@2.1.0)(typescript@7.1.2):
     dependencies:
       react: 19.3.1
@@ -4504,8 +4235,6 @@ snapshots:
   schema-dts@2.1.0:
     dependencies:
       schema-dts-lib: 1.1.0
-
-  search-insights@2.17.3: {}
 
   semver@6.3.2: {}
 
@@ -4667,14 +4396,6 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.1.2
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
-
-  typesense-instantsearch-adapter@3.0.4(@babel/runtime@7.29.20)(debug@4.4.3):
-    dependencies:
-      '@babel/runtime': 7.29.20
-      typesense: 3.2.0(@babel/runtime@7.29.20)(debug@4.4.3)
-    transitivePeerDependencies:
-      - debug
-      - supports-color
 
   typesense@3.2.0(@babel/runtime@7.29.20)(debug@4.4.3):
     dependencies:

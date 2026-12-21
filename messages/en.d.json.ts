@@ -60,19 +60,14 @@ declare const messages: {
 	};
 	InstantSearch: {
 		all: "all";
-		filter: "search";
 		filter_by: {
-			category: "categories";
 			language: "languages";
-			translator: "translators";
-			yeartitle: "works";
 			work: "works";
 		};
 		query_label: "filter publications";
 		query_placeholder: "search publications";
 		clear_query: "clear search";
 		result: "{count, plural, =1 {# publication} other {# publications}}";
-		result_other: "publications";
 		show_more: "show more results";
 		sort_by: "sort by";
 		sort: {
@@ -81,7 +76,6 @@ declare const messages: {
 			"year:desc": "newest first";
 		};
 		view: {
-			cover: "cover view";
 			table: "detail view";
 		};
 		pagination: {
