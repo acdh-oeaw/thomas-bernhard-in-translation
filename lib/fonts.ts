@@ -5,7 +5,7 @@ export const body = Inter({
 	display: "swap",
 	style: ["normal", "italic"],
 	subsets: ["latin", "latin-ext"],
-	variable: "--font-body",
+	variable: "--_font-body",
 });
 
 export const heading = Inter({
@@ -13,5 +13,5 @@ export const heading = Inter({
 	display: "swap",
 	style: ["normal", "italic"],
 	subsets: ["latin", "latin-ext"],
-	variable: "--font-heading",
+	variable: "--_font-heading",
 });

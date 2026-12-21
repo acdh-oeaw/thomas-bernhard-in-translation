@@ -14,7 +14,7 @@ export function AppLink(props: AppLinkProps): ReactNode {
 		<Link
 			{...rest}
 			className={cn(
-				"text-[--color-link] transition aria-[current]:font-medium aria-[current]:text-[--color-link-active] hover:text-[--color-link-hover] focus-visible:text-[--color-link-hover]",
+				"text-link transition hover:text-link-hover focus-visible:text-link-hover aria-[current]:font-medium aria-[current]:text-link-active",
 				className,
 			)}
 		>

@@ -11,8 +11,8 @@ import { usePathname } from "@/lib/navigation";
 
 const disclosureClassName = (active: boolean) => {
 	return active
-		? "font-medium lowercase text-[--color-link-active] transition"
-		: "lowercase text-[--color-link] transition hover:text-[--color-link-hover] focus-visible:text-[--color-link-hover]";
+		? "font-medium lowercase text-link-active transition"
+		: "lowercase text-link transition hover:text-link-hover focus-visible:text-link-hover";
 };
 
 export function AppHeaderMobileMenu(): ReactNode {
@@ -36,7 +36,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 		<DialogTrigger>
 			<Button
 				aria-label={t("links.open-menu")}
-				className="flex min-h-9 items-center text-[--color-link] transition hover:text-[--color-link-hover] focus-visible:text-[--color-link-hover] lg:hidden"
+				className="flex min-h-9 items-center text-link transition hover:text-link-hover focus-visible:text-link-hover lg:hidden"
 			>
 				<MenuIcon className="size-5" />
 			</Button>
@@ -48,7 +48,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 								<div className="flex flex-col gap-6 p-6">
 									<Button
 										aria-label={t("links.close-menu")}
-										className="self-start text-[--color-link] transition hover:text-[--color-link-hover] focus-visible:text-[--color-link-hover]"
+										className="self-start text-link transition hover:text-link-hover focus-visible:text-link-hover"
 										onPress={close}
 									>
 										<XIcon className="size-5" />

@@ -1,10 +1,8 @@
-import type { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import type { ImageResponse } from "next/og";
 
 import { MetadataImage } from "@/components/metadata-image";
 import type { Locale } from "@/config/i18n.config";
-
-export const runtime = "edge";
 
 // export const alt = ''
 
@@ -14,15 +12,15 @@ export const size = {
 };
 
 interface OpenGraphImageProps {
-	params: {
+	params: Promise<{
 		locale: Locale;
-	};
+	}>;
 }
 
 export default async function OpenGraphImage(props: OpenGraphImageProps): Promise<ImageResponse> {
 	const { params } = props;
 
-	const { locale } = params;
+	const { locale } = await params;
 	const meta = await getTranslations({ locale, namespace: "metadata" });
 
 	const title = meta("title");

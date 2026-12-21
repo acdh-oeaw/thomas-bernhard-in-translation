@@ -1,26 +1,34 @@
 import "server-only";
 
-import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { notFound } from "next/navigation";
+import * as rootParams from "next/root-params";
 
-import { isValidLocale } from "@/config/i18n.config";
+import { locales } from "@/config/i18n.config";
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-export default getRequestConfig(async ({ locale }) => {
-	if (!isValidLocale(locale)) notFound();
+/**
+ * Root params are not available in route handlers (like `manifest.ts` or `opengraph-image.tsx`), and
+ * outside of the `[locale]` segment (like `global-not-found.tsx`), so these need to explicitly
+ * provide a `locale`, e.g. `getTranslations({ locale, namespace })`.
+ */
+export default getRequestConfig(async (params) => {
+	const locale = params.locale ?? (await rootParams.locale());
 
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+	if (!hasLocale(locales, locale)) {
+		notFound();
+	}
+
 	const _messages = await import(`@/messages/${locale}.json`);
 
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 	const _metadata = await import(`@/content/${locale}/metadata/index.json`);
 
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-	const messages = { metadata: _metadata.default, ..._messages.default } as IntlMessages;
+	const messages = { metadata: _metadata.default, ..._messages.default } as Messages;
 
 	const timeZone = "UTC";
 
 	return {
+		locale,
 		messages,
 		timeZone,
 	};

@@ -1,18 +1,23 @@
 /** @typedef {import("next").NextConfig} NextConfig */
 
-import createBundleAnalyzer from "@next/bundle-analyzer";
 import localesPlugin from "@react-aria/optimize-locales-plugin";
 import createI18nPlugin from "next-intl/plugin";
 
 import { env } from "./config/env.config.js";
+import { locales } from "./config/i18n.config.ts";
+
+const languages = locales.map((locale) => {
+	return new Intl.Locale(locale).language;
+});
 
 /** @type {NextConfig} */
 const config = {
 	/** Compression is handled by the traefik reverse proxy, see `.github/auto-deploy-values.yaml`. */
 	compress: false,
-	eslint: {
-		dirs: [process.cwd()],
-		ignoreDuringBuilds: true,
+	experimental: {
+		agentUpgrade: false,
+		/** Required because the root layout is in the `[locale]` segment. */
+		globalNotFound: true,
 	},
 	logging: {
 		fetches: {
@@ -23,26 +28,24 @@ const config = {
 	typescript: {
 		ignoreBuildErrors: true,
 	},
-	webpack(config, { isServer }) {
-		/**
-		 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
-		 */
-		if (!isServer) {
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-			config.plugins.push(localesPlugin.webpack({ locales: [] }));
-		}
-
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-return
-		return config;
+	turbopack: {
+		rules: {
+			/**
+			 * Only include translations for supported languages.
+			 *
+			 * These are not provided via `LocalizedStringProvider`, because it needs an inline script, which
+			 * is not executed when next.js renders the not-found page on the client.
+			 *
+			 * @see https://react-spectrum.adobe.com/react-aria/ssr.html#nextjs-app-router
+			 */
+			...localesPlugin.turbopack({ locales: languages }).rules,
+			"*.css": {
+				loaders: ["@tailwindcss/turbopack"],
+			},
+		},
 	},
 };
 
-/** @type {Array<(config: NextConfig) => NextConfig>} */
-const plugins = [
-	createBundleAnalyzer({ enabled: env.BUNDLE_ANALYZER === "enabled" }),
-	createI18nPlugin("./lib/i18n.ts"),
-];
+const withI18n = createI18nPlugin("./lib/i18n.ts");
 
-export default plugins.reduce((config, plugin) => {
-	return plugin(config);
-}, config);
+export default withI18n(config);

@@ -3,7 +3,10 @@ import { env } from "@/config/env.config";
 import { createFullUrl } from "@/lib/create-full-url";
 import { usePathname } from "@/lib/navigation";
 
-interface UseNavLinkParams extends Pick<LinkProps, "aria-current" | "href"> {}
+interface UseNavLinkParams {
+	"aria-current"?: LinkProps["aria-current"];
+	href?: LinkProps["href"];
+}
 
 interface UseNavLinkReturnValue extends Pick<LinkProps, "aria-current"> {}
 

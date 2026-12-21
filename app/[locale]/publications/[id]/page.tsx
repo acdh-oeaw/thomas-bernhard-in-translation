@@ -1,22 +1,25 @@
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { type ReactNode, Suspense } from "react";
 
 import { BernhardWorkLink } from "@/components/bernhard-links";
 import { InlineList } from "@/components/inline-list";
 import { LanguageLink } from "@/components/language-link";
+import { LoadingIndicator } from "@/components/loading-indicator";
 import { MainContent } from "@/components/main-content";
 import { ClickablePublicationThumbnail, PublicationCover } from "@/components/publication-cover";
 import { PublisherLink } from "@/components/publisher-link";
 import { TranslatorLink } from "@/components/translator-link";
 import { getPublication, getSameLanguagePublications } from "@/lib/data";
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { Publication, Translator } from "@/lib/model";
 
 import { NameValue, PublicationDetails } from "./PublicationDetails";
 
 interface PublicationPageProps {
-	params: {
+	params: Promise<{
 		id: string;
-	};
+	}>;
 }
 
 // extract all unique translators, and the indices of their translations within this publication
@@ -37,10 +40,13 @@ function translatorIndices(pub: Publication): Array<[Translator, Array<number>]>
 }
 
 export default async function PublicationPage(props: PublicationPageProps) {
+	const { id } = await props.params;
+
 	const t = await getTranslations("PublicationPage");
 	const ct = await getTranslations("BernhardCategories");
 	const lt = await getTranslations("Languages");
-	const pub = await getPublication(props.params.id);
+	const loadingLabel = (await getTranslations("Loading"))("loading");
+	const pub = await getPublication(id);
 	if (!pub) {
 		return notFound();
 	}
@@ -63,18 +69,17 @@ export default async function PublicationPage(props: PublicationPageProps) {
 
 	return (
 		<MainContent className="mx-auto w-fit max-w-fit p-8">
-			<h1 className="max-w-screen-lg text-3xl font-bold">{pub.title}</h1>
+			<h1 className="max-w-(--breakpoint-lg) text-3xl font-bold">{pub.title}</h1>
 			<p className="py-3 lowercase italic">
 				{Array.from(
 					new Set(
 						pub.contains.flatMap((t) => {
-							return t.work.category;
+							return t.work.category ?? [];
 						}),
 					),
 				)
 					.map((cat) => {
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
-						return ct(cat as any);
+						return ct(cat);
 					})
 					.join(" / ")}
 			</p>
@@ -145,53 +150,54 @@ export default async function PublicationPage(props: PublicationPageProps) {
 			{earlier ? (
 				<>
 					<h2 className="pt-10 font-bold lowercase">{t("earlier_editions")}</h2>
-					<div className="flex flex-wrap">
-						{earlier.map(async (pp) => {
-							const p = await pp;
-							return (
-								<div key={p!.id} className="size-44 p-4">
-									<ClickablePublicationThumbnail publication={p!} />
-								</div>
-							);
-						})}
-					</div>
+					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(earlier)} />
+					</Suspense>
 				</>
 			) : null}
 
 			{later ? (
 				<>
 					<h2 className="pt-10 font-bold lowercase">{t("later_editions")}</h2>
-					<div className="flex flex-wrap">
-						{later.map(async (pp) => {
-							const p = await pp;
-							return (
-								<div key={p!.id} className="size-44 p-4">
-									<ClickablePublicationThumbnail publication={p!} />
-								</div>
-							);
-						})}
-					</div>
+					<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+						<PublicationThumbnails className="flex flex-wrap" publications={Promise.all(later)} />
+					</Suspense>
 				</>
 			) : null}
 
 			<section>
 				<h2 className="pt-10 font-bold lowercase">
-					{t("more_in")}{" "}
-					{
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
-						lt(pub.language as any)
-					}
+					{t("more_in")} {getLanguageLabel(lt, pub.language)}
 				</h2>
-				<div className="flex">
-					{(await getSameLanguagePublications(pub)).map((p) => {
-						return (
-							<div key={p.id} className="size-44 p-4">
-								<ClickablePublicationThumbnail publication={p} />
-							</div>
-						);
-					})}
-				</div>
+				<Suspense fallback={<LoadingIndicator aria-label={loadingLabel} className="p-4" />}>
+					<PublicationThumbnails className="flex" publications={getSameLanguagePublications(pub)} />
+				</Suspense>
 			</section>
 		</MainContent>
+	);
+}
+
+interface PublicationThumbnailsProps {
+	className: string;
+	publications: Promise<Array<Publication | null>>;
+}
+
+async function PublicationThumbnails(props: PublicationThumbnailsProps): Promise<ReactNode> {
+	const { className, publications } = props;
+
+	return (
+		<div className={className}>
+			{(await publications).map((publication) => {
+				if (publication == null) {
+					return null;
+				}
+
+				return (
+					<div key={publication.id} className="size-44 p-4">
+						<ClickablePublicationThumbnail publication={publication} />
+					</div>
+				);
+			})}
+		</div>
 	);
 }

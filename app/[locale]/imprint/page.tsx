@@ -1,8 +1,7 @@
 import { HttpError, request } from "@acdh-oeaw/lib";
 import type { Metadata, ResolvingMetadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
@@ -10,20 +9,11 @@ import { PageTitle } from "@/components/ui/page-title";
 import type { Locale } from "@/config/i18n.config";
 import { createImprintUrl } from "@/config/imprint.config";
 
-interface ImprintPageProps {
-	params: {
-		locale: Locale;
-	};
-}
-
 export async function generateMetadata(
-	props: ImprintPageProps,
+	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const { params } = props;
-
-	const { locale } = params;
-	const t = await getTranslations({ locale, namespace: "ImprintPage" });
+	const t = await getTranslations("ImprintPage");
 
 	const metadata: Metadata = {
 		title: t("meta.title"),
@@ -32,17 +22,12 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default function ImprintPage(props: ImprintPageProps): ReactNode {
-	const { params } = props;
-
-	const { locale } = params;
-	setRequestLocale(locale);
-
-	const t = useTranslations("ImprintPage");
+export default async function ImprintPage(): Promise<ReactNode> {
+	const locale = await getLocale();
+	const t = await getTranslations("ImprintPage");
 
 	return (
-		<MainContent className="container prose mx-auto w-full max-w-screen-md py-8">
-			{/* @ts-expect-error @see https://github.com/DefinitelyTyped/DefinitelyTyped/pull/69970 */}
+		<MainContent className="container mx-auto prose w-full max-w-(--breakpoint-md) py-8">
 			<ImprintPageContent locale={locale} title={t("title")} />
 		</MainContent>
 	);
@@ -59,7 +44,7 @@ async function ImprintPageContent(props: ImprintPageContentProps): Promise<React
 	const html = await getImprintHtml(locale);
 
 	return (
-		<div className="prose mx-auto w-full max-w-screen-md">
+		<div className="mx-auto prose w-full max-w-(--breakpoint-md)">
 			<PageTitle>{title}</PageTitle>
 			<div dangerouslySetInnerHTML={{ __html: html }} />
 		</div>

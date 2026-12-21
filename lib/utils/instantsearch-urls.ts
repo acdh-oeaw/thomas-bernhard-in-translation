@@ -1,7 +1,18 @@
-import type { StateMapping, UiState } from "instantsearch.js";
-import type { BrowserHistoryArgs } from "instantsearch.js/es/lib/routers/history";
+import type { BrowserHistoryArgs, StateMapping, UiState } from "react-instantsearch";
 
 type RouteState = Record<string, string | undefined>;
+
+/**
+ * Query params used to be encoded twice. The router already decodes them once, so this is only
+ * needed to keep supporting previously shared links.
+ */
+function decodeLegacyValue(value: string): string {
+	try {
+		return decodeURI(value);
+	} catch {
+		return value;
+	}
+}
 
 // "The difference here is that routing.router takes the same options as the historyRouter."
 export function instantSearchNextRefinementInPathnameRouterConfig(
@@ -9,8 +20,8 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 	pathnameField?: string,
 ): Partial<BrowserHistoryArgs<RouteState>> {
 	return {
-		createURL({ location, routeState, qsModule }) {
-			const parts = location.pathname.split("/");
+		createURL({ currentURL, routeState, qsModule }) {
+			const parts = currentURL.pathname.split("/");
 			if (pageName) {
 				const splitPageName = pageName.split("/");
 				if (parts.at(-1) !== splitPageName.at(-1)) {
@@ -21,23 +32,18 @@ export function instantSearchNextRefinementInPathnameRouterConfig(
 					parts.push(routeState[pathnameField]);
 
 					// remove field from state so it isn't also added to queryargs
-					// eslint-disable-next-line @typescript-eslint/no-dynamic-delete
 					delete routeState[pathnameField];
 				}
 			}
 			const qa = qsModule.stringify(routeState);
-			return location.origin + parts.join("/") + (qa && `?${qa}`);
+			return currentURL.origin + parts.join("/") + (qa && `?${qa}`);
 		},
-		parseURL({ qsModule, location }) {
-			const queryArgs = qsModule.parse(location.search.slice(1));
-
-			if (queryArgs.query) {
-				queryArgs.query = decodeURIComponent(queryArgs.query as string);
-			}
+		parseURL({ currentURL, qsModule }) {
+			const queryArgs = qsModule.parse(currentURL.search.slice(1));
 
 			if (pageName) {
 				// trim leading and trailing slashes
-				const parts = location.pathname.replace(/^\/+|\/+$/gm, "").split("/");
+				const parts = currentURL.pathname.replace(/^\/+|\/+$/gm, "").split("/");
 				const splitPageName = pageName.split("/");
 				if (parts.at(-1) !== splitPageName.at(-1)) {
 					// the last element is not the expected page name, assume it's the value of the
@@ -64,8 +70,8 @@ export function instantSearchNextAbbreviatedStateMapping(
 			const uiState = {
 				[collectionName]: {
 					menu: {},
-					page: routeToState.page && decodeURI(routeToState.page),
-					query: routeToState.q && decodeURI(routeToState.q),
+					page: routeToState.page && decodeLegacyValue(routeToState.page),
+					query: routeToState.q && decodeLegacyValue(routeToState.q),
 					// refinementList: {},
 					sortBy: routeToState.sort && `${collectionName}/sort/${routeToState.sort}`,
 				},
@@ -73,7 +79,7 @@ export function instantSearchNextAbbreviatedStateMapping(
 			if (queryArgsToMenuFields) {
 				Object.entries(queryArgsToMenuFields).forEach(([queryArg, field]) => {
 					if (routeToState[queryArg]) {
-						uiState[collectionName]!.menu![field] = decodeURI(routeToState[queryArg]);
+						uiState[collectionName]!.menu![field] = decodeLegacyValue(routeToState[queryArg]);
 					}
 				});
 			}
@@ -89,10 +95,10 @@ export function instantSearchNextAbbreviatedStateMapping(
 				route[pathnameField] = undefined;
 			}
 			if (indexUiState.query) {
-				route.q = encodeURI(indexUiState.query);
+				route.q = indexUiState.query;
 			}
 			if (indexUiState.page) {
-				route.page = encodeURI(indexUiState.page.toString());
+				route.page = indexUiState.page.toString();
 			}
 			if (indexUiState.sortBy) {
 				const sortBy = indexUiState.sortBy.split("/").at(-1);
@@ -107,7 +113,7 @@ export function instantSearchNextAbbreviatedStateMapping(
 							return v === field;
 						})?.[0];
 						if (queryarg) {
-							route[queryarg] = encodeURI(value);
+							route[queryarg] = value;
 						}
 					}
 				}

@@ -1,8 +1,8 @@
-import type { Hit } from "instantsearch.js";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { Pagination, useHits } from "react-instantsearch";
+import { type Hit, Pagination, useHits } from "react-instantsearch";
 
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { Publication } from "@/lib/model";
 
 import { InlineList } from "../inline-list";
@@ -50,12 +50,7 @@ function TableRow({ hit }: { hit: Hit<Publication> }) {
 						})}
 					</InlineList>
 				</div>
-				<div className="lowercase">
-					{
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
-						lt(hit.language as any)
-					}
-				</div>
+				<div className="lowercase">{getLanguageLabel(lt, hit.language)}</div>
 			</div>
 		</div>
 	);
@@ -65,12 +60,12 @@ function TBPagination(): ReactNode {
 	return (
 		<Pagination
 			classNames={{
-				disabledItem: "text-[--color-on-secondary] bg-[--color-secondary]",
-				item: "min-w-10 mx-0.5 text-[--color-link]",
-				link: "border text-center inline-block py-1 px-2 rounded w-full",
+				disabledItem: "text-on-secondary bg-secondary",
+				item: "min-w-10 mx-0.5 text-link",
+				link: "border text-center inline-block py-1 px-2 rounded-sm w-full",
 				list: "flex",
 				root: "w-fit self-center justify-self-center my-1",
-				selectedItem: "text-[--color-primary] border border-[--color-focus-ring] rounded",
+				selectedItem: "text-primary border border-focus-ring rounded-sm",
 			}}
 		/>
 	);

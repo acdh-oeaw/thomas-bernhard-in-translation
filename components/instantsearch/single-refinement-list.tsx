@@ -1,9 +1,12 @@
 "use client";
 import { cn } from "@acdh-oeaw/style-variants";
-import type { MenuItem } from "instantsearch.js/es/connectors/menu/connectMenu";
-import type { RefinementListItem } from "instantsearch.js/es/connectors/refinement-list/connectRefinementList";
 import type { ReactNode } from "react";
-import { useMenu, type UseMenuProps } from "react-instantsearch";
+import {
+	type MenuItem,
+	type RefinementListItem,
+	useMenu,
+	type UseMenuProps,
+} from "react-instantsearch";
 
 interface SingleRefinementListProps {
 	attribute: string;
@@ -32,10 +35,7 @@ function MenuItem(props: MenuItemProps): ReactNode {
 	return (
 		<label
 			key={item.label}
-			className={cn(
-				"block p-1 text-right leading-tight focus-within:outline focus-within:outline-2",
-				className,
-			)}
+			className={cn("block p-1 text-right leading-tight focus-within:outline-2", className)}
 		>
 			<input
 				checked={item.isRefined}
@@ -48,8 +48,8 @@ function MenuItem(props: MenuItemProps): ReactNode {
 			/>
 			<span
 				className={cn(
-					"hover:cursor-pointer hover:text-[--color-link-hover]",
-					item.isRefined ? "text-[--color-link-active]" : "text-[--color-link]",
+					"hover:cursor-pointer hover:text-link-hover",
+					item.isRefined ? "text-link-active" : "text-link",
 				)}
 			>
 				{item.label}
@@ -75,10 +75,7 @@ export function SingleRefinementList(props: SingleRefinementListProps) {
 				<div className="mt-1 px-2">
 					<label
 						key="all"
-						className={cn(
-							"block text-right lowercase focus-within:outline focus-within:outline-2",
-							className,
-						)}
+						className={cn("block text-right lowercase focus-within:outline-2", className)}
 					>
 						<input
 							checked={items.every((i) => {
@@ -93,12 +90,12 @@ export function SingleRefinementList(props: SingleRefinementListProps) {
 						/>
 						<span
 							className={cn(
-								"text-xl hover:cursor-pointer hover:text-[--color-link-hover]",
+								"text-xl hover:cursor-pointer hover:text-link-hover",
 								items.some((i) => {
 									return i.isRefined;
 								})
-									? "text-[--color-link]"
-									: "text-[--color-link-active]",
+									? "text-link"
+									: "text-link-active",
 							)}
 						>
 							{allLabel}

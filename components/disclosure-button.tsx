@@ -4,14 +4,13 @@ interface DisclosureButtonProps {
 	controls: string;
 	label: string;
 	state: boolean;
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 	setState: Function;
 }
 
 export function DisclosureButton(props: DisclosureButtonProps): ReactNode {
 	const className = props.state
-		? "text-link lowercase transition font-medium text-[--color-link-active]"
-		: "text-link lowercase text-[--color-link] transition hover:text-[--color-link-hover] focus-visible:text-[--color-link-hover]";
+		? "lowercase transition font-medium text-link-active"
+		: "lowercase text-link transition hover:text-link-hover focus-visible:text-link-hover";
 	return (
 		<button
 			aria-controls={props.controls}
@@ -19,7 +18,6 @@ export function DisclosureButton(props: DisclosureButtonProps): ReactNode {
 			aria-expanded={props.state}
 			className={className}
 			onClick={() => {
-				// eslint-disable-next-line @typescript-eslint/no-unsafe-call
 				props.setState(true);
 			}}
 			type="button"

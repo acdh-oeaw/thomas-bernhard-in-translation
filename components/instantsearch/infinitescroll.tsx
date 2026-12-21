@@ -1,8 +1,11 @@
-import type { InfiniteHitsCache } from "instantsearch.js/es/connectors/infinite-hits/connectInfiniteHits";
-import { createInfiniteHitsSessionStorageCache } from "instantsearch.js/es/lib/infiniteHitsCache";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef } from "react";
-import { useInfiniteHits } from "react-instantsearch";
+import {
+	createInfiniteHitsSessionStorageCache,
+	type InfiniteHitsCache,
+	useInfiniteHits,
+	useInstantSearch,
+} from "react-instantsearch";
 
 import type { Publication } from "@/lib/model";
 
@@ -17,9 +20,18 @@ export function InfiniteScroll(): ReactNode {
 	const { items, isLastPage, showMore } = useInfiniteHits<Publication>({
 		cache: sessionStorageCache,
 	});
-	const sentinelRef = useRef(null);
+	const { status } = useInstantSearch();
+	const sentinelRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+		/**
+		 * While a new search is pending, there are no items yet, so the sentinel is visible, but
+		 * `isLastPage` still refers to the previous results. Loading more items at this point would skip
+		 * the first page of the new results.
+		 */
+		if (status !== "idle") {
+			return undefined;
+		}
+
 		if (sentinelRef.current !== null) {
 			const observer = new IntersectionObserver((entries) => {
 				entries.forEach((entry) => {
@@ -36,16 +48,14 @@ export function InfiniteScroll(): ReactNode {
 				observer.disconnect();
 			};
 		}
-		return () => {
-			return null;
-		};
-	}, [isLastPage, showMore]);
+		return undefined;
+	}, [isLastPage, showMore, status]);
 
 	return (
 		<div className="absolute grid w-full grid-rows-[1fr_auto]">
 			<PublicationGrid publications={items} />
 			{isLastPage ? (
-				<hr className="mx-auto my-12 w-1/4 border-[--color-primary]" />
+				<hr className="mx-auto my-12 w-1/4 border-primary" />
 			) : (
 				<div ref={sentinelRef} className="text-center">
 					<Button

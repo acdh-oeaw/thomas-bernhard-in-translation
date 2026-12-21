@@ -5,6 +5,10 @@ export const bernhardCategories = [...otherCategories, ...proseCategories] as co
 
 export type Category = (typeof bernhardCategories)[number];
 
+export function isValidCategory(value: string): value is Category {
+	return bernhardCategories.includes(value as Category);
+}
+
 // Publication contains one or more Translations
 export interface Publication {
 	id: number;
@@ -38,7 +42,7 @@ export interface Publication {
 	has_image: boolean; // redundant, derived from 'images' (workaround for https://github.com/typesense/typesense/issues/790)
 }
 
-export interface Translation {
+interface Translation {
 	id: number;
 	title: string; // title of the translation
 	work: BernhardWork;

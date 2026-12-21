@@ -8,7 +8,7 @@ interface NameValueProps {
 export function NameValue(props: NameValueProps): ReactNode {
 	return (
 		<>
-			<dt className="bernhard-key">{props.name}</dt>
+			<dt className="pt-4 text-xs text-gray-400 uppercase italic">{props.name}</dt>
 			<dd>{props.children}</dd>
 		</>
 	);

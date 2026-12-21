@@ -1,13 +1,22 @@
+import "@/styles/index.css";
+
 import { cn } from "@acdh-oeaw/style-variants";
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata, ResolvingMetadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
 import { PageTitle } from "@/components/ui/page-title";
+import { env } from "@/config/env.config";
 import { defaultLocale } from "@/config/i18n.config";
 import { ColorSchemeScript } from "@/lib/color-scheme-script";
 import * as fonts from "@/lib/fonts";
+
+export const viewport: Viewport = {
+	colorScheme: "light dark",
+	initialScale: 1,
+	width: "device-width",
+};
 
 export async function generateMetadata(
 	_props: Record<string, never>,
@@ -16,11 +25,12 @@ export async function generateMetadata(
 	const t = await getTranslations({ locale: defaultLocale, namespace: "NotFoundPage" });
 
 	const metadata: Metadata = {
+		metadataBase: new URL(env.NEXT_PUBLIC_APP_BASE_URL),
 		title: t("meta.title"),
 		/**
 		 * Automatically set by next.js.
 		 *
-		 * @see https://nextjs.org/docs/app/api-reference/functions/not-found
+		 * @see https://nextjs.org/docs/app/api-reference/file-conventions/not-found
 		 */
 		// robots: {
 		// 	index: false,
@@ -30,7 +40,8 @@ export async function generateMetadata(
 	return metadata;
 }
 
-export default async function NotFoundPage(): Promise<ReactNode> {
+/** Handles requests outside of the `[locale]` segment. */
+export default async function GlobalNotFoundPage(): Promise<ReactNode> {
 	const t = await getTranslations({ locale: defaultLocale, namespace: "NotFoundPage" });
 
 	return (

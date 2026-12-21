@@ -1,9 +1,9 @@
-import { Client } from "typesense";
+import { Client, Errors } from "typesense";
 
 import { env } from "@/config/env.config";
 import type { BernhardWork, Category, Publication } from "@/lib/model";
 
-export const client = new Client({
+const client = new Client({
 	nodes: [
 		{
 			host: env.NEXT_PUBLIC_TYPESENSE_HOST,
@@ -28,7 +28,15 @@ export async function getPublication(id: string): Promise<Publication | null> {
 		return result.hits ? (result.hits[0]?.document as Promise<Publication>) : null;
 	} else {
 		// numeric id
-		return collection.documents(id).retrieve() as Promise<Publication>;
+		try {
+			return (await collection.documents(id).retrieve()) as Publication;
+		} catch (error) {
+			if (error instanceof Errors.ObjectNotFound) {
+				return null;
+			}
+
+			throw error;
+		}
 	}
 }
 
@@ -57,10 +65,10 @@ export async function getPublications({
 	query_by = "title, contains.title",
 	page = 1,
 	per_page = 12,
-	sort_by = undefined,
+	sort_by,
 }: {
-	q: string;
-	filter_by: string;
+	q?: string;
+	filter_by?: string;
 	query_by?: string;
 	page?: number;
 	per_page?: number;

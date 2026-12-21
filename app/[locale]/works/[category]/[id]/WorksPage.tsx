@@ -1,12 +1,13 @@
 "use client";
-import type { RefinementListItem } from "instantsearch.js/es/connectors/refinement-list/connectRefinementList";
 import { useTranslations } from "next-intl";
+import type { RefinementListItem } from "react-instantsearch";
 
 import { Results } from "@/components/instantsearch/results";
 import { SingleRefinementDropdown } from "@/components/instantsearch/single-refinement-dropdown";
 import { SingleRefinementList } from "@/components/instantsearch/single-refinement-list";
 import { ThomasBernhardInstantSearchProvider } from "@/components/instantsearch/thomas-bernhard/thomasbernhard-instantsearchprovider";
 import { MainContent } from "@/components/main-content";
+import { getLanguageLabel } from "@/lib/get-language-label";
 import type { BernhardWork, Category } from "@/lib/model";
 
 interface WorksPageProps {
@@ -67,8 +68,7 @@ export function WorksPage(props: WorksPageProps) {
 								transformItems: (items: Array<RefinementListItem>) => {
 									return items
 										.map((item) => {
-											// eslint-disable-next-line @typescript-eslint/no-explicit-any
-											item.label = `${tl(item.label as any).toLowerCase()} (${item.count.toString()})`;
+											item.label = `${getLanguageLabel(tl, item.label).toLowerCase()} (${item.count.toString()})`;
 											return item;
 										})
 										.sort((a, b) => {

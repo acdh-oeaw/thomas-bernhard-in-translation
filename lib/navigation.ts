@@ -1,20 +1,9 @@
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
+import { createNavigation } from "next-intl/navigation";
 import type { ComponentPropsWithRef, FC } from "react";
 
-import { locales } from "@/config/i18n.config";
+import { routing } from "@/config/i18n.config";
 
-const {
-	Link,
-	redirect: _redirect,
-	usePathname,
-	useRouter,
-	// eslint-disable-next-line @typescript-eslint/no-deprecated
-} = createSharedPathnamesNavigation({
-	locales,
-});
-
-/** FIXME: @see https://github.com/amannn/next-intl/issues/823 */
-const redirect: typeof _redirect = _redirect;
+const { Link, redirect, usePathname, useRouter } = createNavigation(routing);
 
 export { redirect, usePathname, useRouter };
 

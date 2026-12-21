@@ -34,9 +34,14 @@ test.describe("i18n", () => {
 
 	test("should display not-found page for unknown locale", async ({ createI18n, page }) => {
 		const i18n = await createI18n(defaultLocale);
-		const response = await page.goto("/unknown");
+		const errors: Array<Error> = [];
+		page.on("pageerror", (error) => {
+			errors.push(error);
+		});
+		const response = await page.goto("/unknown", { waitUntil: "networkidle" });
 		expect(response?.status()).toBe(404);
 		await expect(page.getByRole("heading", { name: i18n.t("NotFoundPage.title") })).toBeVisible();
+		expect(errors).toEqual([]);
 	});
 
 	test("should display localised not-found page for unknown pathname", async ({
@@ -44,35 +49,19 @@ test.describe("i18n", () => {
 		page,
 	}) => {
 		const i18n = await createI18n("de");
-		const response = await page.goto("/de/unknown");
-		/**
-		 * When streaming a response, because the root layout has a suspense boundary
-		 * or a `loading.tsx`, the response status code will always be 200.
-		 *
-		 * @see https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming#status-codes
-		 * @see https://nextjs.org/docs/app/api-reference/file-conventions/not-found
-		 *
-		 * This should not be an issue for seo, but to avoid this anyway you can move `loading.tsx`
-		 * one level down (and add a `layout.tsx` which just passes children through):
-		 *
-		 * - [locale]
-		 *   - layout.tsx
-		 *   - not-found.tsx
-		 *   - [...404]
-		 *     - page.tsx
-		 *   - (index)
-		 *     - layout.tsx (pass-through)
-		 *     - loading.tsx
-		 *     - page.tsx
-		 */
-		expect(response?.status()).toBe(200);
-		// expect(response?.status()).toBe(404);
+		const errors: Array<Error> = [];
+		page.on("pageerror", (error) => {
+			errors.push(error);
+		});
+		const response = await page.goto("/de/unknown", { waitUntil: "networkidle" });
+		expect(response?.status()).toBe(404);
 		await expect(page.getByRole("heading", { name: i18n.t("NotFoundPage.title") })).toBeVisible();
+		expect(errors).toEqual([]);
 	});
 
 	test("should support switching locale", async ({ createI18n, createImprintPage, page }) => {
 		// @ts-expect-error Single locale could be configured.
-		// eslint-disable-next-line playwright/no-skipped-test, @typescript-eslint/no-unnecessary-condition
+		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		test.skip(locales.length === 1, "Only single locale configured.");
 
 		const { imprintPage, i18n: de } = await createImprintPage("de");

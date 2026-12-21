@@ -36,7 +36,7 @@ export function PublicationCover(props: PublicationCoverProps): ReactNode {
 export function ClickablePublicationThumbnail(props: PublicationCoverProps) {
 	return (
 		<PublicationLink
-			className="relative block size-full object-contain hover:outline"
+			className="relative block size-full object-contain hover:outline-3"
 			publication={props.publication}
 		>
 			<PublicationCover publication={props.publication} />

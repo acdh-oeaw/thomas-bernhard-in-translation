@@ -4,7 +4,7 @@ export function TailwindIndicator(): ReactNode {
 	if (process.env.NODE_ENV !== "development") return null;
 
 	return (
-		<div className="fixed bottom-1 left-1 z-10 grid size-8 cursor-default select-none place-content-center rounded-full bg-on-background p-2 font-mono text-xs font-medium text-background">
+		<div className="fixed bottom-1 left-1 z-10 grid size-8 cursor-default place-content-center rounded-full bg-on-background p-2 font-mono text-xs font-medium text-background select-none">
 			<span className="xs:hidden">2xs</span>
 			<span className="max-xs:hidden sm:hidden">xs</span>
 			<span className="max-sm:hidden md:hidden">sm</span>
