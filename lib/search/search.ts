@@ -1,7 +1,10 @@
 import "server-only";
 
+import type { SearchResponse } from "typesense/lib/Typesense/Documents";
+
 import { client, collectionName } from "@/lib/data";
 import type { Publication } from "@/lib/model";
+import { pageSize, type SearchState } from "@/lib/search/params";
 
 export type FacetField =
 	| "contains.translators.name"
@@ -21,9 +24,10 @@ interface SearchOptions<TField extends FacetField> {
 	filters?: Partial<Record<TField, string | undefined>>;
 	/** Additional filter, which is not based on user input. */
 	filterBy?: string;
+	/** Number of publications to return. */
+	limit: number;
 	maxFacetOptions?: number;
-	page?: number;
-	perPage?: number;
+	offset?: number;
 	query?: string;
 	sortBy?: string;
 }
@@ -34,11 +38,46 @@ export interface SearchResult<TField extends FacetField> {
 	total: number;
 }
 
+/** Maximum number of results typesense returns for a single search. */
+const maxLimit = 250;
+
 const queryBy = "title,contains.title,contains.work.title,contains.translators.name,publisher";
 
-function createFilter(field: string, value: string): string {
+function createFilter(field: FacetField, value: string): string {
+	/** Numeric fields don't support quoted values. */
+	if (field === "contains.work.id") {
+		return `${field}:=${String(Number(value))}`;
+	}
+
 	/** Backticks quote the value, and cannot be escaped. */
 	return `${field}:=[\`${value.replaceAll("`", "")}\`]`;
+}
+
+type SearchRequest = Parameters<
+	typeof client.multiSearch.perform<Array<Publication>>
+>[0]["searches"][number];
+
+async function multiSearch(
+	searches: Array<SearchRequest>,
+): Promise<Array<SearchResponse<Publication>>> {
+	const { results } = await client.multiSearch.perform<Array<Publication>>({ searches });
+
+	for (const result of results) {
+		/** Errors in individual searches don't reject the request. */
+		if ("error" in result) {
+			throw new Error(`Search failed: ${String(result.error)}`);
+		}
+	}
+
+	return results;
+}
+
+function getPublications(response: SearchResponse<Publication> | undefined): Array<Publication> {
+	return (
+		response?.hits?.map((hit) => {
+			return hit.document;
+		}) ?? []
+	);
 }
 
 export async function search<TField extends FacetField>(
@@ -48,10 +87,10 @@ export async function search<TField extends FacetField>(
 		facets,
 		filterBy,
 		filters = {},
+		limit,
 		maxFacetOptions = 1000,
-		page = 1,
-		perPage = 20,
-		query = "*",
+		offset = 0,
+		query,
 		sortBy,
 	} = options;
 
@@ -80,43 +119,53 @@ export async function search<TField extends FacetField>(
 	const common = {
 		collection: collectionName,
 		max_facet_values: maxFacetOptions,
-		q: query,
+		/** Empty queries don't match anything. */
+		q: query || "*",
 		query_by: queryBy,
 	};
 
-	const { results } = await client.multiSearch.perform<Array<Publication>>({
-		searches: [
-			{
-				...common,
-				facet_by: facets.join(","),
-				filter_by: createFilterBy(),
-				page,
-				per_page: perPage,
-				...(sortBy != null ? { sort_by: sortBy } : {}),
-			},
-			/**
-			 * When a filter is selected, the results only include the selected option. To be able to switch
-			 * to another one, options need to be requested without that filter.
-			 */
-			...selected.map(([field]) => {
-				return {
-					...common,
-					facet_by: field,
-					filter_by: createFilterBy(field),
-					per_page: 0,
-				};
-			}),
-		],
-	});
-
-	for (const result of results) {
-		/** Errors in individual searches don't reject the request. */
-		if ("error" in result) {
-			throw new Error(`Search failed: ${String(result.error)}`);
-		}
+	function createPublicationsSearch(offset: number, limit: number) {
+		return {
+			...common,
+			filter_by: createFilterBy(),
+			limit: Math.min(limit, maxLimit),
+			offset,
+			...(sortBy != null ? { sort_by: sortBy } : {}),
+		};
 	}
 
-	const [main, ...others] = results;
+	const [main, ...others] = await multiSearch([
+		{
+			...createPublicationsSearch(offset, limit),
+			facet_by: facets.join(","),
+		},
+		/**
+		 * When a filter is selected, the results only include the selected option. To be able to switch
+		 * to another one, options need to be requested without that filter.
+		 */
+		...selected.map(([field]) => {
+			return {
+				...common,
+				facet_by: field,
+				filter_by: createFilterBy(field),
+				limit: 0,
+			};
+		}),
+	]);
+
+	const total = main?.found ?? 0;
+	const publications = getPublications(main);
+
+	const remainingSearches = [];
+	const end = Math.min(offset + limit, total);
+
+	for (let start = offset + maxLimit; start < end; start += maxLimit) {
+		remainingSearches.push(createPublicationsSearch(start, end - start));
+	}
+
+	if (remainingSearches.length > 0) {
+		publications.push(...(await multiSearch(remainingSearches)).flatMap(getPublications));
+	}
 
 	function getFacetOptions(field: TField): Array<FacetOption> {
 		const index = selected.findIndex(([selectedField]) => {
@@ -140,10 +189,14 @@ export async function search<TField extends FacetField>(
 				return [field, getFacetOptions(field)];
 			}),
 		) as Record<TField, Array<FacetOption>>,
-		publications:
-			main?.hits?.map((hit) => {
-				return hit.document;
-			}) ?? [],
-		total: main?.found ?? 0,
+		publications,
+		total,
 	};
+}
+
+/** In cover view, results of all pages up to the current one are displayed. */
+export function getRange(state: SearchState): { limit: number; offset: number } {
+	return state.view === "table"
+		? { limit: pageSize, offset: (state.page - 1) * pageSize }
+		: { limit: state.page * pageSize, offset: 0 };
 }

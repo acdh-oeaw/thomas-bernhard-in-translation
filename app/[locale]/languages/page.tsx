@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 
+import type { SearchParams } from "@/lib/search/params";
+
 import { LanguagesPage } from "./languages-page";
 
-export default function UnrefinedLanguagesPage(): ReactNode {
-	return <LanguagesPage />;
+interface UnrefinedLanguagesPageProps {
+	searchParams: Promise<SearchParams>;
+}
+
+export default async function UnrefinedLanguagesPage(
+	props: UnrefinedLanguagesPageProps,
+): Promise<ReactNode> {
+	return <LanguagesPage searchParams={await props.searchParams} />;
 }

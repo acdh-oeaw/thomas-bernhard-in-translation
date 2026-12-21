@@ -1,27 +1,19 @@
-import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
-import { getWorks } from "@/lib/data";
-import { isValidCategory } from "@/lib/model";
+import type { SearchParams } from "@/lib/search/params";
 
-import { WorksPage } from "./WorksPage";
+import { WorksPage } from "../works-page";
 
 interface RefinedWorksPageProps {
 	params: Promise<{
 		category: string;
 		id: string;
 	}>;
+	searchParams: Promise<SearchParams>;
 }
 
-export default async function RefinedWorksPage(props: RefinedWorksPageProps) {
+export default async function RefinedWorksPage(props: RefinedWorksPageProps): Promise<ReactNode> {
 	const { category, id } = await props.params;
 
-	if (!isValidCategory(category)) {
-		notFound();
-	}
-
-	const works = await getWorks(category);
-	if (!Object.hasOwn(works, id)) {
-		notFound();
-	}
-	return <WorksPage category={category} works={works} />;
+	return <WorksPage category={category} id={id} searchParams={await props.searchParams} />;
 }

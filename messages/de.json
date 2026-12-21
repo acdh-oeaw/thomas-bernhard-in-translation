@@ -80,6 +80,14 @@
 		"view": {
 			"cover": "Cover-Ansicht",
 			"table": "Detailansicht"
+		},
+		"pagination": {
+			"first": "Erste Seite",
+			"last": "Letzte Seite",
+			"next": "Nächste Seite",
+			"page": "Seite {page}",
+			"previous": "Vorherige Seite",
+			"label": "Seitennavigation"
 		}
 	},
 	"Languages": {

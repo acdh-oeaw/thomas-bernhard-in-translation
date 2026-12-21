@@ -10,7 +10,7 @@ import {
 
 import { focusRing } from "@/components/ui/focus-ring";
 
-const buttonStyles = compose(
+export const buttonStyles = compose(
 	focusRing,
 	styles({
 		base: "inline-flex cursor-default items-center justify-center rounded-md font-medium whitespace-nowrap transition",

@@ -54,7 +54,7 @@ export function FilterSelect(props: FilterSelectProps): ReactNode {
 
 				startTransition(() => {
 					setOptimisticId(item.id);
-					router.push(item.href);
+					router.push(item.href, { scroll: false });
 				});
 			}}
 			value={optimisticId}

@@ -39,7 +39,7 @@ async function Translators(props: TranslatorsPageProps): Promise<ReactNode> {
 		facets: ["contains.translators.name", "language"],
 		filterBy: "contains.has_translators:true",
 		filters: { language },
-		perPage: 0,
+		limit: 0,
 	});
 
 	const languages = facets.language
