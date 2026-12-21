@@ -71,7 +71,9 @@ export class SearchPage {
 	}
 
 	async selectSortOrder(order: "title:asc" | "year:asc" | "year:desc"): Promise<void> {
-		await this.mainContent.getByRole("button", { name: "sort order" }).first().click();
+		await this.mainContent
+			.getByRole("button", { name: this.i18n.t("InstantSearch.sort_by") })
+			.click();
 		await this.page
 			.getByRole("option", { name: this.i18n.t(`InstantSearch.sort.${order}`) })
 			.click();
