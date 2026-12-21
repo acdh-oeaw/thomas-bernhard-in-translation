@@ -1,4 +1,3 @@
-import { defaultLocale } from "@/config/i18n.config";
 import { expect, test } from "@/e2e/lib/test";
 
 const pathnames = [
@@ -10,10 +9,9 @@ const pathnames = [
 ];
 
 for (const pathname of pathnames) {
-	test(`should display not-found page for ${pathname}`, async ({ createI18n, page }) => {
-		const i18n = await createI18n(defaultLocale);
+	test(`should display not-found page for ${pathname}`, async ({ page }) => {
 		const response = await page.goto(pathname);
 		expect(response?.status()).toBe(404);
-		await expect(page.getByRole("heading", { name: i18n.t("NotFoundPage.title") })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 	});
 }

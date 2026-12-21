@@ -1,12 +1,12 @@
 "use client";
 import { MenuIcon, XIcon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useState } from "react";
 import { Button, Dialog, DialogTrigger, Modal, ModalOverlay } from "react-aria-components";
 
 import { AppNavLink } from "@/components/app-nav-link";
 import { createHref } from "@/lib/create-href";
-import { otherCategories, proseCategories } from "@/lib/model";
+import { type Category, otherCategories, proseCategories } from "@/lib/model";
 import { usePathname } from "@/lib/navigation";
 
 const disclosureClassName = (active: boolean) => {
@@ -15,9 +15,14 @@ const disclosureClassName = (active: boolean) => {
 		: "lowercase text-link transition hover:text-link-hover focus-visible:text-link-hover";
 };
 
-export function AppHeaderMobileMenu(): ReactNode {
-	const t = useTranslations("AppHeader");
-	const catt = useTranslations("BernhardCategories");
+interface AppHeaderMobileMenuProps {
+	categoryLabels: Record<Category, string>;
+}
+
+export function AppHeaderMobileMenu(props: AppHeaderMobileMenuProps): ReactNode {
+	const { categoryLabels } = props;
+
+	const t = useExtracted();
 
 	const pathname = usePathname();
 	const [proseOpen, setProseOpen] = useState(
@@ -35,19 +40,19 @@ export function AppHeaderMobileMenu(): ReactNode {
 	return (
 		<DialogTrigger>
 			<Button
-				aria-label={t("links.open-menu")}
+				aria-label={t("Open navigation menu")}
 				className="flex min-h-9 items-center text-link transition hover:text-link-hover focus-visible:text-link-hover lg:hidden"
 			>
 				<MenuIcon className="size-5" />
 			</Button>
 			<ModalOverlay className="fixed inset-0 z-40" isDismissable={true}>
 				<Modal className="fixed inset-x-0 top-0 z-50 border-b bg-background shadow-md">
-					<Dialog aria-label={t("navigation-primary")}>
+					<Dialog aria-label={t("Primary")}>
 						{({ close }) => {
 							return (
 								<div className="flex flex-col gap-6 p-6">
 									<Button
-										aria-label={t("links.close-menu")}
+										aria-label={t("Close navigation menu")}
 										className="self-start text-link transition hover:text-link-hover focus-visible:text-link-hover"
 										onPress={close}
 									>
@@ -60,7 +65,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 												href={createHref({ pathname: "/" })}
 												onClick={close}
 											>
-												{t("links.home")}
+												{t("home")}
 											</AppNavLink>
 										</li>
 										<li>
@@ -72,7 +77,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 												}}
 												type="button"
 											>
-												{t("links.works")}
+												{t("works")}
 											</button>
 											{worksOpen ? (
 												<ul className="mt-2 flex flex-col gap-2 pl-4" role="list">
@@ -85,7 +90,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 															}}
 															type="button"
 														>
-															{catt("prose")}
+															{t("prose")}
 														</button>
 														{proseOpen ? (
 															<ul className="mt-2 flex flex-col gap-2 pl-4" role="list">
@@ -97,7 +102,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 																				href={`/works/${c}`}
 																				onClick={close}
 																			>
-																				{catt(c)}
+																				{categoryLabels[c]}
 																			</AppNavLink>
 																		</li>
 																	);
@@ -113,7 +118,7 @@ export function AppHeaderMobileMenu(): ReactNode {
 																	href={`/works/${c}`}
 																	onClick={close}
 																>
-																	{catt(c)}
+																	{categoryLabels[c]}
 																</AppNavLink>
 															</li>
 														);
@@ -123,10 +128,10 @@ export function AppHeaderMobileMenu(): ReactNode {
 										</li>
 										{(
 											[
-												["languages", t("links.languages")],
-												["translators", t("links.translators")],
-												["about", t("links.about")],
-												["search", t("links.search")],
+												["languages", t("languages")],
+												["translators", t("translators")],
+												["about", t("about this page")],
+												["search", t("search")],
 											] as const
 										).map(([id, label]) => {
 											return (

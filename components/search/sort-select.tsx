@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDownAZ, CalendarArrowDown, CalendarArrowUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import { type ReactNode, useOptimistic, useTransition } from "react";
 import { Label } from "react-aria-components";
 
@@ -34,10 +34,16 @@ interface SortSelectProps {
 export function SortSelect(props: SortSelectProps): ReactNode {
 	const { pathname, state } = props;
 
-	const t = useTranslations("InstantSearch");
+	const t = useExtracted();
 	const router = useRouter();
 	const [isPending, startTransition] = useTransition();
 	const [optimisticSort, setOptimisticSort] = useOptimistic(state.sort);
+
+	const labels: Record<SortOrder, string> = {
+		"title:asc": t("alphabetically"),
+		"year:asc": t("oldest first"),
+		"year:desc": t("newest first"),
+	};
 
 	const SelectedIcon = icons[optimisticSort];
 
@@ -54,7 +60,7 @@ export function SortSelect(props: SortSelectProps): ReactNode {
 			}}
 			value={optimisticSort}
 		>
-			<Label className="sr-only">{t("sort_by")}</Label>
+			<Label className="sr-only">{t("sort by")}</Label>
 			<SelectTrigger>
 				<SelectedIcon size={20} />
 			</SelectTrigger>
@@ -62,7 +68,7 @@ export function SortSelect(props: SortSelectProps): ReactNode {
 				<SelectContent>
 					{sortOrders.map((order) => {
 						const Icon = icons[order];
-						const label = t(`sort.${order}`);
+						const label = labels[order];
 
 						return (
 							<SelectItem key={order} className="gap-2" id={order} textValue={label}>

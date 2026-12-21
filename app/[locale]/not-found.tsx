@@ -1,5 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
@@ -9,10 +9,10 @@ export async function generateMetadata(
 	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const t = await getTranslations("NotFoundPage");
+	const t = await getExtracted();
 
 	const metadata: Metadata = {
-		title: t("meta.title"),
+		title: t("Page not found"),
 		/**
 		 * Automatically set by next.js.
 		 *
@@ -27,11 +27,11 @@ export async function generateMetadata(
 }
 
 export default async function NotFoundPage(): Promise<ReactNode> {
-	const t = await getTranslations("NotFoundPage");
+	const t = await getExtracted();
 
 	return (
 		<MainContent className="container py-8">
-			<PageTitle>{t("title")}</PageTitle>
+			<PageTitle>{t("Page not found")}</PageTitle>
 		</MainContent>
 	);
 }

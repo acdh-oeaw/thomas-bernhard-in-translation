@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import type { ReactNode } from "react";
 
 interface InlineListProps {
@@ -9,7 +9,7 @@ interface InlineListProps {
 
 export function InlineList(props: InlineListProps): ReactNode {
 	const { children, limit, separator } = props;
-	const t = useTranslations("InlineList");
+	const t = useExtracted();
 
 	const andMore = limit && children.length > limit;
 	if (andMore) {
@@ -18,7 +18,7 @@ export function InlineList(props: InlineListProps): ReactNode {
 		children.splice(
 			limit - 1,
 			overhead,
-			<span className="text-nowrap">{t("and_x_more", { x: overhead })}</span>,
+			<span className="text-nowrap">{t("+ {x, number} more", { x: overhead })}</span>,
 		);
 	}
 

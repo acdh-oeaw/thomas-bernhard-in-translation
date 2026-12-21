@@ -50,6 +50,9 @@ jobs:
       - name: Lint
         run: pnpm run lint:check
 
+      - name: Messages
+        run: pnpm run i18n:check
+
       - name: Typecheck
         run: pnpm run types:check
 

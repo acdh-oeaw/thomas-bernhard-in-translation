@@ -2,7 +2,7 @@ import "@/styles/index.css";
 
 import { cn } from "@acdh-oeaw/style-variants";
 import type { Metadata, ResolvingMetadata, Viewport } from "next";
-import { getTranslations } from "next-intl/server";
+import { getExtracted } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { MainContent } from "@/components/main-content";
@@ -22,11 +22,11 @@ export async function generateMetadata(
 	_props: Record<string, never>,
 	_parent: ResolvingMetadata,
 ): Promise<Metadata> {
-	const t = await getTranslations({ locale: defaultLocale, namespace: "NotFoundPage" });
+	const t = await getExtracted({ locale: defaultLocale });
 
 	const metadata: Metadata = {
 		metadataBase: new URL(env.NEXT_PUBLIC_APP_BASE_URL),
-		title: t("meta.title"),
+		title: t("Page not found"),
 		/**
 		 * Automatically set by next.js.
 		 *
@@ -42,7 +42,7 @@ export async function generateMetadata(
 
 /** Handles requests outside of the `[locale]` segment. */
 export default async function GlobalNotFoundPage(): Promise<ReactNode> {
-	const t = await getTranslations({ locale: defaultLocale, namespace: "NotFoundPage" });
+	const t = await getExtracted({ locale: defaultLocale });
 
 	return (
 		<html
@@ -57,7 +57,7 @@ export default async function GlobalNotFoundPage(): Promise<ReactNode> {
 				<ColorSchemeScript />
 
 				<MainContent className="container py-8">
-					<PageTitle>{t("title")}</PageTitle>
+					<PageTitle>{t("Page not found")}</PageTitle>
 				</MainContent>
 			</body>
 		</html>

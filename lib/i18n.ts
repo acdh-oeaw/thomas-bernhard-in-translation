@@ -19,7 +19,7 @@ export default getRequestConfig(async (params) => {
 		notFound();
 	}
 
-	const _messages = await import(`@/messages/${locale}.json`);
+	const _messages = await import(`@/messages/${locale}.po`);
 
 	const _metadata = await import(`@/content/${locale}/metadata/index.json`);
 

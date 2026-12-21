@@ -1,19 +1,17 @@
-import { useTranslations } from "next-intl";
-import { type ReactNode, useMemo } from "react";
+import { useExtracted } from "next-intl";
+import type { ReactNode } from "react";
 
 import { ColorSchemeSelect } from "@/components/color-scheme-select-loader";
 import type { ColorScheme } from "@/lib/color-scheme-script";
 
 export function ColorSchemeSwitcher(): ReactNode {
-	const t = useTranslations("ColorSchemeSwitcher");
+	const t = useExtracted();
 
-	const items = useMemo(() => {
-		return Object.fromEntries(
-			(["system", "light", "dark"] as const).map((id) => {
-				return [id, t(`color-schemes.${id}`)];
-			}),
-		) as Record<ColorScheme | "system", string>;
-	}, [t]);
+	const items: Record<ColorScheme | "system", string> = {
+		system: t("System"),
+		light: t("Light"),
+		dark: t("Dark"),
+	};
 
-	return <ColorSchemeSelect items={items} label={t("change-color-scheme")} />;
+	return <ColorSchemeSelect items={items} label={t("Change color scheme")} />;
 }

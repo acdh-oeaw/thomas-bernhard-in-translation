@@ -8,6 +8,12 @@ interface FilterOption {
 	count: number;
 }
 
+const sortOrderLabels = {
+	"title:asc": "alphabetically",
+	"year:asc": "oldest first",
+	"year:desc": "newest first",
+};
+
 /** Shared by all pages which display search results, or filters: search, languages, works, translators. */
 export class SearchPage {
 	readonly page: Page;
@@ -34,9 +40,7 @@ export class SearchPage {
 		/** Languages and works in the sidebar. The first one resets the filter. */
 		this.options = this.mainContent
 			.getByRole("navigation", {
-				name: new RegExp(
-					`^(${i18n.t("InstantSearch.filter_by.language")}|${i18n.t("InstantSearch.filter_by.work")})$`,
-				),
+				name: /^(languages|works)$/,
 			})
 			.getByRole("link");
 	}
@@ -46,14 +50,17 @@ export class SearchPage {
 	}
 
 	getTotal(count: number): Locator {
-		return this.mainContent.getByText(this.i18n.t("InstantSearch.result", { count }), {
-			exact: true,
-		});
+		return this.mainContent.getByText(
+			`${String(count)} ${count === 1 ? "publication" : "publications"}`,
+			{
+				exact: true,
+			},
+		);
 	}
 
-	getFilter(name: "language" | "contains_work_short_title" | "contains_translators_name"): Locator {
+	getFilter(name: "languages" | "translators" | "works"): Locator {
 		return this.mainContent
-			.getByText(this.i18n.t(`SearchPage.${name}`), { exact: true })
+			.getByText(name, { exact: true })
 			.locator("xpath=following::ul[1]")
 			.getByRole("link");
 	}
@@ -71,19 +78,13 @@ export class SearchPage {
 	}
 
 	async selectSortOrder(order: "title:asc" | "year:asc" | "year:desc"): Promise<void> {
-		await this.mainContent
-			.getByRole("button", { name: this.i18n.t("InstantSearch.sort_by") })
-			.click();
-		await this.page
-			.getByRole("option", { name: this.i18n.t(`InstantSearch.sort.${order}`) })
-			.click();
+		await this.mainContent.getByRole("button", { name: "sort by" }).click();
+		await this.page.getByRole("option", { name: sortOrderLabels[order] }).click();
 	}
 
 	/** Opens the language dropdown, which is displayed on the works and translators pages. */
 	async openLanguages(): Promise<Locator> {
-		await this.mainContent
-			.getByRole("button", { name: this.i18n.t("InstantSearch.filter_by.language") })
-			.click();
+		await this.mainContent.getByRole("button", { name: "languages" }).click();
 		return this.page.getByRole("option");
 	}
 

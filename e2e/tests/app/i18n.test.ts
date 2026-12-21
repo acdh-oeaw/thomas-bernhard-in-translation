@@ -1,7 +1,7 @@
 import { createUrl } from "@acdh-oeaw/lib";
 
 import { env } from "@/config/env.config";
-import { defaultLocale, locales } from "@/config/i18n.config";
+import { locales } from "@/config/i18n.config";
 import { expect, test } from "@/e2e/lib/test";
 
 test.describe("i18n", () => {
@@ -32,30 +32,25 @@ test.describe("i18n", () => {
 		});
 	});
 
-	test("should display not-found page for unknown locale", async ({ createI18n, page }) => {
-		const i18n = await createI18n(defaultLocale);
+	test("should display not-found page for unknown locale", async ({ page }) => {
 		const errors: Array<Error> = [];
 		page.on("pageerror", (error) => {
 			errors.push(error);
 		});
 		const response = await page.goto("/unknown", { waitUntil: "networkidle" });
 		expect(response?.status()).toBe(404);
-		await expect(page.getByRole("heading", { name: i18n.t("NotFoundPage.title") })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 		expect(errors).toEqual([]);
 	});
 
-	test("should display localised not-found page for unknown pathname", async ({
-		createI18n,
-		page,
-	}) => {
-		const i18n = await createI18n("de");
+	test("should display localised not-found page for unknown pathname", async ({ page }) => {
 		const errors: Array<Error> = [];
 		page.on("pageerror", (error) => {
 			errors.push(error);
 		});
 		const response = await page.goto("/de/unknown", { waitUntil: "networkidle" });
 		expect(response?.status()).toBe(404);
-		await expect(page.getByRole("heading", { name: i18n.t("NotFoundPage.title") })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Seite nicht gefunden" })).toBeVisible();
 		expect(errors).toEqual([]);
 	});
 
@@ -68,17 +63,15 @@ test.describe("i18n", () => {
 		await imprintPage.goto();
 
 		await expect(page).toHaveURL("/de/imprint");
-		await expect(page.getByRole("heading", { name: de.t("ImprintPage.title") })).toBeVisible();
-		await expect(page).toHaveTitle([de.t("ImprintPage.title"), de.t("metadata.title")].join(" | "));
+		await expect(page.getByRole("heading", { name: "Impressum" })).toBeVisible();
+		await expect(page).toHaveTitle(["Impressum", de.t("metadata.title")].join(" | "));
 
-		await page
-			.getByRole("link", { name: de.t("LocaleSwitcher.switch-locale-to", { locale: "Englisch" }) })
-			.click();
+		await page.getByRole("link", { name: "Zu Englisch wechseln" }).click();
 		const en = await createI18n("en");
 
 		await expect(page).toHaveURL("/en/imprint");
-		await expect(page.getByRole("heading", { name: en.t("ImprintPage.title") })).toBeVisible();
-		await expect(page).toHaveTitle([en.t("ImprintPage.title"), en.t("metadata.title")].join(" | "));
+		await expect(page.getByRole("heading", { name: "Imprint" })).toBeVisible();
+		await expect(page).toHaveTitle(["Imprint", en.t("metadata.title")].join(" | "));
 	});
 
 	test("should set `lang` attribute on `html` element", async ({ createIndexPage }) => {

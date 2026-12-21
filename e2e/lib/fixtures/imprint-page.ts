@@ -3,6 +3,11 @@ import type { Locator, Page } from "@playwright/test";
 import { defaultLocale, type Locale } from "@/config/i18n.config";
 import type { I18n } from "@/e2e/lib/fixtures/i18n";
 
+const skipLinkLabels = {
+	de: "Zum Hauptinhalt springen",
+	en: "Skip to main content",
+};
+
 export class ImprintPage {
 	readonly page: Page;
 	readonly locale: Locale;
@@ -19,7 +24,7 @@ export class ImprintPage {
 		this.url = `/${locale}/imprint`;
 		this.mainContent = page.getByRole("main");
 		this.title = page.getByRole("heading", { level: 1 });
-		this.skipLink = page.getByRole("link", { name: i18n.t("LocaleLayout.skip-to-main-content") });
+		this.skipLink = page.getByRole("link", { name: skipLinkLabels[locale] });
 	}
 
 	goto() {

@@ -1,5 +1,5 @@
 import { cn } from "@acdh-oeaw/style-variants";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Image } from "@/components/image";
@@ -13,10 +13,10 @@ interface PublicationCoverProps {
 }
 
 export function PublicationCover(props: PublicationCoverProps): ReactNode {
-	const t = useTranslations("PublicationCover");
+	const t = useExtracted();
 	return (
 		<Image
-			alt={props.publication.has_image ? `${t("alt_text")} ${props.publication.title}` : ""}
+			alt={props.publication.has_image ? `${t("Book cover of")} ${props.publication.title}` : ""}
 			className={cn(
 				"m-auto h-full w-auto max-w-full border border-gray-400 object-contain",
 				props.className,

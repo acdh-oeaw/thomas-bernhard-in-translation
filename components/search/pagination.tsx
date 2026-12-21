@@ -1,5 +1,5 @@
 import { cn } from "@acdh-oeaw/style-variants";
-import { useTranslations } from "next-intl";
+import { useExtracted } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Link } from "@/components/link";
@@ -16,7 +16,7 @@ interface PaginationProps {
 export function Pagination(props: PaginationProps): ReactNode {
 	const { createHref, page, pageCount } = props;
 
-	const t = useTranslations("InstantSearch.pagination");
+	const t = useExtracted();
 
 	const length = Math.min(2 * padding + 1, pageCount);
 	const start = Math.max(1, Math.min(page - padding, pageCount - length + 1));
@@ -28,12 +28,12 @@ export function Pagination(props: PaginationProps): ReactNode {
 	const isLast = page >= pageCount;
 
 	return (
-		<nav aria-label={t("label")} className="my-1 w-fit self-center justify-self-center">
+		<nav aria-label={t("Pagination")} className="my-1 w-fit self-center justify-self-center">
 			<ul className="flex">
-				<PaginationItem href={isFirst ? null : createHref(1)} label={t("first")}>
+				<PaginationItem href={isFirst ? null : createHref(1)} label={t("First page")}>
 					‹‹
 				</PaginationItem>
-				<PaginationItem href={isFirst ? null : createHref(page - 1)} label={t("previous")}>
+				<PaginationItem href={isFirst ? null : createHref(page - 1)} label={t("Previous page")}>
 					‹
 				</PaginationItem>
 				{pages.map((number) => {
@@ -42,16 +42,16 @@ export function Pagination(props: PaginationProps): ReactNode {
 							key={number}
 							href={createHref(number)}
 							isCurrent={number === page}
-							label={t("page", { page: String(number) })}
+							label={t("Page {page}", { page: String(number) })}
 						>
 							{number}
 						</PaginationItem>
 					);
 				})}
-				<PaginationItem href={isLast ? null : createHref(page + 1)} label={t("next")}>
+				<PaginationItem href={isLast ? null : createHref(page + 1)} label={t("Next page")}>
 					›
 				</PaginationItem>
-				<PaginationItem href={isLast ? null : createHref(pageCount)} label={t("last")}>
+				<PaginationItem href={isLast ? null : createHref(pageCount)} label={t("Last page")}>
 					››
 				</PaginationItem>
 			</ul>
