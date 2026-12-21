@@ -3,7 +3,7 @@ import { Client, Errors } from "typesense";
 import { env } from "@/config/env.config";
 import type { BernhardWork, Category, Publication } from "@/lib/model";
 
-const client = new Client({
+export const client = new Client({
 	nodes: [
 		{
 			host: env.NEXT_PUBLIC_TYPESENSE_HOST,
@@ -12,7 +12,7 @@ const client = new Client({
 		},
 	],
 	apiKey: env.NEXT_PUBLIC_TYPESENSE_API_KEY,
-	connectionTimeoutSeconds: 2,
+	connectionTimeoutSeconds: 5,
 });
 
 export const collectionName = env.NEXT_PUBLIC_TYPESENSE_COLLECTION_NAME;
